@@ -1,6 +1,6 @@
 plugins {
     id 'com.android.application'
-    id 'org.jetbrains.kotlin.android' version '2.2.21'
+    id 'org.jetbrains.kotlin.android' version '2.5.0'
 }
 
 kotlin { compilerOptions { jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17 } }
@@ -194,13 +194,13 @@ dependencies {
     if (providers.gradleProperty('osPeerAar').isPresent()) {
         implementation files(rootProject.file(providers.gradleProperty('osPeerAar').get()))
     }
-    implementation 'com.google.zxing:core:3.5.3'
+    implementation 'com.google.zxing:core:3.6.0'
     implementation 'com.alphacephei:vosk-android:0.3.75@aar'
-    implementation 'net.java.dev.jna:jna:5.18.1@aar'
+    implementation 'net.java.dev.jna:jna:5.19.1@aar'
     implementation 'io.github.aimalygin:xray-rust-mobile:0.12.0'
     implementation 'com.squareup.okhttp3:okhttp:4.12.0'
     implementation 'io.livekit:livekit-android:2.32.0'
-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0'
     implementation project(':bridge')
     implementation 'androidx.appcompat:appcompat:1.7.0'
     implementation 'com.google.android.material:material:1.12.0'
@@ -216,6 +216,6 @@ dependencies {
     implementation 'androidx.camera:camera-view:1.4.2'
     implementation 'com.github.bumptech.glide:glide:4.16.0'
     annotationProcessor 'com.github.bumptech.glide:compiler:4.16.0'
-    implementation 'com.google.code.gson:gson:2.11.0'
-    implementation 'com.github.skydoves:powermenu:2.2.2'
+    implementation 'com.google.code.gson:gson:2.15.0'
+    implementation 'com.github.skydoves:powermenu:2.2.4'
 }
