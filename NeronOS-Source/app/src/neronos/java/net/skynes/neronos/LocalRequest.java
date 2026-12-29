@@ -9,6 +9,7 @@ import java.util.regex.Pattern;
 /** Parameters live only for this foreground turn. Names never become Intents or package IDs. */
 record LocalRequest(LocalCommand command, String query, AlarmTime alarm, Issue issue) {
     enum Issue { NONE, CANCELLED, ALARM_TIME, MISMATCH, UNSUPPORTED_SYSTEM_CONTROL }
+    private static final Pattern COMPOUND_NAME = Pattern.compile(" (?:и|затем|потом|или|открой|запусти|включи|выключи) ");
     private static final Pattern CANCEL = Pattern.compile(
             "(?<![\\p{L}\\p{N}_])(?:стоп|отмена|отмени|передумал[аи]?|не надо|не нужно)(?![\\p{L}\\p{N}_])");
     private static final Pattern ALARM_REQUEST = Pattern.compile(
@@ -70,7 +71,7 @@ record LocalRequest(LocalCommand command, String query, AlarmTime alarm, Issue i
             if (!normalized.startsWith(prefix)) continue;
             String name = normalized.substring(prefix.length());
             if (name.length() <= 60 && name.matches("[\\p{L}\\p{N}][\\p{L}\\p{N} +\\-]*")
-                    && !name.matches(".* (?:и|затем|потом|или|открой|запусти|включи|выключи) .*")) {
+                    && !COMPOUND_NAME.matcher(name).find()) {
                 return new LocalRequest(LocalCommand.APPS, name, null);
             }
             break;

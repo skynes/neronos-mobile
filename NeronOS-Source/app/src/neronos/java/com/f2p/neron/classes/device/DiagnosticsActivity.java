@@ -17,6 +17,7 @@ import android.widget.Toast;
 import com.google.gson.JsonObject;
 import java.util.UUID;
 import net.skynes.neronos.PhoneHealth;
+import net.skynes.neronos.bridge.LocalApproval;
 
 public final class DiagnosticsActivity extends Activity {
     private record Request(String id, String ticket, String grant, OsWorkerSession session, long expires) {
@@ -85,25 +86,22 @@ public final class DiagnosticsActivity extends Activity {
     }
 
     private void authenticate(Request request, String report) {
-        new BiometricPrompt.Builder(this).setTitle("Отправить диагностику Neron")
+        LocalApproval.authenticate(new BiometricPrompt.Builder(this).setTitle("Отправить диагностику Neron")
                 .setSubtitle("Приватное обращение №" + request.ticket())
                 .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG
-                        | BiometricManager.Authenticators.DEVICE_CREDENTIAL).build()
-                .authenticate(auth, getMainExecutor(), new BiometricPrompt.AuthenticationCallback() {
-                    @Override public void onAuthenticationError(int code, CharSequence message) { finish(); }
-                    @Override public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult result) {
-                        var app = getApplicationContext();
-                        OsPlatform.WORKER.execute(() -> {
-                            try {
-                                var client = OsPlatform.client(app, () -> !auth.isCanceled() && request.allowed(app));
-                                client.attachDiagnostics(request.session().linked, request.ticket(), report);
-                                runOnUiThread(() -> complete(true));
-                            } catch (Exception unavailable) {
-                                runOnUiThread(() -> complete(false));
-                            }
-                        });
-                    }
-                });
+                        | BiometricManager.Authenticators.DEVICE_CREDENTIAL).build(),
+                auth, getMainExecutor(), () -> {
+                    var app = getApplicationContext();
+                    OsPlatform.WORKER.execute(() -> {
+                        try {
+                            var client = OsPlatform.client(app, () -> !auth.isCanceled() && request.allowed(app));
+                            client.attachDiagnostics(request.session().linked, request.ticket(), report);
+                            runOnUiThread(() -> complete(true));
+                        } catch (Exception unavailable) {
+                            runOnUiThread(() -> complete(false));
+                        }
+                    });
+                }, message -> finish());
     }
 
     private void complete(boolean success) {

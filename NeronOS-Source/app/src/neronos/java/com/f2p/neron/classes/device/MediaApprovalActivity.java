@@ -1,5 +1,6 @@
 package com.f2p.neron.classes.device;
 
+import net.skynes.neronos.bridge.LocalApproval;
 import android.app.Activity;
 import android.app.KeyguardManager;
 import android.hardware.biometrics.BiometricManager;
@@ -43,18 +44,15 @@ public final class MediaApprovalActivity extends Activity {
             allow.setEnabled(false);
             prompt = new CancellationSignal();
             try {
-                new BiometricPrompt.Builder(this).setTitle(getString(R.string.os_media_title))
+                LocalApproval.authenticate(new BiometricPrompt.Builder(this).setTitle(getString(R.string.os_media_title))
                         .setSubtitle(getString(R.string.os_media_confirm))
                         .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG
-                                | BiometricManager.Authenticators.DEVICE_CREDENTIAL).build()
-                        .authenticate(prompt, getMainExecutor(), new BiometricPrompt.AuthenticationCallback() {
-                            @Override public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult result) {
-                                if (prompt.isCanceled() || !current()) { finish(); return; }
-                                authenticated = true;
-                                submitIfFocused();
-                            }
-                            @Override public void onAuthenticationError(int code, CharSequence message) { finish(); }
-                        });
+                                | BiometricManager.Authenticators.DEVICE_CREDENTIAL).build(),
+                        prompt, getMainExecutor(), () -> {
+                            if (prompt.isCanceled() || !current()) { finish(); return; }
+                            authenticated = true;
+                            submitIfFocused();
+                        }, message -> finish());
             } catch (RuntimeException unavailable) { finish(); }
         });
         panel.addView(allow);

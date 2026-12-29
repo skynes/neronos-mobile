@@ -10,7 +10,7 @@ import java.util.function.BooleanSupplier;
 import javax.net.SocketFactory;
 import javax.xml.parsers.DocumentBuilderFactory;
 import org.w3c.dom.Element;
-import org.xml.sax.InputSource;
+import org.xmlpull.v1.XmlPullParser;
 
 final class Dlna {
     private static final String RENDERER = "urn:schemas-upnp-org:device:MediaRenderer:";
@@ -88,13 +88,33 @@ final class Dlna {
     }
 
     private static Element parse(String xml) throws IOException {
-        if (xml.contains("<!DOCTYPE") || xml.contains("<!ENTITY") || xml.indexOf(0) >= 0) throw new IOException();
+        if (xml.length() > LIMIT || xml.contains("<!DOCTYPE") || xml.contains("<!ENTITY") || xml.indexOf(0) >= 0)
+            throw new IOException();
         try {
-            var factory = DocumentBuilderFactory.newInstance();
-            factory.setNamespaceAware(true);
-            var parser = factory.newDocumentBuilder();
-            parser.setEntityResolver((publicId, systemId) -> { throw new IOException(); });
-            return parser.parse(new InputSource(new StringReader(xml))).getDocumentElement();
+            var parser = org.xmlpull.v1.XmlPullParserFactory.newInstance().newPullParser();
+            parser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, true);
+            if (parser.getFeature(XmlPullParser.FEATURE_PROCESS_DOCDECL)) throw new IOException();
+            parser.setInput(new StringReader(xml));
+            var document = DocumentBuilderFactory.newInstance().newDocumentBuilder().newDocument();
+            org.w3c.dom.Node parent = document;
+            for (int event = parser.nextToken(); event != XmlPullParser.END_DOCUMENT; event = parser.nextToken()) {
+                switch (event) {
+                    case XmlPullParser.DOCDECL -> throw new IOException();
+                    case XmlPullParser.START_TAG -> {
+                        if (parser.getDepth() > 64) throw new IOException();
+                        parent = parent.appendChild(document.createElementNS(parser.getNamespace(), parser.getName()));
+                    }
+                    case XmlPullParser.END_TAG -> parent = parent.getParentNode();
+                    case XmlPullParser.TEXT, XmlPullParser.CDSECT, XmlPullParser.ENTITY_REF -> {
+                        String value = parser.getText();
+                        if (value == null) throw new IOException();
+                        if (parent != document) parent.appendChild(document.createTextNode(value));
+                        else if (!value.isBlank()) throw new IOException();
+                    }
+                }
+            }
+            if (parent != document || document.getDocumentElement() == null) throw new IOException();
+            return document.getDocumentElement();
         } catch (Exception invalid) { throw new IOException(invalid); }
     }
 

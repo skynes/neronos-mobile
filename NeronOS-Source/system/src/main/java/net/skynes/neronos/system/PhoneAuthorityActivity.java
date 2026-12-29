@@ -9,6 +9,7 @@ import android.view.MotionEvent;
 import android.view.WindowManager;
 import android.widget.*;
 import java.util.List;
+import net.skynes.neronos.bridge.LocalApproval;
 
 public final class PhoneAuthorityActivity extends Activity {
     private final CancellationSignal cancellation = new CancellationSignal();
@@ -72,24 +73,21 @@ public final class PhoneAuthorityActivity extends Activity {
             if (ownUpdates) grants.add(getString(R.string.own_update_authority));
             if (lifecycle) grants.add("Full Access: apps");
             save.setEnabled(false);
-            new BiometricPrompt.Builder(this).setTitle(getString(R.string.root_title))
+            LocalApproval.authenticate(new BiometricPrompt.Builder(this).setTitle(getString(R.string.root_title))
                     .setSubtitle(level).setDescription(String.join(", ", grants))
-                    .setAllowedAuthenticators(Authenticators.DEVICE_CREDENTIAL).build()
-                    .authenticate(cancellation, getMainExecutor(), new BiometricPrompt.AuthenticationCallback() {
-                        @Override public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult result) {
-                            if (!isFinishing() && !isDestroyed() && canSaveAuthority(needsDiagnostics)) {
-                                var editor = prefs.edit().putString("level", level);
-                                editor.putBoolean(ExternalInstaller.GRANT, install);
-                                editor.putBoolean(OwnInstaller.GRANT, ownUpdates);
-                                editor.putBoolean(RootDiagnostics.APP_LIFECYCLE, lifecycle);
-                                for (String program : boxes.keySet()) editor.putBoolean(program, grants.contains(program));
-                                Toast.makeText(PhoneAuthorityActivity.this, editor.commit() ? R.string.authority_saved
-                                        : R.string.authority_failed, Toast.LENGTH_LONG).show();
-                            }
-                            finish();
+                    .setAllowedAuthenticators(Authenticators.DEVICE_CREDENTIAL).build(),
+                    cancellation, getMainExecutor(), () -> {
+                        if (!isFinishing() && !isDestroyed() && canSaveAuthority(needsDiagnostics)) {
+                            var editor = prefs.edit().putString("level", level);
+                            editor.putBoolean(ExternalInstaller.GRANT, install);
+                            editor.putBoolean(OwnInstaller.GRANT, ownUpdates);
+                            editor.putBoolean(RootDiagnostics.APP_LIFECYCLE, lifecycle);
+                            for (String program : boxes.keySet()) editor.putBoolean(program, grants.contains(program));
+                            Toast.makeText(PhoneAuthorityActivity.this, editor.commit() ? R.string.authority_saved
+                                    : R.string.authority_failed, Toast.LENGTH_LONG).show();
                         }
-                        @Override public void onAuthenticationError(int code, CharSequence message) { finish(); }
-                    });
+                        finish();
+                    }, message -> finish());
         });
         body.addView(save);
         var scroll = new ScrollView(this);

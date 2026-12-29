@@ -6,6 +6,7 @@ import android.view.Display;
 import android.view.WindowManager;
 import com.f2p.neron.R;
 import com.f2p.neron.classes.device.AccessActivity;
+import net.skynes.neronos.bridge.LocalApproval;
 
 public final class PcConsent extends AccessActivity {
     private TrustedPc.Request active;
@@ -82,19 +83,16 @@ public final class PcConsent extends AccessActivity {
             finishApproval(request, days, false);
             return;
         }
-        new android.hardware.biometrics.BiometricPrompt.Builder(this).setTitle(getString(R.string.lan_pcs))
+        LocalApproval.authenticate(new android.hardware.biometrics.BiometricPrompt.Builder(this).setTitle(getString(R.string.lan_pcs))
                 .setSubtitle(request.key().substring(0, 16) + " · " + getString(days == 1 ? R.string.lan_day : R.string.lan_week))
                 .setAllowedAuthenticators(android.hardware.biometrics.BiometricManager.Authenticators.BIOMETRIC_STRONG
-                        | android.hardware.biometrics.BiometricManager.Authenticators.DEVICE_CREDENTIAL).build()
-                .authenticate(authentication, getMainExecutor(), new android.hardware.biometrics.BiometricPrompt.AuthenticationCallback() {
-                    @Override public void onAuthenticationSucceeded(android.hardware.biometrics.BiometricPrompt.AuthenticationResult result) {
-                        finishApproval(request, days, true);
-                    }
-                    @Override public void onAuthenticationError(int error, CharSequence message) {
-                        if (isFinishing() || isDestroyed() || request != TrustedPc.current(PcConsent.this)) return;
-                        decline();
-                        android.widget.Toast.makeText(PcConsent.this, message, android.widget.Toast.LENGTH_LONG).show();
-                    }
+                        | android.hardware.biometrics.BiometricManager.Authenticators.DEVICE_CREDENTIAL).build(),
+                authentication, getMainExecutor(), () -> {
+                    finishApproval(request, days, true);
+                }, message -> {
+                    if (isFinishing() || isDestroyed() || request != TrustedPc.current(PcConsent.this)) return;
+                    decline();
+                    if (message != null) android.widget.Toast.makeText(PcConsent.this, message, android.widget.Toast.LENGTH_LONG).show();
                 });
     }
 }

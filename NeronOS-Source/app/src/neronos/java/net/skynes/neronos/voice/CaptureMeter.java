@@ -31,7 +31,7 @@ public final class CaptureMeter {
         for (int index = start; index < end; index++) peak = Math.max(peak, Math.abs((int) samples[index]));
         int gain = peak == 0 ? 1 : Math.max(1, Math.min(32, 16384 / peak));
         if (gain > 1) {
-            for (int index = start; index < end; index++) samples[index] *= gain;
+            for (int index = start; index < end; index++) samples[index] = (short) (samples[index] * gain);
         }
         return gain;
     }

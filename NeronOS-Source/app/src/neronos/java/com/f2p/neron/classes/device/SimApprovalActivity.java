@@ -27,6 +27,7 @@ import net.skynes.neronos.SystemLink;
 import net.skynes.neronos.bridge.BridgePolicy;
 import net.skynes.neronos.bridge.ISimApproval;
 import net.skynes.neronos.bridge.SimPolicy;
+import net.skynes.neronos.bridge.LocalApproval;
 
 public final class SimApprovalActivity extends Activity {
     private static final int INITIAL = 101, RESOLVED = 102, SYSTEM = 104;
@@ -180,18 +181,13 @@ public final class SimApprovalActivity extends Activity {
     }
 
     private void authenticate() {
-        new BiometricPrompt.Builder(this).setTitle("Подтвердите действие с eSIM").setSubtitle(request.title)
+        LocalApproval.authenticate(new BiometricPrompt.Builder(this).setTitle("Подтвердите действие с eSIM").setSubtitle(request.title)
                 .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG
-                        | BiometricManager.Authenticators.DEVICE_CREDENTIAL).build()
-                .authenticate(auth, getMainExecutor(), new BiometricPrompt.AuthenticationCallback() {
-                    @Override public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult result) {
-                        authenticated = true;
-                        validate();
-                    }
-                    @Override public void onAuthenticationError(int error, CharSequence message) {
-                        if (!isDestroyed()) end("cancelled");
-                    }
-                });
+                        | BiometricManager.Authenticators.DEVICE_CREDENTIAL).build(),
+                auth, getMainExecutor(), () -> {
+                    authenticated = true;
+                    validate();
+                }, message -> { if (!isDestroyed()) end("cancelled"); });
     }
 
     static Intent settingsIntent(SimRequest request) {

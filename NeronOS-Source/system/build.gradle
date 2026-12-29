@@ -1,7 +1,7 @@
 plugins { id 'com.android.application' }
 
 android {
-    namespace 'net.skynes.neronos.system'
+    namespace = 'net.skynes.neronos.system'
     compileSdk 36
     sourceSets.main.res.srcDir rootProject.file('dialogs/res')
     defaultConfig {

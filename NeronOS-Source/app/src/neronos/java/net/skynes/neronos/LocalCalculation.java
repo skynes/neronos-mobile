@@ -5,8 +5,8 @@ import java.util.regex.Pattern;
 
 final class LocalCalculation {
     private static final Pattern REQUEST = Pattern.compile(
-            "(?iu)^(?:(посчитай|вычисли|рассчитай|сколько будет|calculate|compute|what is)\\s*:?\\s*)?"
-                    + "([0-9.,+*/×÷−()\\s-]+?)[.=?]?(?:\\s*(?:только число|only the number|number only)\\.?)?$");
+            "(?iu)^(?:(посчитай|вычисли|рассчитай|сколько будет|calculate|compute|what is)\\s*+(?::\\s*+)?)?"
+                    + "([0-9.,+*/×÷−()\\s-]++)[=?]?(?:\\s*+(?:только число|only the number|number only)\\.?)?$");
     private final String expression;
     private int position;
 
@@ -19,7 +19,8 @@ final class LocalCalculation {
         var request = REQUEST.matcher(text);
         if (!request.matches()) return null;
         String source = request.group(2).strip().replace('×', '*').replace('÷', '/').replace('−', '-').replace(',', '.');
-        if (!source.matches(".*[0-9].*") || !source.matches(".*[+*/-].*")) return null;
+        if (source.endsWith(".")) source = source.substring(0, source.length() - 1).stripTrailing();
+        if (source.chars().noneMatch(Character::isDigit) || source.chars().noneMatch(token -> "+*/-".indexOf(token) >= 0)) return null;
         if (request.group(1) == null && (source.matches("[+-]?[0-9.]+")
                 || source.matches("[0-9]{1,4}[-/][0-9]{1,2}[-/][0-9]{1,4}"))) return null;
         var parser = new LocalCalculation(source);

@@ -23,6 +23,7 @@ import java.util.Set;
 import net.skynes.neronos.bridge.BridgePolicy;
 import net.skynes.neronos.bridge.ISimApproval;
 import net.skynes.neronos.bridge.SimPolicy;
+import net.skynes.neronos.bridge.LocalApproval;
 
 public final class SimOperationActivity extends Activity {
     private static final int INITIAL = 21, RESOLVED = 22;
@@ -140,19 +141,14 @@ public final class SimOperationActivity extends Activity {
             progress.setText("Ожидание подтверждения владельца");
             setContentView(progress);
             progress.postDelayed(() -> { if (!submitted && !isFinishing()) complete("expired"); }, 120000);
-            new BiometricPrompt.Builder(this).setTitle(title)
+            LocalApproval.authenticate(new BiometricPrompt.Builder(this).setTitle(title)
                     .setDescription(deleting ? "Профиль исчезнет с телефона. Может понадобиться новый QR-код. Тариф не отменяется."
                             : renaming ? "Новое имя: «" + nickname + "». Активность профиля не изменится."
                             : disabling ? "Связь и мобильный интернет через эту eSIM отключатся. Профиль останется на телефоне."
                             : "Возможны расходы по тарифу и потеря связи. Подтвердите только свой запрос.")
                     .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG
-                            | BiometricManager.Authenticators.DEVICE_CREDENTIAL).build()
-                    .authenticate(auth, getMainExecutor(), new BiometricPrompt.AuthenticationCallback() {
-                        @Override public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult result) { execute(); }
-                        @Override public void onAuthenticationError(int error, CharSequence message) {
-                            if (!submitted) complete("cancelled");
-                        }
-                    });
+                            | BiometricManager.Authenticators.DEVICE_CREDENTIAL).build(),
+                    auth, getMainExecutor(), this::execute, message -> { if (!submitted) complete("cancelled"); });
         } catch (RuntimeException denied) { complete("blocked"); }
     }
 

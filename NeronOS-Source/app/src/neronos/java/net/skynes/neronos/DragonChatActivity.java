@@ -583,7 +583,7 @@ public class DragonChatActivity extends AppCompatActivity implements DialogVoice
 
     private void runQuickCommand(LocalCommand command, String text, CommandTiming timing) {
         android.content.Context context = this;
-        if (text.matches(".*[А-Яа-яЁё].*")) {
+        if (text.chars().anyMatch(letter -> (letter >= 'А' && letter <= 'я') || letter == 'Ё' || letter == 'ё')) {
             var config = new android.content.res.Configuration(getResources().getConfiguration());
             config.setLocale(java.util.Locale.forLanguageTag("ru"));
             context = createConfigurationContext(config);

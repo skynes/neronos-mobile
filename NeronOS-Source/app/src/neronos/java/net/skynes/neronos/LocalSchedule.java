@@ -7,7 +7,7 @@ import java.util.regex.Pattern;
 
 record LocalSchedule(String name, JsonObject args) {
     private static final Pattern AGENT = Pattern.compile("(?iu)(?:запусти|запускай) +(локального|облачного) +агента");
-    private static final Pattern TASK = Pattern.compile("\\[([^\\]]{1,80})\\] *: *(.+)");
+    private static final Pattern TASK = Pattern.compile("\\[([^\\]]{1,80})\\] *+: *+(.++)");
     private static final Pattern ASK = Pattern.compile("(?iu)(?:спроси|спрашивай) +(локальную|облачную) +(модель|нейронку|нейросеть)");
     private static final Pattern TIME = Pattern.compile("(?:^| )(?:(через|каждые|каждый|каждую) (?:(\\d{1,5}) )?(минуту|минуты|минут|час|часа|часов)|(?:ежедневно|каждый день) в (\\d{1,2}:\\d{2}))(?= |$)");
     private static final Pattern MANAGE = Pattern.compile("(отмени|удали|приостанови|возобнови) задачу ([a-f0-9]{8})");

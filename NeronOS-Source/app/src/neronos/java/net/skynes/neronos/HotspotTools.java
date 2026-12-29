@@ -23,7 +23,7 @@ public final class HotspotTools {
     }
 
     private static final java.util.regex.Pattern RENAME = java.util.regex.Pattern.compile(
-            "(?iu)^(?:нерон,? +)?(?:переименуй (?:точку доступа|раздачу) в|(?:измени|смени) (?:имя|название) (?:точки доступа|раздачи) на|rename hotspot to) +(.+)$");
+            "(?iu)^(?:нерон,? +)?(?:переименуй (?:точку доступа|раздачу) в|(?:измени|смени) (?:имя|название) (?:точки доступа|раздачи) на|rename hotspot to) ++(.++)$");
 
     static String requestedName(String text) {
         var match = RENAME.matcher(text.strip());

@@ -22,9 +22,11 @@ final class AppSearch {
             "komi", "aptoide", "appgallery", "apkmirror");
     private static final Pattern PACKAGE = Pattern.compile("[a-zA-Z][a-zA-Z0-9_]*(?:\\.[a-zA-Z][a-zA-Z0-9_]*)+");
     private static final Pattern REPO = Pattern.compile("[a-zA-Z0-9_-]+/[a-zA-Z0-9_][a-zA-Z0-9_.-]*");
-    private static final Pattern FDROID = Pattern.compile("href=\"https://f-droid.org/(?:[a-zA-Z_-]+/)?packages/([\\w.]+)/?\"[^>]*>.{0,2048}?<h4 class=\"package-name\">([^<]+)", Pattern.DOTALL);
-    private static final Pattern RUSTORE = Pattern.compile("href=\"/catalog/app/([\\w.]+)\"[^>]*>.{0,2048}?<p[^>]*>([^<]+)", Pattern.DOTALL);
-    private static final Pattern WHATSAPP = Pattern.compile("https://[a-z0-9.-]+\\.whatsapp\\.net/[^\\s\"<>]+/WhatsApp\\.apk\\?[^\\s\"<>]+", Pattern.CASE_INSENSITIVE);
+    private static final Pattern EXCLUDED_APK = Pattern.compile("debug|unsigned|x86|armeabi|armv7|split|testonly");
+    private static final Pattern ARM64 = Pattern.compile("arm64|aarch64", Pattern.CASE_INSENSITIVE);
+    private static final Pattern FDROID = Pattern.compile("href=\"https://f-droid\\.org/(?:[a-zA-Z_-]{1,32}/)?packages/([\\w.]{1,255})/?\"[^<>]{0,2048}>.{0,2048}?<h4 class=\"package-name\">([^<]{1,512})", Pattern.DOTALL);
+    private static final Pattern RUSTORE = Pattern.compile("href=\"/catalog/app/([\\w.]{1,255})\"[^<>]{0,2048}>.{0,2048}?<p[^<>]{0,2048}>([^<]{1,512})", Pattern.DOTALL);
+    private static final Pattern WHATSAPP = Pattern.compile("https://[a-z0-9.-]{1,240}\\.whatsapp\\.net/[^\\s\"<>?]{1,2048}/WhatsApp\\.apk\\?[^\\s\"<>]++", Pattern.CASE_INSENSITIVE);
     private static final Pattern COMMAND = Pattern.compile("(?iu)(установи|мне нужно установить|поставь|install|найди|find|search) (?:мне )?(приложение )?(.+?)(?: (?:через|из|в|во|via|on|in|from) (RuStore|рустор|F-?Droid|Komi(?: Store)?|RepoStore|Obtainium|Aptoide|AppGallery|APKMirror|всех магазинах|all))?");
 
     record Query(String text, String source, boolean install) {
@@ -303,7 +305,7 @@ final class AppSearch {
         for (var entry : latest.getAsJsonArray("assets")) {
             var asset = entry.getAsJsonObject();
             String file = field(asset, "name").toLowerCase(Locale.ROOT);
-            if (!file.endsWith(".apk") || file.matches(".*(debug|unsigned|x86|armeabi|armv7|split|testonly).*")) continue;
+            if (!file.endsWith(".apk") || EXCLUDED_APK.matcher(file).find()) continue;
             String url = field(asset, "browser_download_url");
             if (!url.regionMatches(true, 0, prefix, 0, prefix.length()) || !ApkRequest.secure(url)) continue;
             String hash = field(asset, "digest");
@@ -312,7 +314,7 @@ final class AppSearch {
             unique.putIfAbsent(hash.isEmpty() ? url : hash, asset);
         }
         var options = List.copyOf(unique.values());
-        var arm64 = options.stream().filter(asset -> field(asset, "name").matches("(?i).*(arm64|aarch64).*" )).toList();
+        var arm64 = options.stream().filter(asset -> ARM64.matcher(field(asset, "name")).find()).toList();
         if (arm64.size() == 1) options = arm64;
         if (options.size() != 1) throw new IOException("No unique compatible APK");
         var asset = options.get(0);
