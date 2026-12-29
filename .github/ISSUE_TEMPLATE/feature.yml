@@ -1,0 +1,27 @@
+name: Предложение функции
+description: Опишите задачу, которую сейчас трудно решить в NeronOS.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Используйте вымышленные примеры без личных данных. Не описывайте здесь уязвимости — см. `SECURITY.md`.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Что хотите сделать и что мешает?
+      description: Опишите конкретную ситуацию и как справляетесь сейчас.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Как должна работать функция?
+      description: Приведите пример действия и результата, по которому можно проверить, что задача решена.
+    validations:
+      required: true
+  - type: textarea
+    id: permissions
+    attributes:
+      label: Что должен контролировать владелец?
+      description: Если нужны данные или системные права, когда запрашивать согласие и что делать при отказе?

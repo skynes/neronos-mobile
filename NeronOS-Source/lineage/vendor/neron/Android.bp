@@ -1,0 +1,15 @@
+// Dedicated matching app certificates, never the platform key. Keep Soong's APK checks.
+android_app_import {
+    name: "NeronClient",
+    apk: "NeronClient.apk",
+    product_specific: true,
+    preprocessed: true,
+}
+
+android_app_import {
+    name: "NeronSystem",
+    apk: "NeronSystem.apk",
+    product_specific: true,
+    privileged: true,
+    preprocessed: true,
+}

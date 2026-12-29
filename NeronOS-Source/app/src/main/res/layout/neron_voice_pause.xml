@@ -1,0 +1,7 @@
+<Button xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/voice_pause" style="@style/HomeAction"
+    android:layout_marginHorizontal="22dp" android:layout_marginVertical="8dp"
+    android:minHeight="48dp" android:paddingVertical="8dp"
+    android:filterTouchesWhenObscured="true" android:saveEnabled="false"
+    android:accessibilityLiveRegion="polite" android:textColor="#A5E7FF"
+    android:text="@string/voice_pause" />

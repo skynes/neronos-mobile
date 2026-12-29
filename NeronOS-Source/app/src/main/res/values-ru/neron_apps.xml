@@ -1,0 +1,74 @@
+﻿<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation,PluralsCandidate">
+    <string name="store_assistant">Neron · Помощник магазинов</string>
+    <string name="store_assistant_description">Читает видимую карточку RuStore или AppGallery до 30 секунд после запроса. Один раз нажимает «Установить» при совпадении карточки. Не подтверждает системные запросы и покупки.</string>
+    <item name="app_manager_search" type="id" />
+    <item name="app_manager_install" type="id" />
+    <item name="app_manager_usage" type="id" />
+    <item name="app_manager_status" type="id" />
+    <item name="app_manager_list" type="id" />
+    <item name="app_manager_journal" type="id" />
+    <string name="app_manager_title">Управление приложениями</string>
+    <string name="app_manager_search">Поиск видимых приложений или пакета</string>
+    <string name="app_manager_install">Установить APK</string>
+    <string name="apk_authority">Установка APK: Ask / Full Access</string>
+    <string name="own_updates">Обновления приложений Neron</string>
+    <string name="neron_updates">Обновления NeronOS</string>
+    <string name="update_channel">Канал: %1$s</string>
+    <string name="update_channel_title">Канал обновлений ОС и приложений</string>
+    <string-array name="update_channels"><item>Stable · стабильный</item><item>Beta · тестовый</item></string-array>
+    <string name="update_firmware">Обновление системы</string>
+    <string name="update_needs_rom">Для обновления системы по воздуху нужна совместимая сборка NeronOS начиная с dev12.</string>
+    <string name="update_beta_warning">Вы будете получать ранние версии ОС и приложений. В них возможны ошибки. При возврате на Stable может потребоваться дождаться нового выпуска. Режим установки не изменится.</string>
+    <string name="update_stable_wait">Бета-обновления больше не будут предлагаться. Текущие версии останутся до выхода более новых стабильных. Смена канала не сбрасывает данные.</string>
+    <string name="update_switch">Сменить канал</string>
+    <string-array name="own_update_modes">
+        <item>Вручную — только по запросу</item>
+        <item>В безлимитной сети, с подтверждением установки</item>
+        <item>Автоматически в безлимитной сети при разблокированном телефоне</item>
+        <item>Только уведомлять, без скачивания APK</item>
+    </string-array>
+    <string name="own_update_available">Доступно обновление %1$s. Нажмите, чтобы открыть настройки обновлений.</string>
+    <string name="own_update_now">Проверить сейчас</string>
+    <string name="own_update_queued">Проверка в очереди. Результат — в журнале. Установка с подтверждением.</string>
+    <string name="own_update_requirements">Разрешите уведомления и установку APK из Neron.</string>
+    <string name="own_update_grant">Режим не изменён. Нужны совместимый NeronSystem и отдельное разрешение в настройках «Установка APK».</string>
+    <string name="apk_store_needed">Чтобы открыть %1$s в RuStore, нужно установить сам RuStore. Продолжить?</string>
+    <string name="apk_card">Запрошена карточка RuStore. Это ещё не установка.</string>
+    <string name="apk_failed">Не удалось передать APK. Проверьте источник, установленную версию и доступность NeronSystem.</string>
+    <string name="apk_submitted">APK передан Android. Результат — в журнале управления приложениями.</string>
+    <string name="app_manager_usage_settings">Доступ к статистике</string>
+    <string name="app_manager_loading">Загрузка видимых приложений…</string>
+    <string name="app_manager_count">Запускаемых приложений: %1$d</string>
+    <string name="app_manager_count_no_usage">Запускаемых приложений: %1$d · доступ к статистике не выдан</string>
+    <string name="app_manager_no_matches">Видимых приложений не найдено</string>
+    <string name="app_manager_active">Активное приложение: %1$s</string>
+    <string name="app_manager_active_unknown">Активное приложение: недоступно (выдайте доступ к статистике)</string>
+    <string name="app_manager_origin">%1$s · %2$s</string>
+    <string name="app_manager_usage_missing">статистика недоступна</string>
+    <string name="app_manager_open">Открыть</string>
+    <string name="app_manager_info">Сведения</string>
+    <string name="app_manager_uninstall">Удалить</string>
+    <string name="app_manager_details">Пакет: %1$s\nИсточник: %2$s\nСтатистика: %3$s\nLauncher activity: %4$s\n\nУдержание не обходит подтверждение Android.</string>
+    <string name="app_manager_uninstall_confirm">Удалить %1$s (%2$s)? Android покажет итоговое подтверждение. Отмена не изменит приложение.</string>
+    <string name="app_manager_uninstall_self">Neron не может удалить сам себя.</string>
+    <string name="app_manager_uninstall_system">Системные приложения здесь защищены; откройте сведения Android для доступных действий.</string>
+    <string name="app_manager_install_confirm">Установить %1$s (%2$s)? APK подписан тем же сертификатом, что и Neron. Android покажет итоговое подтверждение.</string>
+    <string name="app_manager_install_started">Пакет передан Android на подтверждение…</string>
+    <string name="app_manager_install_failed">APK отклонён: %1$s</string>
+    <string name="app_manager_journal">Операции с пакетами</string>
+    <string name="app_manager_journal_empty">Операций с пакетами ещё не было.</string>
+    <string name="store_title">Источники приложений</string>
+    <string name="store_searching">Ищу приложения…</string>
+    <string name="apk_background">Full Access: установка в фоне. Можно закрыть этот экран.</string>
+    <string name="store_installed">Установка проверена.</string>
+    <string name="store_already">Приложение уже установлено.</string>
+    <string name="store_empty">Нет совпадений: %1$s.</string>
+    <string name="store_pick">%1$s: выберите приложение и источник для установки.</string>
+    <string name="store_unavailable">Недоступны: %1$s</string>
+    <string name="store_external">Открыт внешний поиск. Установка не подтверждена.</string>
+    <string name="store_web">Искать в браузере: %1$s</string>
+    <string name="store_all">Искать во всех магазинах</string>
+    <string name="store_unverified">Не удалось подтвердить установку.</string>
+    <string name="store_file">Установить скачанный APK…</string>
+    <string name="store_dependency">Чтобы открыть %1$s, нужно установить %2$s. Продолжить?</string>
+</resources>

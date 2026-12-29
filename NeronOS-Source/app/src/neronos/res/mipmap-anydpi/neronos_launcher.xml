@@ -1,0 +1,12 @@
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/neronos_icon_background" />
+    <foreground>
+        <inset android:drawable="@drawable/logo" android:inset="16%" />
+    </foreground>
+    <monochrome>
+        <vector android:width="108dp" android:height="108dp"
+            android:viewportWidth="108" android:viewportHeight="108">
+            <path android:fillColor="#FFFFFF" android:pathData="M34,76V32H44L64,60V32H74V76H64L44,48V76Z" />
+        </vector>
+    </monochrome>
+</adaptive-icon>

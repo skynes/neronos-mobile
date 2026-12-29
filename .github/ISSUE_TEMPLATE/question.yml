@@ -1,0 +1,21 @@
+name: Вопрос по проекту
+description: Спросите о сборке, настройке или устройстве NeronOS.
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Обсуждение публичное. Не прикладывайте конфигурации с ключами, журналы телефона и личные данные.
+        Об уязвимостях сообщайте приватно по инструкции в `SECURITY.md`.
+  - type: textarea
+    id: question
+    attributes:
+      label: Что хотите выяснить?
+      description: Укажите, над какой задачей работаете и к какой части проекта относится вопрос.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Что уже пробовали?
+      description: Добавьте ссылку на инструкцию и, если важно, версии инструментов или сборки.

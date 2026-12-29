@@ -1,0 +1,9 @@
+android_app {
+    name: "NeronNetworkPolicy",
+    system_ext_specific: true,
+    certificate: "platform",
+    platform_apis: true,
+    srcs: ["src/ThresholdService.java", "src/Threshold.java", "aidl/**/*.aidl"],
+    aidl: { local_include_dirs: ["aidl"] },
+    optimize: { enabled: false },
+}

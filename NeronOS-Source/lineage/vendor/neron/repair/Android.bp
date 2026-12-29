@@ -1,0 +1,13 @@
+java_defaults {
+    name: "neron_repair_defaults",
+    system_ext_specific: true,
+    certificate: "platform",
+    platform_apis: true,
+    srcs: ["src/*.java"],
+    optimize: { enabled: false },
+}
+
+android_app {
+    name: "NeronRepair",
+    defaults: ["neron_repair_defaults"],
+}

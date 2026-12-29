@@ -1,0 +1,75 @@
+name: Community build
+description: Submit a NeronOS build for review and publication.
+title: '[Community build] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. We review source changes first. Binary-only submissions are not eligible.
+        Follow “Share a community build” in docs/build.md. The offline checker currently covers full A/B OTAs only.
+        Never include signing keys, tokens, serial numbers, IMEI or raw device logs.
+        For vulnerabilities, follow SECURITY.md instead.
+  - type: input
+    id: device
+    attributes:
+      label: Device and codename
+      description: Include the manufacturer, exact model number, regional variant and device codename.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Public source permalink at the exact NeronOS commit
+      description: Link to the full commit in your public fork, not a moving branch or tag.
+    validations:
+      required: true
+  - type: textarea
+    id: changes
+    attributes:
+      label: Upstream base, submitted commit and public diff
+      description: Give both full Git IDs, a compare or PR URL and a summary of changes. Link all patches outside this repo. If unchanged, give the same ID twice and say so.
+    validations:
+      required: true
+  - type: input
+    id: release
+    attributes:
+      label: Build download or release URL
+      description: Link to ota.zip, NeronClient.apk, NeronSystem.apk, manifest.xml, changes.patch and inventory.json. Do not use private or expiring credentials.
+    validations:
+      required: true
+  - type: input
+    id: inventory
+    attributes:
+      label: SHA-256 of inventory.json
+      description: Paste the 64 lowercase hexadecimal characters printed by community_build.py. A checksum alone is not proof of origin.
+    validations:
+      required: true
+  - type: textarea
+    id: checksums
+    attributes:
+      label: Artifact names and SHA-256 checksums
+      description: Copy the five top-level file hashes from inventory.json, one per line. Do not paste the entire inventory here.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Source revisions and build instructions
+      description: Link the pinned LineageOS manifest, kernel and device trees, Neron-Android revisions, vendor and prebuilt sources with hashes, toolchain, build flags and commands. Give the ROM and APK versions, signing method and public certificate fingerprints only.
+    validations:
+      required: true
+  - type: textarea
+    id: testing
+    attributes:
+      label: Tests and known issues
+      description: Separate build validation from boot and hardware tests. Say explicitly if you have not tested on a physical device.
+    validations:
+      required: true
+  - type: checkboxes
+    id: distribution
+    attributes:
+      label: Publication
+      options:
+        - label: I have permission to share these artifacts and authorize NeronOS to publish the submitted build.
+          required: true

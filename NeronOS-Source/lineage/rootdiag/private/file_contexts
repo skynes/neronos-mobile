@@ -1,0 +1,2 @@
+/system/bin/neron_rootdiag    u:object_r:neron_rootdiag_exec:s0
+/dev/socket/neron_rootdiag    u:object_r:neron_rootdiag_socket:s0

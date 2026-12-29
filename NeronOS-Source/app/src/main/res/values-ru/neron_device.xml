@@ -1,0 +1,34 @@
+<resources>
+    <string name="device_title">Связь с аккаунтом</string>
+    <string name="device_intro">Запросы с neron.one приходят при ручной проверке. Каждый раз вы решаете, передавать ли процент заряда и состояние зарядки.</string>
+    <string name="device_unlinked">Телефон не привязан</string>
+    <string name="device_instructions">Введите одноразовый код из своего аккаунта Neron. Он действует 5 минут. Чужой код привяжет телефон к чужому аккаунту.</string>
+    <string name="device_code_hint">Код привязки</string>
+    <string name="device_pair">Привязать телефон</string>
+    <string name="device_linked">Телефон привязан</string>
+    <string name="device_details">Телефон %1$s\nПривязка %2$s · действует до %3$s</string>
+    <string name="device_check">Проверить запросы</string>
+    <string name="device_rotate">Обновить ключ доступа</string>
+    <string name="device_revoke">Отвязать телефон</string>
+    <string name="device_revoke_warning">Телефон удалит ключ и неотправленный отчёт. Без связи с сервером доступ нужно будет отозвать в аккаунте Neron.</string>
+    <string name="device_retry">Повторить отправку отчёта</string>
+    <string name="device_pending">Сервер ещё не подтвердил отчёт. При повторной отправке телефон использует сохранённый ответ.</string>
+    <string name="device_busy">Подождите…</string>
+    <string name="device_empty">Связь есть. Новых запросов нет.</string>
+    <string name="device_request">Передать заряд и состояние зарядки аккаунту на neron.one?\n\nПривязка %1$s · запрос %2$s\nНа подтверждение есть до 30 секунд.</string>
+    <string name="device_confirm">Передать один раз</string>
+    <string name="device_cancel">Не сейчас</string>
+    <string name="device_cancelled">Данные не отправлены. Запрос доступен до истечения срока.</string>
+    <string name="device_sent">Сервер получил данные о заряде.</string>
+    <string name="device_battery_error">Телефон не передал заряд. Сервер получил сообщение об ошибке.</string>
+    <string name="device_rotated">Ключ обновлён. Прежний ключ больше не действует.</string>
+    <string name="device_revoked">Доступ отозван.</string>
+    <string name="device_revoke_offline">Привязка удалена с телефона. Сервер не подтвердил отзыв. Отзовите доступ в аккаунте Neron.</string>
+    <string name="device_bad_code">Проверьте код или получите новый в аккаунте Neron.</string>
+    <string name="device_key_lost">Ключ недоступен. Отзовите прежнюю привязку в аккаунте и получите новый код.</string>
+    <string name="device_auth_error">Доступ закончился или был отозван. Привяжите телефон заново.</string>
+    <string name="device_expired">Запрос больше недоступен. Проверьте запросы заново.</string>
+    <string name="device_network_error">Не удалось связаться с сервером. Проверьте соединение.</string>
+    <string name="device_storage_error">Нет доступа к защищённому хранилищу. Откройте экран ещё раз.</string>
+    <string name="device_server_error">Сервер не подтвердил операцию. Проверьте совместимость версий.</string>
+</resources>

@@ -1,0 +1,90 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <color name="neronos_icon_background">#19091D</color>
+    <attr name="homeBackdrop" format="reference|color" />
+    <attr name="homeInk" format="color" />
+    <attr name="homeMuted" format="color" />
+    <attr name="homeTile" format="reference" />
+    <style name="NeronHome" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:alertDialogTheme">@style/NeronAlert</item>
+        <item name="alertDialogTheme">@style/NeronCompatAlert</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/neronos_launcher</item>
+        <item name="android:windowSplashScreenBackground">#0D0D19</item>
+        <item name="android:windowBackground">#0D0D19</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="colorAccent">#99DAFF</item>
+        <item name="colorPrimary">#151426</item>
+        <item name="homeBackdrop">@drawable/neron_backdrop</item>
+        <item name="homeInk">#F6F6FF</item>
+        <item name="homeMuted">#BFC1DB</item>
+        <item name="homeTile">@drawable/neron_tile</item>
+    </style>
+    <style name="NeronHome.Assistant">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:backgroundDimEnabled">false</item>
+    </style>
+    <style name="NeronHome.Light">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowBackground">#F8F9FF</item>
+        <item name="homeBackdrop">#F8F9FF</item>
+        <item name="homeInk">#10132D</item>
+        <item name="homeMuted">#232239</item>
+        <item name="homeTile">@drawable/neron_home_light_tile</item>
+    </style>
+    <style name="HomeAction" parent="Widget.AppCompat.Button.Borderless">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">60dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingHorizontal">10dp</item>
+        <item name="android:paddingVertical">12dp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">?attr/homeInk</item>
+        <item name="android:background">?attr/homeTile</item>
+    </style>
+    <string name="home_brand" translatable="false">NeronOS</string>
+    <string name="home_greet">Wave to Neron</string>
+    <string name="home_open">Neron web · Sign in</string>
+    <string name="home_settings">Settings</string>
+    <string name="home_light">Light Home</string>
+    <string name="home_dark">Dark Home</string>
+    <string name="home_online">Online</string>
+    <string name="home_offline">Offline</string>
+    <string name="home_unknown">Network unavailable</string>
+    <string name="home_status">%1$s · Battery %2$d%%</string>
+    <string name="home_about">Skynes · skynes.net · Android %1$s</string>
+    <string name="home_apps">Apps</string>
+    <string name="home_search">Search apps or package names</string>
+    <item name="home_filter" type="id" />
+    <string name="home_favorite_hint">Long press an app to pin or unpin it.</string>
+    <string name="home_no_matches">No matching apps</string>
+    <string name="home_pinned">Pinned · %1$s</string>
+    <string name="home_drag">Wave to Neron or drag sideways</string>
+    <string name="mirror_play">Play with Neuron. Tap a star or drag the dragon to an edge.</string>
+    <string name="mirror_tools">Developer tools</string>
+    <string name="mirror_dev_title">Home developer mode</string>
+    <string name="mirror_dev_message">Show the tools icon until you leave Home. This does not enable Android developer options or USB debugging.</string>
+    <string name="mirror_dev_enable">Show tools</string>
+    <string name="mirror_menu">Apps and settings</string>
+    <string name="mirror_back">Return to Neuron</string>
+    <string name="home_pick">Choose home app</string>
+    <string name="home_disconnected">NeronOS System not connected</string>
+    <string name="home_build_info">%1$s · Client %2$s (%3$d)\n%4$s\nSystem service: %5$s</string>
+    <string name="home_connected">Connected · App mode</string>
+    <string name="home_preinstalled">Connected · System mode</string>
+    <string name="home_usb">USB audio input detected</string>
+    <string name="home_wired">Wired headset microphone detected</string>
+    <string name="home_no_input">No USB or wired audio input found</string>
+    <string name="home_wifi" translatable="false">Wi‑Fi</string>
+    <string name="home_wifi_on">Wi‑Fi on</string>
+    <string name="home_wifi_off">Wi‑Fi off</string>
+    <string name="home_enable_wifi">Turn Wi-Fi on</string>
+    <string name="home_disable_wifi">Turn Wi-Fi off</string>
+    <string name="home_wifi_settings">Wi-Fi settings</string>
+    <string name="home_unavailable">Could not open. Try again.</string>
+</resources>

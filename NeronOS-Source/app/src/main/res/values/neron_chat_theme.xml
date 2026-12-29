@@ -1,0 +1,46 @@
+<resources>
+    <style name="NeronChatDark" parent="NeronHome">
+        <item name="colorAccent">@android:color/system_accent1_200</item>
+        <item name="android:colorAccent">@android:color/system_accent1_200</item>
+        <item name="android:windowBackground">@android:color/system_neutral1_900</item>
+        <item name="homeBackdrop">@android:color/system_neutral1_900</item>
+        <item name="homeInk">@android:color/system_neutral1_50</item>
+        <item name="homeMuted">@android:color/system_neutral2_200</item>
+        <item name="homeTile">@drawable/neron_chat_tile</item>
+        <item name="chatSurface">@android:color/system_neutral2_800</item>
+        <item name="chatOnAccent">@android:color/system_accent1_900</item>
+    </style>
+    <style name="NeronChatLight" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:alertDialogTheme">@style/NeronAlert</item>
+        <item name="alertDialogTheme">@style/NeronCompatAlert</item>
+        <item name="colorAccent">@android:color/system_accent1_600</item>
+        <item name="android:colorAccent">@android:color/system_accent1_600</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowBackground">@android:color/system_neutral1_50</item>
+        <item name="homeBackdrop">@android:color/system_neutral1_50</item>
+        <item name="homeInk">@android:color/system_neutral1_900</item>
+        <item name="homeMuted">@android:color/system_neutral2_700</item>
+        <item name="homeTile">@drawable/neron_chat_tile</item>
+        <item name="chatSurface">@android:color/system_neutral2_100</item>
+        <item name="chatOnAccent">@android:color/white</item>
+    </style>
+    <attr name="chatSurface" format="color" />
+    <attr name="chatOnAccent" format="color" />
+    <style name="NeronChatOverlay">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:backgroundDimEnabled">false</item>
+    </style>
+    <style name="ChatLabel" parent="LocalLabel">
+        <item name="android:textColor">?attr/homeMuted</item>
+    </style>
+    <style name="ChatHeading" parent="LocalHeading">
+        <item name="android:textColor">?attr/homeInk</item>
+    </style>
+    <style name="ChatSend" parent="HomeAction">
+        <item name="android:backgroundTint">?attr/colorAccent</item>
+        <item name="android:textColor">?attr/chatOnAccent</item>
+    </style>
+</resources>

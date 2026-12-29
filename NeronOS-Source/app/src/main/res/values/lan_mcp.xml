@@ -1,0 +1,63 @@
+<resources>
+    <string name="lan_pcs">Trusted computers · ADB</string>
+    <string name="lan_pending">Review ADB request</string>
+    <string name="lan_compare">Compare SHA-256 on your PC. ADB · %1$s\n%2$s</string>
+    <string name="lan_empty">No active requests or trusted PCs. Enable ADB transport first.</string>
+    <string name="lan_revoke_pc">Revoke %1$s · %2$d min left</string>
+    <string name="lan_day">24 hours</string>
+    <string name="lan_granted">ADB access granted: %1$s</string>
+    <string name="lan_not_granted">Access not granted. Send a new request from the computer.</string>
+    <string name="lan_week">7 days</string>
+    <string name="neron_security">Security</string>
+    <string name="neron_auth" translatable="false">Neron Auth</string>
+    <string name="auth_full_required">Enable remote control and select Full Access first.</string>
+    <string name="auth_unavailable">Strong biometrics are unavailable. Check Android settings.</string>
+    <string name="auth_disabled">Off · enable with biometrics</string>
+    <string name="auth_enabled">On · approved recipes only</string>
+    <string name="auth_description">Neron can repeat approved actions in compatible apps even when locked. You approve each recipe separately. A change in terms stops the repeat. Neron does not read protected screens or replace authentication required by the app.\n\nTurning off Neron Auth revokes these permissions. Create the recipes again after re-enabling it.</string>
+    <string name="auth_biometric">Allow approved recipes to run without additional prompts, even when locked?</string>
+    <string name="auth_consent">Neron Auth · “%1$s”\n%2$s\n\nAllow the agent in this chat to repeat this action through the app even when locked? Charges may apply. Check all terms. Revoke under Security or delete the recipe.\n\nTerms from the app:\n%3$s</string>
+    <string name="remote_access_type">Access level</string>
+    <string name="remote_confirm">Ask before changing settings</string>
+    <string name="remote_basic" translatable="false">Basic</string>
+    <string name="remote_standard" translatable="false">Standard</string>
+    <string name="remote_extended" translatable="false">Extended</string>
+    <string name="esim_on">on</string>
+    <string name="esim_off">off</string>
+    <string name="esim_input">Enter eSIM code locally</string>
+    <string name="esim_prompt">Check request %3$s. Download and enable %1$s, select it for mobile data. Roaming: %2$s. Charges may apply. Enter the LPA code only here, not in chat.</string>
+    <string name="esim_no_request">No pending eSIM input request</string>
+    <string name="esim_invalid">Invalid code or expired request</string>
+    <string name="remote_full">Full Access</string>
+    <string name="remote_full_description">Basic and Standard automate media volume and brightness. Extended and Full Access add auto-rotate and screen timeout. Neron Hands: Extended asks to read a window. Full Access can open Android apps, read text and screenshots, control the screen and send messages without prompting. With system permissions, Full Access can silently read traffic, change roaming, limits and warnings, configure, disable or permanently delete eSIMs, even while locked. Charges and loss of connectivity are possible. Turning remote control off resets the level to Ask.</string>
+    <string name="remote_write_settings">Allow Android system settings changes</string>
+    <string name="remote_media_active">Volume and brightness can change without confirmation</string>
+    <string name="remote_full_active">Four device settings can change without confirmation</string>
+    <string name="remote_hands_full_active">Full Access · Settings and Hands without prompts</string>
+    <string name="remote_control_title">Remote control</string>
+    <string name="remote_control_description">Allow remote commands from your personal Neron chats. Connected tools can read app screens, tap and send messages. Turning this off also disconnects local MCP. Local commands on this phone still work.</string>
+    <string name="lan_title">Local MCP</string>
+    <string name="home_mcp_settings">MCP settings</string>
+    <string name="lan_android_settings">Android settings</string>
+    <string name="lan_enable">Enable MCP</string>
+    <string name="lan_disable">Disable MCP</string>
+    <string name="lan_description">Choose one connection. The computer gets the selected access level. Full Access can read screens, send messages and change settings. Locking disconnects the client. Changing the level stops MCP. Debugging grants additional privileges.</string>
+    <string name="lan_adb">USB · ADB with debugging</string>
+    <string name="lan_accessory">USB · Accessory without debugging</string>
+    <string name="lan_usb_wait">Start USB Accessory on the computer, grant access and tap Enable MCP again</string>
+    <string name="lan_usb_start">Preparing USB</string>
+    <string name="lan_off">Access is off</string>
+    <string name="lan_wait">Waiting for private Wi-Fi without VPN</string>
+    <string name="lan_active">MCP is on · Local Wi-Fi only</string>
+    <string name="lan_notice">Allow notifications to see the active connection and stop it at any time.</string>
+    <string name="lan_show">Pair computer · Show QR</string>
+    <string name="lan_hide">Hide pairing code</string>
+    <string name="lan_revoke">Revoke access and replace QR</string>
+    <string name="lan_hint">This code grants access until replaced or MCP is disabled. Use only on a trusted computer.</string>
+    <string name="lan_manual">Enter manually</string>
+    <string name="lan_copy">Copy</string>
+    <string name="lan_share">Share</string>
+    <string name="lan_copy_qr">Copy MCP pairing code</string>
+    <string name="lan_routed">Allow connections from other private subnets (trusted routers only)</string>
+    <string name="lan_back">Back</string>
+</resources>

@@ -1,0 +1,3 @@
+<resources>
+    <string name="wifi_tether_configure_ssid_default" translatable="false">Neron</string>
+</resources>

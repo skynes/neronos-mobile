@@ -1,0 +1,7 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <GridView android:id="@+id/pwa_grid" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:numColumns="auto_fit" android:columnWidth="68dp" android:gravity="center" android:stretchMode="columnWidth" />
+    <TextView android:id="@+id/pwa_empty" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:gravity="center" android:background="#990E1420" android:textColor="#FFFFFF" android:text="@string/pwa_channel" />
+</FrameLayout>

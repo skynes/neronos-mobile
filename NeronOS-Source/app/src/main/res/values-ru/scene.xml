@@ -1,0 +1,80 @@
+<resources>
+    <string name="scene_settings">Настройки виджета</string>
+    <string name="scene_remove_widget">Убрать виджет с этого стола</string>
+    <string name="scene_remove_widget_confirm">Убрать виджет с этого стола?</string>
+    <string name="scene_remove_widget_action">Убрать</string>
+    <string name="scene_resize">Изменить размер виджета</string>
+    <string name="scene_opacity">Непрозрачность (%)</string>
+    <string name="scene_live">Часы и заряд · В реальном времени</string>
+    <string name="scene_privacy">Приватность виджетов</string>
+    <string name="scene_layers">Слои Home</string>
+    <string name="scene_clock_hide">Скрыть часы</string>
+    <string name="scene_clock_show">Показать часы</string>
+    <string name="scene_minutes">Часы без секунд</string>
+    <string name="scene_seconds">Часы с секундами</string>
+    <string name="scene_companion">Маленький дракон</string>
+    <string name="scene_companion_show">Показать маленького дракона</string>
+    <string name="scene_companion_hide">Скрыть маленького дракона</string>
+    <string name="scene_hide_dragon">Скрыть Нейрончика бессрочно</string>
+    <string name="scene_show_dragon">Вернуть Нейрончика</string>
+    <string name="scene_snooze">Скрыть Нейрончика на час</string>
+    <string name="scene_add_game">Добавить баскетбол на этот стол</string>
+    <string name="scene_remove_game">Убрать баскетбол с этого стола</string>
+    <string name="scene_game_hint">Смахните мяч для броска. Коснитесь мяча для паса Нейрончику. Если драконов двое, они сыграют в паре.</string>
+    <string name="scene_ball">Баскетбольный мяч</string>
+    <string name="scene_basketball">Баскетбол</string>
+    <string name="scene_temporary">Временная сцена</string>
+    <string name="scene_end">Завершить сценарий</string>
+    <string name="scene_play_now">Поиграть в баскетбол</string>
+    <string name="scene_presets">Библиотека пресетов</string>
+    <string name="scene_workshop_games">Во что поиграть с Нероном</string>
+    <string name="scene_workshop_disable">Отключить автопубликацию анонимных шаблонов на GitHub</string>
+    <string name="scene_workshop_enable">Разрешить автопубликацию анонимных шаблонов на GitHub</string>
+    <string name="scene_workshop_private">Автопубликация отключена на этом телефоне</string>
+    <string name="scene_workshop_auto">Новые анонимные шаблоны можно отправлять в Neron Workshop</string>
+    <string name="scene_preset_save">Сохранить личную копию сценария</string>
+    <string name="scene_preset_name">Название (1–40 знаков). Сохранятся и текущие данные виджетов</string>
+    <string name="scene_preset_saved">Сохранено на телефоне</string>
+    <string name="scene_preset_personal">Личный · %1$s</string>
+    <string name="scene_preset_start">Запустить</string>
+    <string name="scene_preset_delete">Удалить</string>
+    <string name="scene_preset_confirm">Удалить «%1$s» с телефона?</string>
+    <string name="scene_preset_removed">Личный пресет удалён</string>
+    <string name="scene_preset_refresh">Проверить обновления на GitHub · v%1$d</string>
+    <string name="scene_preset_loading">Проверяю Neron Workshop…</string>
+    <string name="scene_preset_updated">Библиотека обновлена</string>
+    <string name="scene_preset_current">Уже установлена последняя версия</string>
+    <string name="scene_preset_offline">Не удалось обновить библиотеку. Сохранена прежняя версия.</string>
+    <string name="scene_preset_busy">Сначала завершите текущий сценарий</string>
+    <string name="scene_preset_protected">Нельзя сохранить виджеты «Только на устройстве» или виджеты со сроком действия</string>
+    <string name="scene_preset_previous">Предыдущая страница Workshop</string>
+    <string name="scene_preset_next">Следующая страница Workshop</string>
+    <string name="scene_preset_previous_mine">Предыдущие личные пресеты</string>
+    <string name="scene_preset_next_mine">Ещё личные пресеты</string>
+    <string name="scene_preset_full">В личной библиотеке нет места. Удалите ненужные копии.</string>
+    <string name="scene_hoop">Корзина · очки: %1$d</string>
+    <string name="scene_empty">На этом столе нет виджетов</string>
+    <string name="scene_private">Я и Нерон</string>
+    <string name="scene_device">Только на устройстве</string>
+    <string name="scene_device_info">Скрыть виджет от Home MCP и запретить удалённые правки? Он останется на экране. Это не ограничит захват экрана и приложение виджета. История отмены очистится.</string>
+    <string name="scene_private_info">Разрешить своему Нерону читать и менять виджет и его сохранённые данные через Home MCP? Другим людям доступ не даётся. История отмены очистится.</string>
+    <string name="scene_program_error">Ошибка действия виджета: %1$s</string>
+    <string name="scene_note">Заметка</string>
+    <string name="scene_note_conflict">Не удалось сохранить заметку. Проверьте актуальный текст и права на изменение.</string>
+    <string name="scene_bind">Настроить виджет</string>
+    <string name="scene_widgets">Виджеты приложений</string>
+    <string name="scene_editor">Редактор сцен</string>
+    <string name="scene_desks">Рабочие столы</string>
+    <string name="scene_add">＋ Новый стол</string>
+    <string name="scene_unlock">Разблокировать слой</string>
+    <string name="scene_failed">Не удалось применить. Проверьте видимость слоя, ограничения и активный стол.</string>
+    <string-array name="scene_defaults"><item>Дом</item><item>Звёздный сад</item></string-array>
+    <string-array name="scene_edit">
+        <item>＋ Текст</item><item>＋ HTML-виджет</item><item>Небо</item><item>Переименовать</item>
+        <item>Рабочие столы</item><item>Отменить последнее изменение</item><item>Сбросить все столы</item><item>Удалить стол</item>
+    </string-array>
+    <string-array name="scene_layer">
+        <item>Переместить и изменить размер</item><item>Изменить содержимое</item><item>Свойства · JSON</item>
+        <item>Показать / скрыть</item><item>Заблокировать слой</item><item>Игра с Нейрончиком</item><item>Удалить слой</item>
+    </string-array>
+</resources>

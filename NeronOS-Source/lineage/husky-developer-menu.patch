@@ -1,0 +1,35 @@
+--- a/packages/SettingsProvider/src/com/android/providers/settings/DatabaseHelper.java
++++ b/packages/SettingsProvider/src/com/android/providers/settings/DatabaseHelper.java
+@@ -2100,6 +2100,9 @@
+         try {
+             stmt = db.compileStatement("INSERT OR IGNORE INTO system(name,value)"
+                     + " VALUES(?,?);");
++            if (mUserHandle == UserHandle.USER_SYSTEM && "husky".equals(android.os.Build.DEVICE)) {
++                loadSetting(stmt, Settings.Secure.ADAPTIVE_SLEEP, 1);
++            }
+ 
+             loadBooleanSetting(stmt, Settings.System.DIM_SCREEN,
+                     R.bool.def_dim_screen);
+@@ -2188,6 +2191,11 @@
+ 
+             loadSecure35Settings(stmt);
+ 
++            if (mUserHandle == UserHandle.USER_SYSTEM && "husky".equals(android.os.Build.DEVICE)) {
++                loadSetting(stmt, Settings.Secure.SWIPE_BOTTOM_TO_NOTIFICATION_ENABLED, 1);
++                loadSetting(stmt, Settings.Secure.ONE_HANDED_MODE_ENABLED, 1);
++                loadSetting(stmt, Settings.Secure.SHOW_NOTIFICATION_SNOOZE, 1);
++            }
+             loadBooleanSetting(stmt, Settings.Secure.MOUNT_PLAY_NOTIFICATION_SND,
+                     R.bool.def_mount_play_notification_snd);
+ 
+@@ -2278,6 +2286,10 @@
+         try {
+             stmt = db.compileStatement("INSERT OR IGNORE INTO global(name,value)"
+                     + " VALUES(?,?);");
++            if ("userdebug".equals(android.os.Build.TYPE)
++                    && "husky".equals(android.os.Build.DEVICE)) {
++                loadSetting(stmt, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 1);
++            }
+ 
+             // --- Previously in 'system'
+             loadBooleanSetting(stmt, Settings.Global.AIRPLANE_MODE_ON,

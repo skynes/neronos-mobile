@@ -1,0 +1,221 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android' version '2.2.21'
+}
+
+kotlin { compilerOptions { jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17 } }
+
+def shared = new File(gradle.ext.neronClientRoot, 'app/src')
+def phoneRegistry = rootProject.file('../neronos-mcp/registry/neronos-tools.json')
+if (!phoneRegistry.isFile()) throw new GradleException("Missing phone tool registry: $phoneRegistry")
+def ncnnOcr = providers.gradleProperty('ncnnOcr').isPresent()
+def paddleOcr = ncnnOcr || providers.gradleProperty('paddleOcr').isPresent()
+def paddleRoot = rootProject.file('.gradle/paddle-ocr')
+def ncnnRoot = new File(paddleRoot, 'ncnn')
+if (ncnnOcr) {
+    ['assets/paddle/rec.ncnn.param':'b9b7fad88fc6aaa381beeb121e1afdb9646ca25b8abfb873f07a0e38c3cf3e54',
+     'assets/paddle/rec.ncnn.bin':'1d73b6e2ee6cbd02cabfac6ef9b6a48e62ae76ae02200ea23ac57b121e29697c',
+     'assets/licenses/ncnn.txt':'7c974bac98848df46be1af5bdaa3c3c9c01f6082a90f55caeb7f60c6208aa255',
+     'ncnn-20261020-android-vulkan-shared/arm64-v8a/lib/libncnn.so':'6361033c58466c8db3211126cbe2a4164783745f2aff231e359b4a747bef203a'].each { name, expected ->
+        def artifact = new File(ncnnRoot, name)
+        if (!artifact.isFile() || java.security.MessageDigest.getInstance('SHA-256').digest(artifact.bytes).encodeHex().toString() != expected)
+            throw new GradleException("Run python app/prepare_ncnn_ocr.py before -PncnnOcr: missing or invalid $name")
+    }
+}
+if (paddleOcr) {
+    ['runtime.aar':'8e8dbb412ed4939675a157702f0c1e3621b436a645af7f7244536ac20bfad628',
+     'assets/paddle/det.onnx':'a431985659dc921974177a95adcfbb90fd9e51989a5e04d70d0b75f597b6e61d',
+     'assets/paddle/rec.onnx':'da72dc72ca4dc220df0dfde68c1dedc31c58d3e76a25871122e5056227d50092',
+     'assets/paddle/alphabet.json':'d858428fbe0ada92b439a5f277b51bc1b318fd985d80946a3ce859d7f2446a92'].each { name, expected ->
+        def artifact = new File(paddleRoot, name)
+        if (!artifact.isFile() || java.security.MessageDigest.getInstance('SHA-256').digest(artifact.bytes).encodeHex().toString() != expected)
+            throw new GradleException("Run python app/prepare_paddle_ocr.py before -PpaddleOcr: missing or invalid $name")
+    }
+}
+def localAiRuntime = providers.gradleProperty('localAiRuntime').isPresent()
+def llamaCppDir = providers.gradleProperty('llamaCppDir').orNull
+if (localAiRuntime && (!llamaCppDir || !new File(llamaCppDir, 'CMakeLists.txt').isFile())) {
+    throw new GradleException('Run tools/prepare_llama_android.py or set -PllamaCppDir=/path/to/llama.cpp before -PlocalAiRuntime')
+}
+android {
+    namespace 'com.f2p.neron' // namespace of the shared client's R and BuildConfig
+    compileSdk 36
+    sourceSets.main.res.srcDir rootProject.file('dialogs/res')
+    if (localAiRuntime || ncnnOcr) ndkVersion '28.2.13676358'
+    defaultConfig {
+        def neronHost = project.findProperty('neronRegion') == 'ru' ? 'neron-ai.ru' : 'neron.one'
+        buildConfigField 'boolean', 'NERON_AUTO_REGION', ((project.findProperty('neronRegion') ?: 'auto') == 'auto').toString()
+        buildConfigField 'boolean', 'NERON_SEALED_UPDATES', (project.findProperty('neronSealedUpdates') == 'true').toString()
+        buildConfigField 'String', 'NERON_HOST', '"' + neronHost + '"'
+        applicationId 'net.skynes.neronos'
+        minSdk 34
+        targetSdk 36
+        versionCode 222
+        versionName '2.15.200-dev12'
+        ndk { abiFilters 'arm64-v8a', 'x86_64' }
+        buildConfigField 'String', 'NERON_DISTRIBUTION', '"neronos"'
+        buildConfigField 'boolean', 'NERONOS_VARIANT', 'true'
+        buildConfigField 'boolean', 'LOCAL_OS_WORKER', 'false'
+        buildConfigField 'boolean', 'MASCOT_RUNTIME', 'false'
+        buildConfigField 'boolean', 'CHARACTER_RUNTIME', 'false'
+        buildConfigField 'boolean', 'LOCAL_AI_RUNTIME', localAiRuntime.toString()
+        buildConfigField 'boolean', 'NCNN_OCR', ncnnOcr.toString()
+        if (localAiRuntime || ncnnOcr) {
+            externalNativeBuild {
+                cmake {
+                    arguments "-DNERON_LLAMA=${localAiRuntime}", "-DNERON_NCNN=${ncnnOcr}"
+                    if (localAiRuntime) arguments "-DLLAMA_SRC=${new File(llamaCppDir).absolutePath.replace('\\', '/')}"
+                }
+            }
+        }
+    }
+    buildFeatures { buildConfig true }
+    if (localAiRuntime || ncnnOcr) {
+        externalNativeBuild {
+            cmake {
+                path file('src/main/cpp/CMakeLists.txt')
+                version '3.22.1'
+            }
+        }
+    }
+    androidResources { noCompress += 'zip' }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    flavorDimensions 'distribution'
+    productFlavors { neronos { dimension 'distribution' } }
+    sourceSets {
+        main {
+            resources.srcDir phoneRegistry.parentFile
+            assets.srcDir layout.buildDirectory.dir('generated/voiceAssets')
+            assets.srcDir layout.buildDirectory.dir('generated/ocrAssets')
+            assets.srcDir layout.buildDirectory.dir('generated/tinyAsr/raw')
+            jniLibs.srcDir layout.buildDirectory.dir('generated/tinyAsr/jni')
+            java.srcDir new File(shared, 'main/java')
+            // Replace the standalone compatibility adapter with the OS client's SystemLink adapter.
+            java.exclude 'com/f2p/neron/classes/capabilities/NeronOSCapabilityAdapter.java'
+            res.srcDir new File(shared, 'main/res')
+        }
+        neronos.java.srcDir new File(shared, 'neronos/java')
+        neronos.java.srcDir(paddleOcr ? 'src/paddle/java' : 'src/noPaddle/java')
+        if (paddleOcr) neronos.assets.srcDir new File(paddleRoot, 'assets')
+        if (ncnnOcr) neronos.assets.srcDir new File(ncnnRoot, 'assets')
+    }
+}
+
+// Both APK variants include the Russian fallback.
+def (modelSha, modelName) = rootProject.file('gradle/voice-model.sha256').text.tokenize()
+def modelCache = rootProject.file(".gradle/voice/$modelName")
+def modelAsset = layout.buildDirectory.file("generated/voiceAssets/$modelName")
+def offline = gradle.startParameter.offline
+def prepareVoiceModel = tasks.register('prepareVoiceModel') {
+    inputs.property('sha256', modelSha)
+    outputs.file(modelAsset)
+    doLast {
+        def verify = { File file ->
+            file.isFile() && java.security.MessageDigest.getInstance('SHA-256')
+                    .digest(file.bytes).encodeHex().toString() == modelSha
+        }
+        if (!verify(modelCache)) {
+            if (offline) throw new GradleException("Missing or invalid $modelName. Run :app:prepareVoiceModel online once.")
+            modelCache.parentFile.mkdirs()
+            File temp = File.createTempFile('vosk-', '.part', modelCache.parentFile)
+            try {
+                def connection = new URI("https://alphacephei.com/vosk/models/$modelName").toURL().openConnection()
+                connection.connectTimeout = 15000
+                connection.readTimeout = 90000
+                connection.inputStream.withCloseable { input -> temp.withOutputStream { it << input } }
+                if (!verify(temp)) throw new GradleException("SHA-256 mismatch for $modelName")
+                java.nio.file.Files.move(temp.toPath(), modelCache.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+            } finally {
+                temp.delete()
+            }
+        }
+        def target = modelAsset.get().asFile
+        target.parentFile.mkdirs()
+        java.nio.file.Files.copy(modelCache.toPath(), target.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+    }
+}
+def tinyScript = rootProject.file('tools/build_tinyasr.py')
+def tinyOutput = layout.buildDirectory.dir('generated/tinyAsr')
+def tinyNdk = providers.gradleProperty('tinyNdk').getOrElse('29.0.14206865')
+def sdkRoot = androidComponents.sdkComponents.sdkDirectory
+def prepareTinyAsr = tasks.register('prepareTinyAsr', Exec) {
+    inputs.file(tinyScript)
+    inputs.property('ndk', tinyNdk)
+    outputs.dir(tinyOutput)
+    def python = System.getProperty('os.name').startsWith('Windows') ? 'python' : 'python3'
+    commandLine providers.gradleProperty('python').getOrElse(python), '-B', tinyScript,
+            new File(sdkRoot.get().asFile, "ndk/$tinyNdk"), tinyOutput.get().asFile
+    if (offline) args '--offline'
+}
+def ocrBase = 'https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd'
+def ocrFiles = [
+        'jpn.traineddata': '1f5de9236d2e85f5fdf4b3c500f2d4926f8d9449f28f5394472d9e8d83b91b4d',
+        'chi_sim.traineddata': 'a5fcb6f0db1e1d6d8522f39db4e848f05984669172e584e8d76b6b3141e1f730',
+        'chi_tra.traineddata': '529c5b5797d64b126065cd55f2bb4c7fd7b15790798091b1ff259941a829330b',
+        'eng.traineddata': '7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2',
+        'rus.traineddata': 'e16e5e036cce1d9ec2b00063cf8b54472625b9e14d893a169e2b0dedeb4df225',
+        'LICENSE': 'cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30'
+]
+def ocrAssets = layout.buildDirectory.dir('generated/ocrAssets/tessdata')
+def prepareOcr = tasks.register('prepareOcr') {
+    inputs.properties(ocrFiles)
+    outputs.dir(ocrAssets)
+    doLast {
+        def target = ocrAssets.get().asFile
+        target.mkdirs()
+        ocrFiles.each { name, sha ->
+            def cached = rootProject.file(".gradle/ocr/$name")
+            def valid = { File file -> file.isFile() && java.security.MessageDigest.getInstance('SHA-256').digest(file.bytes).encodeHex().toString() == sha }
+            if (!valid(cached)) {
+                if (offline) throw new GradleException("Run :app:prepareOcr online once for $name")
+                cached.parentFile.mkdirs()
+                def temp = File.createTempFile('ocr-', '.part', cached.parentFile)
+                try {
+                    def connection = new URI("$ocrBase/$name").toURL().openConnection()
+                    connection.connectTimeout = 15000
+                    connection.readTimeout = 90000
+                    connection.inputStream.withCloseable { input -> temp.withOutputStream { it << input } }
+                    if (!valid(temp)) throw new GradleException("SHA-256 mismatch for $name")
+                    java.nio.file.Files.move(temp.toPath(), cached.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+                } finally { temp.delete() }
+            }
+            java.nio.file.Files.copy(cached.toPath(), new File(target, name).toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+        }
+    }
+}
+tasks.named('preBuild') { dependsOn prepareVoiceModel, prepareTinyAsr, prepareOcr }
+
+dependencies {
+    implementation 'cz.adaptech.tesseract4android:tesseract4android:4.9.0'
+    if (paddleOcr) implementation files(new File(paddleRoot, 'runtime.aar'))
+    if (providers.gradleProperty('osPeerAar').isPresent()) {
+        implementation files(rootProject.file(providers.gradleProperty('osPeerAar').get()))
+    }
+    implementation 'com.google.zxing:core:3.5.3'
+    implementation 'com.alphacephei:vosk-android:0.3.75@aar'
+    implementation 'net.java.dev.jna:jna:5.18.1@aar'
+    implementation 'io.github.aimalygin:xray-rust-mobile:0.12.0'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'io.livekit:livekit-android:2.32.0'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0'
+    implementation project(':bridge')
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.lifecycle:lifecycle-process:2.8.7'
+    implementation 'androidx.browser:browser:1.8.0'
+    implementation 'androidx.webkit:webkit:1.14.0'
+    implementation 'androidx.javascriptengine:javascriptengine:1.1.1'
+    implementation 'androidx.core:core-splashscreen:1.0.1'
+    implementation 'androidx.activity:activity:1.9.3'
+    implementation 'androidx.camera:camera-camera2:1.4.2'
+    implementation 'androidx.camera:camera-lifecycle:1.4.2'
+    implementation 'androidx.camera:camera-view:1.4.2'
+    implementation 'com.github.bumptech.glide:glide:4.16.0'
+    annotationProcessor 'com.github.bumptech.glide:compiler:4.16.0'
+    implementation 'com.google.code.gson:gson:2.11.0'
+    implementation 'com.github.skydoves:powermenu:2.2.2'
+}

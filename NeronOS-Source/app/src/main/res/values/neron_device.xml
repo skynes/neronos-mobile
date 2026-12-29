@@ -1,0 +1,34 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="device_title">Neron account link</string>
+    <string name="device_intro">Check manually for requests from neron.one. You decide each time whether to share the battery percentage and charging status.</string>
+    <string name="device_unlinked">Phone not linked</string>
+    <string name="device_instructions">Enter a one-time code from your Neron account. It expires in 5 minutes. A code from someone else links your phone to their account.</string>
+    <string name="device_code_hint">Pairing code</string>
+    <string name="device_pair">Link phone</string>
+    <string name="device_linked">Phone linked</string>
+    <string name="device_details">Phone %1$s\nLink %2$s · valid until %3$s</string>
+    <string name="device_check">Check for requests</string>
+    <string name="device_rotate">Renew access key</string>
+    <string name="device_revoke">Unlink phone</string>
+    <string name="device_revoke_warning">The phone will delete the key and any unsent report. If the server is offline, revoke access in your Neron account as well.</string>
+    <string name="device_retry">Resend saved report</string>
+    <string name="device_pending">The server has yet to confirm the report. Retrying sends the saved response.</string>
+    <string name="device_busy">Please wait…</string>
+    <string name="device_empty">Connected. No new requests.</string>
+    <string name="device_request">Share battery percentage and charging status with the linked account on neron.one?\n\nLink %1$s · request %2$s\nYou have up to 30 seconds to confirm.</string>
+    <string name="device_confirm">Share once</string>
+    <string name="device_cancel">Not now</string>
+    <string name="device_cancelled">No data sent. You can check again until the request expires.</string>
+    <string name="device_sent">The server received the battery report.</string>
+    <string name="device_battery_error">Battery data was unavailable. The server received an error report.</string>
+    <string name="device_rotated">Key renewed. The previous key is no longer valid.</string>
+    <string name="device_revoked">Access revoked.</string>
+    <string name="device_revoke_offline">Phone unlinked locally. The server did not confirm revocation. Revoke access in your Neron account.</string>
+    <string name="device_bad_code">Check the code or get a new one from your Neron account.</string>
+    <string name="device_key_lost">Key unavailable. Revoke the previous link in your account and get a new code.</string>
+    <string name="device_auth_error">Access expired or was revoked. Link this phone again.</string>
+    <string name="device_expired">Request unavailable. Check for requests again.</string>
+    <string name="device_network_error">Could not reach the server. Check your connection.</string>
+    <string name="device_storage_error">Secure storage unavailable. Reopen this screen.</string>
+    <string name="device_server_error">The server did not confirm the operation. Check version compatibility.</string>
+</resources>

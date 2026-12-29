@@ -1,0 +1,58 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <FrameLayout android:id="@+id/mirror" android:layout_width="match_parent" android:layout_height="match_parent">
+        <net.skynes.neronos.HomeStage android:id="@+id/home_stage"
+            android:layout_width="match_parent" android:layout_height="match_parent">
+            <net.skynes.neronos.avatar.MirrorSky android:layout_width="match_parent" android:layout_height="match_parent"
+                android:importantForAccessibility="no" />
+            <View android:id="@+id/scene_tint" android:layout_width="match_parent" android:layout_height="match_parent" />
+            <FrameLayout android:id="@+id/scene_back" android:layout_width="match_parent" android:layout_height="match_parent" />
+            <net.skynes.neronos.avatar.MirrorScene android:id="@+id/mirror_scene"
+                android:layout_width="match_parent" android:layout_height="match_parent" />
+            <FrameLayout android:id="@+id/scene_front" android:layout_width="match_parent" android:layout_height="match_parent">
+                <TextClock android:id="@+id/mirror_clock" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:gravity="center" android:singleLine="true" android:fontFamily="sans-serif-light"
+                    android:letterSpacing="-0.035" android:includeFontPadding="false" />
+            </FrameLayout>
+        </net.skynes.neronos.HomeStage>
+        <FrameLayout android:id="@+id/mirror_controls" android:layout_width="match_parent" android:layout_height="match_parent">
+            <ImageButton android:id="@+id/mirror_tools" android:layout_width="48dp" android:layout_height="48dp"
+                android:layout_gravity="top|start" android:layout_margin="12dp" android:visibility="gone"
+                android:contentDescription="@string/mirror_tools" android:src="@drawable/mirror_tools"
+                android:background="?attr/selectableItemBackgroundBorderless" />
+            <ImageButton android:id="@+id/mirror_menu" android:layout_width="48dp" android:layout_height="48dp"
+                android:layout_gravity="top|end" android:layout_margin="12dp"
+                android:contentDescription="@string/mirror_menu" android:src="@drawable/mirror_grid"
+                android:background="?attr/selectableItemBackgroundBorderless" />
+            <ScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_gravity="center" android:layout_marginHorizontal="18dp" android:layout_marginVertical="74dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                    <LinearLayout android:id="@+id/os_welcome" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone"
+                        android:background="?attr/homeTile" android:padding="16dp">
+                        <TextView style="@style/LocalLabel" android:textColor="?attr/homeInk" android:text="@string/os_notice" />
+                        <Button android:id="@+id/os_account" style="@style/HomeAction" android:layout_marginTop="8dp"
+                            android:text="@string/os_title" android:background="@drawable/neron_primary" android:textColor="#10132D" />
+                        <Button android:id="@+id/os_dismiss" style="@style/HomeAction" android:text="@string/os_skip"
+                            android:background="?attr/selectableItemBackground" android:minHeight="48dp" />
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/os_components" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone"
+                        android:background="?attr/homeTile" android:padding="16dp">
+                        <Button android:id="@+id/os_configure" style="@style/HomeAction" android:text="@string/runtime_setup_title"
+                            android:background="@drawable/neron_primary" android:textColor="#10132D" />
+                        <Button android:id="@+id/os_later" style="@style/HomeAction" android:text="@string/runtime_later"
+                            android:background="?attr/selectableItemBackground" android:minHeight="48dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </ScrollView>
+            <TextView android:id="@+id/scene_pages" android:layout_width="wrap_content" android:layout_height="40dp"
+                android:layout_gravity="center_horizontal|top" android:layout_marginTop="65dp" android:minWidth="72dp"
+                android:gravity="center" android:textColor="#DDF8F7FF" android:textSize="13sp" />
+            <FrameLayout android:id="@+id/mirror_question" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_gravity="bottom|center_horizontal"
+                android:layout_marginHorizontal="10dp" android:layout_marginBottom="9dp" />
+        </FrameLayout>
+    </FrameLayout>
+    <include layout="@layout/neron_home" android:visibility="gone" />
+</FrameLayout>

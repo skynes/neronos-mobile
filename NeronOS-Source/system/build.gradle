@@ -1,0 +1,22 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'net.skynes.neronos.system'
+    compileSdk 36
+    sourceSets.main.res.srcDir rootProject.file('dialogs/res')
+    defaultConfig {
+        applicationId 'net.skynes.neronos.system'
+        minSdk 34
+        targetSdk 36
+        versionCode 22
+        versionName '0.1-dev22'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    // Even a dev ROM must not ship an attachable system process.
+    buildTypes { debug { debuggable false } }
+}
+
+dependencies { implementation project(':bridge') }

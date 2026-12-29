@@ -1,0 +1,10 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="net.skynes.neronos.networkpolicy" android:versionCode="1" android:versionName="0.1-dev12">
+    <uses-permission android:name="android.permission.MANAGE_NETWORK_POLICY" />
+    <uses-permission android:name="android.permission.READ_PRIVILEGED_PHONE_STATE" />
+    <queries><package android:name="net.skynes.neronos.system" /></queries>
+    <application android:label="Neron Network Policy" android:allowBackup="false" android:usesCleartextTraffic="false">
+        <service android:name=".ThresholdService" android:exported="true"
+            android:permission="net.skynes.neronos.system.permission.BIND_NERON" />
+    </application>
+</manifest>

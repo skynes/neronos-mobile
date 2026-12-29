@@ -1,0 +1,81 @@
+<resources>
+    <string name="scene_settings">Widget settings</string>
+    <item type="id" name="scene_remove_widget" />
+    <string name="scene_remove_widget">Remove widget from this desktop</string>
+    <string name="scene_remove_widget_confirm">Remove this widget from this desktop?</string>
+    <string name="scene_remove_widget_action">Remove</string>
+    <string name="scene_resize">Resize widget</string>
+    <string name="scene_opacity">Opacity (%)</string>
+    <string name="scene_live">Clock and battery · Live</string>
+    <string name="scene_privacy">Widget privacy</string>
+    <string name="scene_layers">Home layers</string>
+    <string name="scene_clock_hide">Hide clock</string>
+    <string name="scene_clock_show">Show clock</string>
+    <string name="scene_minutes">Clock without seconds</string>
+    <string name="scene_seconds">Clock with seconds</string>
+    <string name="scene_companion">Little dragon</string>
+    <string name="scene_companion_show">Show little dragon</string>
+    <string name="scene_companion_hide">Hide little dragon</string>
+    <string name="scene_hide_dragon">Hide Neron until I bring him back</string>
+    <string name="scene_show_dragon">Bring Neron back</string>
+    <string name="scene_snooze">Hide Neron for an hour</string>
+    <string name="scene_add_game">Add basketball to this desk</string>
+    <string name="scene_remove_game">Remove basketball from this desk</string>
+    <string name="scene_game_hint">Flick to shoot. Tap to pass to Neron. With both dragons, they’ll play together.</string>
+    <string name="scene_ball">Basketball</string>
+    <string name="scene_basketball">Basketball court</string>
+    <string name="scene_temporary">Temporary scene</string>
+    <string name="scene_end">End scenario</string>
+    <string name="scene_play_now">Play basketball</string>
+    <string name="scene_presets">Preset library</string>
+    <string name="scene_workshop_games">Play with Neron</string>
+    <string name="scene_workshop_disable">Disable automatic sharing of anonymous templates on GitHub</string>
+    <string name="scene_workshop_enable">Allow automatic sharing of anonymous templates on GitHub</string>
+    <string name="scene_workshop_private">Automatic sharing is off on this phone</string>
+    <string name="scene_workshop_auto">New anonymous templates may be submitted to Neron Workshop</string>
+    <string name="scene_preset_save">Save a personal copy of this scenario</string>
+    <string name="scene_preset_name">Name (1–40 characters, includes current widget data)</string>
+    <string name="scene_preset_saved">Saved on this phone</string>
+    <string name="scene_preset_personal">Personal · %1$s</string>
+    <string name="scene_preset_start">Start</string>
+    <string name="scene_preset_delete">Delete</string>
+    <string name="scene_preset_confirm">Delete “%1$s” from this phone?</string>
+    <string name="scene_preset_removed">Personal preset deleted</string>
+    <string name="scene_preset_refresh">Check GitHub for updates · v%1$d</string>
+    <string name="scene_preset_loading">Checking Neron Workshop…</string>
+    <string name="scene_preset_updated">Preset library updated</string>
+    <string name="scene_preset_current">Your library is up to date</string>
+    <string name="scene_preset_offline">Update unavailable. Your library is unchanged.</string>
+    <string name="scene_preset_busy">End the current scenario first</string>
+    <string name="scene_preset_protected">Cannot save device-only or expiring widgets</string>
+    <string name="scene_preset_previous">Previous Workshop page</string>
+    <string name="scene_preset_next">Next Workshop page</string>
+    <string name="scene_preset_previous_mine">Previous personal presets</string>
+    <string name="scene_preset_next_mine">More personal presets</string>
+    <string name="scene_preset_full">Personal library full. Remove unused copies to free up space.</string>
+    <string name="scene_hoop">Hoop · %1$d points</string>
+    <string name="scene_empty">No widgets on this desktop</string>
+    <string name="scene_private">You and Neron</string>
+    <string name="scene_device">Device only</string>
+    <string name="scene_device_info">Hide this widget from Home MCP and block remote edits? It stays visible on screen. This does not restrict screen capture or the widget provider. Changing privacy clears undo.</string>
+    <string name="scene_private_info">Let your Neron read and edit this widget, including its saved data, through Home MCP? No one else gets access. Changing privacy clears undo.</string>
+    <string name="scene_program_error">Widget action failed: %1$s</string>
+    <string name="scene_note">Note</string>
+    <string name="scene_note_conflict">Could not save the note. Check the current text and editing permissions.</string>
+    <string name="scene_bind">Set up widget</string>
+    <string name="scene_widgets">App widgets</string>
+    <string name="scene_editor">Scene editor</string>
+    <string name="scene_desks">Desktops</string>
+    <string name="scene_add">＋ New desktop</string>
+    <string name="scene_unlock">Unlock layer</string>
+    <string name="scene_failed">Could not apply. Check layer visibility, limits and the active desktop.</string>
+    <string-array name="scene_defaults"><item>Home</item><item>Star garden</item></string-array>
+    <string-array name="scene_edit">
+        <item>＋ Text</item><item>＋ HTML widget</item><item>Sky</item><item>Rename</item>
+        <item>Desktops</item><item>Undo last edit</item><item>Reset all desktops</item><item>Delete desktop</item>
+    </string-array>
+    <string-array name="scene_layer">
+        <item>Move and resize</item><item>Edit content</item><item>Properties · JSON</item>
+        <item>Show / hide</item><item>Lock layer</item><item>Dragon interaction</item><item>Delete layer</item>
+    </string-array>
+</resources>

@@ -1,0 +1,8 @@
+﻿<resources>
+    <string name="os_desktop_video">Video from your computer</string>
+    <string name="os_desktop_play">Tap to play the test video</string>
+    <string name="os_desktop_error">Video unavailable</string>
+    <string name="os_media_title">Offline Lampa trial</string>
+    <string name="os_media_trial">Your personal agent is requesting one launch of Lampa and TorrServer on this phone. The isolated virtual machine has no Internet access and uses 3 GiB of memory for up to 3 minutes. Locking the phone or stopping the Worker ends the trial.</string>
+    <string name="os_media_confirm">One launch only · No Internet · 3 GiB · Up to 3 minutes</string>
+</resources>

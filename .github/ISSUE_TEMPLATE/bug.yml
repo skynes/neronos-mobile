@@ -1,0 +1,50 @@
+name: Ошибка в NeronOS
+description: Сообщите, что пошло не так и как это повторить.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Заявка публичная. Не прикладывайте полный logcat, дампы, серийные номера, IMEI, токены, переписку и записи голоса.
+        Об уязвимости сообщите через **Security → Report a vulnerability** или по инструкции в `SECURITY.md`.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Где возникла ошибка?
+      options:
+        - Клиент Android
+        - Голос и диалог
+        - Системная служба или AIDL
+        - Установщик
+        - MCP и удалённое управление
+        - Сборка или интеграция с LineageOS
+        - Другое
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Версия и окружение
+      description: Для телефона укажите модель, сборку ОС и отдельно версии NeronClient и NeronSystem, если известны. Для сборки на ПК — коммит, ОС и версии инструментов.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Как повторить?
+      description: Уточните, использовали ли вы телефон, эмулятор или имитацию устройства.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Какой результат ожидали?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Что произошло вместо этого?
+      description: Как часто это повторяется? Если есть сообщение об ошибке, приведите только короткий обезличенный фрагмент.
+    validations:
+      required: true

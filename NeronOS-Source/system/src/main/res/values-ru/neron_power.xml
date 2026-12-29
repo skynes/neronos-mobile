@@ -1,0 +1,16 @@
+<resources>
+    <string name="neron_power_title">Действия кнопки питания</string>
+    <string name="neron_power_summary">Двойное и тройное нажатие</string>
+    <string name="neron_power_double">Двойное нажатие</string>
+    <string name="neron_power_triple">Тройное нажатие</string>
+    <string name="neron_power_confirm_double">Двойное нажатие кнопки питания: %1$s</string>
+    <string name="neron_power_confirm_triple">Тройное нажатие кнопки питания: %1$s</string>
+    <string name="neron_power_hint">Для вызова ассистента разблокируйте телефон. Для кошелька нужно совместимое приложение. Экстренный вызов SOS работает как прежде.</string>
+    <string-array name="neron_power_actions">
+        <item>Ничего</item>
+        <item>Камера</item>
+        <item>Фонарик</item>
+        <item>Цифровой помощник по умолчанию</item>
+        <item>Кошелёк</item>
+    </string-array>
+</resources>

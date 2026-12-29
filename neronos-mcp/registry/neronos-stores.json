@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "stores": [
+    {
+      "id": "fdroid",
+      "name": "F-Droid",
+      "package": "org.fdroid.fdroid",
+      "homepage": "https://f-droid.org/",
+      "sourceUrl": "https://f-droid.org/F-Droid.apk",
+      "apkUrl": "https://f-droid.org/F-Droid.apk",
+      "installable": true
+    },
+    {
+      "id": "komi",
+      "name": "Komi Store",
+      "package": "zed.rainxch.githubstore",
+      "homepage": "https://komistore.app/",
+      "sourceUrl": "https://komistore.app/download/",
+      "apkUrl": "https://github.com/komi-store/komi-store/releases/latest/download/Komi-Store-1.9.4.apk",
+      "installable": true
+    },
+    {
+      "id": "obtainium",
+      "name": "Obtainium",
+      "package": "dev.imranr.obtainium",
+      "homepage": "https://obtainium.imranr.dev/",
+      "sourceUrl": "https://github.com/ImranR98/Obtainium/releases/latest",
+      "apkUrl": "https://github.com/ImranR98/Obtainium/releases/latest/download/app-arm64-v8a-release.apk",
+      "installable": true
+    },
+    {
+      "id": "repostore",
+      "name": "RepoStore",
+      "package": "com.samyak.repostore",
+      "homepage": "https://repostore.in/",
+      "sourceUrl": "https://github.com/samyak2403/RepoStore/releases/latest",
+      "apkUrl": "https://github.com/samyak2403/RepoStore/releases/latest/download/app-release.apk",
+      "installable": true
+    },
+    {
+      "id": "aptoide",
+      "name": "Aptoide",
+      "package": "cm.aptoide.pt",
+      "homepage": "https://aptoide.com/",
+      "sourceUrl": "https://ws75.aptoide.com/api/7/app/get?package_name=cm.aptoide.pt",
+      "apkUrl": "https://pool.apk.aptoide.com/carolyne-silva/cm-aptoide-pt-13007-78000824-e17d68056ca854e75ccd6b65dbbb8a30.apk",
+      "installable": true
+    },
+    {
+      "id": "apkmirror",
+      "name": "APKMirror",
+      "package": "",
+      "homepage": "https://www.apkmirror.com/",
+      "sourceUrl": "https://www.apkmirror.com/",
+      "apkUrl": "",
+      "installable": false,
+      "reason": "APKMirror is a website, not a store application; APKMirror Installer is a separate file installer."
+    },
+    {
+      "id": "rustore",
+      "name": "RuStore",
+      "package": "ru.vk.store",
+      "homepage": "https://www.rustore.ru/",
+      "sourceUrl": "https://www.rustore.ru/instruction",
+      "apkUrl": "",
+      "resolver": "rustore_instruction",
+      "installable": true
+    },
+    {
+      "id": "appgallery",
+      "name": "HUAWEI AppGallery",
+      "package": "com.huawei.appmarket",
+      "homepage": "https://consumer.huawei.com/en/mobileservices/appgallery/",
+      "sourceUrl": "https://appgallery.cloud.huawei.com/appdl/C27162",
+      "apkUrl": "https://appgallery.cloud.huawei.com/appdl/C27162",
+      "installable": true
+    }
+  ]
+}

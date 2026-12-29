@@ -1,0 +1,74 @@
+﻿<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation,PluralsCandidate">
+    <string name="store_assistant">Neron · Store assistant</string>
+    <string name="store_assistant_description">Reads the visible RuStore or AppGallery listing for up to 30 seconds after your request. Presses Install once for a matching listing. Does not confirm system prompts or purchases.</string>
+    <item name="app_manager_search" type="id" />
+    <item name="app_manager_install" type="id" />
+    <item name="app_manager_usage" type="id" />
+    <item name="app_manager_status" type="id" />
+    <item name="app_manager_list" type="id" />
+    <item name="app_manager_journal" type="id" />
+    <string name="app_manager_title">Application manager</string>
+    <string name="app_manager_search">Search visible apps or package names</string>
+    <string name="app_manager_install">Install APK</string>
+    <string name="apk_authority">APK installation: Ask / Full Access</string>
+    <string name="own_updates">Neron app updates</string>
+    <string name="neron_updates">NeronOS updates</string>
+    <string name="update_channel">Channel: %1$s</string>
+    <string name="update_channel_title">OS and app update channel</string>
+    <string-array name="update_channels"><item>Stable</item><item>Beta</item></string-array>
+    <string name="update_firmware">System update</string>
+    <string name="update_needs_rom">Wireless system updates require a compatible NeronOS build starting with dev12.</string>
+    <string name="update_beta_warning">Get early OS and app releases. They may contain bugs. Returning to Stable may require waiting for a newer release. Your installation settings will not change.</string>
+    <string name="update_stable_wait">Stop receiving beta updates. Your current versions stay installed until newer stable releases are available. No reset is needed.</string>
+    <string name="update_switch">Switch channel</string>
+    <string-array name="own_update_modes">
+        <item>Manual checks only</item>
+        <item>Download on unmetered networks, confirm each install</item>
+        <item>Automatic on unmetered networks while unlocked</item>
+        <item>Notify only, without downloading APKs</item>
+    </string-array>
+    <string name="own_update_available">An update is available for %1$s. Tap to open update settings.</string>
+    <string name="own_update_now">Check now</string>
+    <string name="own_update_queued">Check queued. See the app log. Installation requires confirmation.</string>
+    <string name="own_update_requirements">Allow notifications and APK installation from Neron.</string>
+    <string name="own_update_grant">Mode unchanged. Automatic updates require a compatible NeronSystem and separate approval in APK installation settings.</string>
+    <string name="apk_store_needed">To open %1$s in RuStore, I need to install RuStore first. Continue?</string>
+    <string name="apk_card">Requested the RuStore listing, not an installation.</string>
+    <string name="apk_failed">Cannot submit this APK. Check the source, installed version and NeronSystem availability.</string>
+    <string name="apk_submitted">APK submitted to Android. Check the result in app management.</string>
+    <string name="app_manager_usage_settings">Usage access</string>
+    <string name="app_manager_loading">Loading visible applications…</string>
+    <string name="app_manager_count">%1$d launchable apps</string>
+    <string name="app_manager_count_no_usage">%1$d launchable apps · usage access is not granted</string>
+    <string name="app_manager_no_matches">No matching visible apps</string>
+    <string name="app_manager_active">Active app: %1$s</string>
+    <string name="app_manager_active_unknown">Active app: unavailable (grant Usage Access to inspect it)</string>
+    <string name="app_manager_origin">%1$s · %2$s</string>
+    <string name="app_manager_usage_missing">usage unavailable</string>
+    <string name="app_manager_open">Open</string>
+    <string name="app_manager_info">Info</string>
+    <string name="app_manager_uninstall">Uninstall</string>
+    <string name="app_manager_details">Package: %1$s\nOrigin: %2$s\nUsage: %3$s\nLauncher activity: %4$s\n\nLong press does not bypass Android confirmation.</string>
+    <string name="app_manager_uninstall_confirm">Uninstall %1$s (%2$s)? Android will show the final confirmation. Cancel leaves the app unchanged.</string>
+    <string name="app_manager_uninstall_self">Neron cannot uninstall itself.</string>
+    <string name="app_manager_uninstall_system">System applications are protected here; open Android App info for supported actions.</string>
+    <string name="app_manager_install_confirm">Install %1$s (%2$s)? The APK has the same signing certificate as Neron. Android will show the final confirmation.</string>
+    <string name="app_manager_install_started">Passing the package to Android for confirmation…</string>
+    <string name="app_manager_install_failed">APK rejected: %1$s</string>
+    <string name="app_manager_journal">Package operations</string>
+    <string name="app_manager_journal_empty">No package operations yet.</string>
+    <string name="store_title">App sources</string>
+    <string name="store_searching">Looking up apps…</string>
+    <string name="apk_background">Full Access: installing in the background. You can leave this screen.</string>
+    <string name="store_installed">Installation verified.</string>
+    <string name="store_already">Already installed.</string>
+    <string name="store_empty">No matches for %1$s.</string>
+    <string name="store_pick">%1$s: select the app and source to install.</string>
+    <string name="store_unavailable">Unavailable: %1$s</string>
+    <string name="store_external">External search opened. Installation not verified.</string>
+    <string name="store_web">Search in browser: %1$s</string>
+    <string name="store_all">Search all sources</string>
+    <string name="store_unverified">Could not verify installation.</string>
+    <string name="store_file">Install downloaded APK…</string>
+    <string name="store_dependency">To open %1$s I need to install %2$s first. Continue?</string>
+</resources>

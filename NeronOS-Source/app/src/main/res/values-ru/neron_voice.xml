@@ -1,0 +1,22 @@
+<resources>
+    <string name="voice_start">Включить режим «Нерон» · USB</string>
+    <string name="voice_hint">Скажите «Нерон, который час?». Можно задать до трёх вопросов о времени, дате, заряде и свободном месте. «Стоп» или уход с экрана завершит разговор. Чтобы отключить голос до нажатия «Возобновить», во время записи скажите «Нерон, не слушай».</string>
+    <string name="voice_pause">Приостановить микрофон и речь</string>
+    <string name="voice_resume">Ⅱ  Не слушает · Возобновить</string>
+    <string name="voice_paused">Микрофон и речь Нерона выключены. Можно писать текстом.</string>
+    <string name="voice_resumed">Голос доступен. Для записи нажмите кнопку голосового ввода.</string>
+    <string name="voice_muted">Android отключил микрофон. Проверьте доступ к микрофону и повторите попытку.</string>
+    <string name="voice_wait">Говорите. В конце сделайте паузу.</string>
+    <string name="voice_wake">Жду «Нерон» · микрофон USB включён</string>
+    <string name="voice_question">Слушаю через USB · вопрос %1$d из %2$d</string>
+    <string name="voice_hearing">Слушаю через USB… В конце сделайте паузу.</string>
+    <string name="voice_reply">Отвечаю · микрофон выключен</string>
+    <string name="voice_ask">Что хотите узнать?</string>
+    <string name="voice_next">Следующие вопросы можно задать без слова «Нерон».</string>
+    <string name="voice_clarify">Спросите про время, дату, заряд или свободное место. Для других действий нажмите «Сказать команду».</string>
+    <string name="voice_no_wake">Не расслышал имя. Запустите режим ещё раз и начните со слова «Нерон».</string>
+    <string name="voice_empty">Не разобрал фразу. Микрофон выключен.</string>
+    <string name="voice_call">Голосовой ввод остановлен из-за звонка или смены режима звука.</string>
+    <string name="voice_timeout">Время ожидания истекло. Микрофон выключен.</string>
+    <string name="voice_clipped">Фраза не уложилась в лимит записи. Попробуйте задать вопрос короче.</string>
+</resources>

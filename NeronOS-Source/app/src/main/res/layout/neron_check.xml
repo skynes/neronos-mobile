@@ -1,0 +1,33 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/check_panel" android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:visibility="gone" android:layout_marginBottom="14dp"
+    android:paddingHorizontal="16dp" android:paddingVertical="14dp" android:background="@drawable/check_panel">
+    <TextView android:id="@+id/check_title" style="@style/LocalLabel"
+        android:textColor="#99E2FF" android:fontFamily="sans-serif-medium" />
+    <ProgressBar android:id="@+id/check_progress" style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent" android:layout_height="12dp" android:layout_marginTop="8dp"
+        android:progressTint="#92E3FC" android:contentDescription="@string/check_open" />
+    <TextView android:id="@+id/check_prompt" style="@style/LocalHeading" android:layout_marginTop="8dp"
+        android:textSize="22sp" />
+    <TextView android:id="@+id/check_help" style="@style/LocalLabel" />
+    <LinearLayout android:id="@+id/check_prepare" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:orientation="vertical">
+        <Button android:id="@+id/check_camera" style="@style/HomeAction" android:layout_marginTop="10dp"
+            android:text="@string/check_camera" />
+        <LinearLayout style="@style/LocalRow">
+            <Button android:id="@+id/check_record" style="@style/LocalButton" android:text="@string/local_record" />
+            <Button android:id="@+id/check_play" style="@style/LocalButton.Next" android:text="@string/local_play" />
+        </LinearLayout>
+        <Button android:id="@+id/check_start" style="@style/HomeAction" android:layout_marginTop="10dp"
+            android:background="@drawable/neron_primary" android:textColor="#10132D" android:text="@string/check_start" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/check_vote" style="@style/LocalRow">
+        <Button android:id="@+id/check_fail" style="@style/LocalButton" android:text="@string/check_fail" />
+        <Button android:id="@+id/check_pass" style="@style/LocalButton.Next" android:text="@string/check_pass"
+            android:background="@drawable/neron_primary" android:textColor="#10132D" />
+    </LinearLayout>
+    <Button android:id="@+id/check_export" style="@style/HomeAction" android:layout_marginTop="10dp"
+        android:text="@string/check_export" />
+    <Button android:id="@+id/check_exit" style="@style/HomeAction" android:textColor="#C6CBE3"
+        android:minHeight="48dp" android:background="?attr/selectableItemBackground" android:text="@string/check_exit" />
+</LinearLayout>

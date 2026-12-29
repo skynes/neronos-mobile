@@ -1,0 +1,22 @@
+--- a/apex/jobscheduler/service/java/com/android/server/DeviceIdleController.java
++++ b/apex/jobscheduler/service/java/com/android/server/DeviceIdleController.java
+@@ -4635,6 +4635,19 @@
+         try {
+             stream = mConfigFile.openRead();
+         } catch (FileNotFoundException e) {
++            if (!mConfigFile.exists() && "userdebug".equals(android.os.Build.TYPE)
++                    && "husky".equals(android.os.Build.DEVICE)) {
++                for (String name : new String[]{"net.skynes.neronos", "net.skynes.neronos.system"}) {
++                    try {
++                        ApplicationInfo app = getContext().getPackageManager().getApplicationInfo(
++                                name, PackageManager.MATCH_SYSTEM_ONLY);
++                        mPowerSaveWhitelistUserApps.put(name, UserHandle.getAppId(app.uid));
++                    } catch (PackageManager.NameNotFoundException missing) {
++                        Slog.w(TAG, "Missing preinstalled Neron power exemption package", missing);
++                    }
++                }
++                writeConfigFileLocked();
++            }
+             return;
+         }
+         try {

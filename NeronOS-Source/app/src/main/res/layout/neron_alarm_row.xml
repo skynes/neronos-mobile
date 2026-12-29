@@ -1,0 +1,7 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" style="@style/LocalRow"
+    android:background="@drawable/check_panel" android:padding="12dp">
+    <TextView android:id="@+id/alarm_when" style="@style/LocalLabel"
+        android:layout_width="0dp" android:layout_weight="1" android:textColor="#F6F6FF"/>
+    <Button android:id="@+id/alarm_remove" style="@style/LocalButton.Next" android:textColor="#FFB6BE"
+        android:layout_width="wrap_content" android:layout_weight="0" android:text="@string/alarm_remove"/>
+</LinearLayout>

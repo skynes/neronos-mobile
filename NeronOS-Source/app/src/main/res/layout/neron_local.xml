@@ -1,0 +1,137 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/local_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@drawable/neron_backdrop">
+    <LinearLayout style="@style/LocalRow" android:paddingHorizontal="18dp">
+        <Button android:id="@+id/local_back" style="@style/HomeAction" android:layout_width="wrap_content"
+            android:minHeight="48dp" android:text="@string/local_back" android:textColor="#BDD8FF"
+            android:background="?attr/selectableItemBackground" />
+        <TextView style="@style/LocalLabel" android:layout_width="0dp" android:layout_weight="1"
+            android:text="@string/local_title" android:gravity="center" android:fontFamily="sans-serif-medium"
+            android:textColor="#A5E7FF" />
+        <Button android:id="@+id/local_stop" style="@style/HomeAction" android:layout_width="wrap_content"
+            android:minWidth="78dp" android:minHeight="48dp" android:text="@string/local_stop" android:textColor="#FFB6BE" />
+    </LinearLayout>
+    <ScrollView android:id="@+id/local_scroll" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:scrollbars="none">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingHorizontal="22dp" android:paddingTop="12dp" android:paddingBottom="28dp"
+            android:orientation="vertical" android:focusableInTouchMode="true">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:gravity="center_vertical" android:baselineAligned="false">
+                <TextView android:id="@+id/local_status" style="@style/LocalHeading" android:layout_marginTop="0dp"
+                    android:layout_width="0dp" android:layout_weight="1" android:minLines="2"
+                    android:accessibilityLiveRegion="polite" android:text="@string/local_ready" />
+                <net.skynes.neronos.avatar.CompanionScene android:id="@+id/local_dragon"
+                    android:layout_width="92dp" android:layout_height="84dp" android:contentDescription="@string/home_greet" />
+            </LinearLayout>
+            <TextView android:id="@+id/voice_state" style="@style/LocalLabel"
+                android:textColor="#A5E7FF" android:visibility="gone" android:layout_marginBottom="8dp"
+                android:accessibilityLiveRegion="polite" />
+            <TextView android:id="@+id/local_transcript" style="@style/LocalLabel"
+                android:textColor="#BCA8FF" android:visibility="gone" android:layout_marginBottom="8dp" />
+            <TextView android:id="@+id/local_latency" style="@style/LocalLabel"
+                android:visibility="gone" android:layout_marginBottom="8dp" />
+            <LinearLayout android:id="@+id/local_confirm" style="@style/LocalRow"
+                android:layout_marginBottom="12dp" android:visibility="gone">
+                <Button android:id="@+id/local_cancel" style="@style/LocalButton" android:text="@android:string/cancel" />
+                <Button android:id="@+id/action_confirm" style="@style/LocalButton.Next" android:text="@string/action_confirm"
+                    android:visibility="gone" android:background="@drawable/neron_primary" android:textColor="#10132D" />
+                <Button android:id="@+id/local_yes_off" style="@style/LocalButton.Next" android:text="@string/local_off" />
+                <Button android:id="@+id/local_yes_on" style="@style/LocalButton.Next" android:text="@string/local_on" />
+            </LinearLayout>
+            <Button android:id="@+id/local_permissions" style="@style/HomeAction" android:visibility="gone"
+                android:layout_marginBottom="12dp" android:text="@string/local_permissions" />
+            <Button android:id="@+id/local_models" style="@style/HomeAction"
+                android:layout_marginBottom="12dp" android:text="@string/local_models_open" />
+            <include layout="@layout/neron_check" />
+            <TextView android:id="@+id/local_route" style="@style/LocalLabel" />
+            <Button android:id="@+id/local_choose_input" style="@style/HomeAction"
+                android:layout_marginTop="4dp" android:text="@string/local_choose_input"
+                android:visibility="gone" />
+            <ProgressBar android:id="@+id/local_meter" style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent" android:layout_height="14dp" android:layout_marginVertical="8dp"
+                android:max="100" android:progressTint="#92E3FC" android:contentDescription="@string/local_level" />
+            <Button android:id="@+id/local_speak" style="@style/HomeAction" android:background="@drawable/neron_primary"
+                android:textColor="#10132D" android:textSize="18sp" android:text="@string/local_speak" />
+            <LinearLayout android:id="@+id/local_normal" android:orientation="vertical"
+                android:layout_width="match_parent" android:layout_height="wrap_content">
+                <Button android:id="@+id/local_language" style="@style/HomeAction" android:layout_marginTop="8dp"
+                    android:text="@string/local_language" />
+                <Button android:id="@+id/voice_start" style="@style/HomeAction" android:layout_marginTop="8dp"
+                    android:text="@string/voice_start" android:textColor="#A5E7FF" />
+                <TextView android:id="@+id/voice_hint" style="@style/LocalLabel" android:text="@string/voice_hint" android:layout_marginTop="6dp" />
+                <LinearLayout style="@style/LocalRow">
+                    <EditText android:id="@+id/local_input" android:layout_width="0dp" android:layout_weight="1"
+                        android:layout_height="wrap_content" android:minHeight="52dp" android:inputType="text|textNoSuggestions"
+                        android:imeOptions="actionGo|flagNoPersonalizedLearning" android:maxLength="120"
+                        android:importantForAutofill="no" android:saveEnabled="false" android:singleLine="true"
+                        android:hint="@string/local_input" android:textColor="#F6F6FF" android:textColorHint="#ADB4D6" />
+                    <Button android:id="@+id/local_go" style="@style/LocalButton.Next" android:layout_width="wrap_content"
+                        android:layout_weight="0" android:text="@string/local_go" />
+                </LinearLayout>
+                <LinearLayout style="@style/LocalRow">
+                    <Button android:id="@+id/action_alarm" style="@style/LocalButton" android:text="@string/action_alarm"
+                        android:textColor="#A5E7FF" />
+                    <Button android:id="@+id/action_history" style="@style/LocalButton.Next" android:text="@string/history_title"/>
+                </LinearLayout>
+                <Button android:id="@+id/plan_start" style="@style/HomeAction" android:layout_marginTop="8dp"
+                    android:text="@string/plan_title" android:textColor="#A5E7FF" />
+                <TextView android:id="@+id/plan_previous" style="@style/LocalLabel"
+                    android:layout_marginTop="6dp" android:visibility="gone" />
+                <TextView android:id="@+id/local_examples" style="@style/LocalLabel" android:text="@string/local_examples" android:layout_marginTop="8dp" />
+                <Button android:id="@+id/check_open" style="@style/HomeAction" android:layout_marginTop="12dp"
+                    android:text="@string/check_open" android:textColor="#A5E7FF" />
+                <CheckBox android:id="@+id/local_show_text" style="@style/LocalOption" android:text="@string/local_show_text"/>
+                <CheckBox android:id="@+id/local_read" style="@style/LocalOption" android:checked="true" android:text="@string/local_read"/>
+                <TextView android:id="@+id/speech_gain_label" style="@style/LocalLabel"
+                    android:labelFor="@id/speech_gain" android:layout_marginTop="8dp" />
+                <SeekBar android:id="@+id/speech_gain" android:layout_width="match_parent"
+                    android:layout_height="48dp" android:max="100" android:saveEnabled="false" />
+                <TextView style="@style/LocalLabel" android:text="@string/control_examples" />
+                <TextView android:id="@+id/local_speaker" style="@style/LocalLabel" />
+                <TextView style="@style/LocalHeading" android:text="@string/local_check" />
+                <TextView style="@style/LocalLabel" android:text="@string/local_privacy"/>
+                <Button android:id="@+id/local_record" style="@style/HomeAction" android:layout_marginTop="12dp"
+                    android:text="@string/local_record" />
+                <LinearLayout style="@style/LocalRow">
+                    <Button android:id="@+id/local_play" style="@style/LocalButton" android:text="@string/local_play" />
+                    <Button android:id="@+id/local_erase" style="@style/LocalButton.Next" android:text="@string/local_erase" />
+                </LinearLayout>
+                <TextView style="@style/LocalHeading" android:text="@string/local_manual" />
+                <LinearLayout style="@style/LocalRow">
+                    <Button android:id="@+id/local_battery" style="@style/LocalButton" android:text="@string/local_battery" />
+                    <Button android:id="@+id/local_apps" style="@style/LocalButton.Next" android:text="@string/home_apps" />
+                </LinearLayout>
+                <LinearLayout style="@style/LocalRow">
+                    <Button android:id="@+id/local_on" style="@style/LocalButton" android:text="@string/local_on" />
+                    <Button android:id="@+id/local_off" style="@style/LocalButton.Next" android:text="@string/local_off" />
+                </LinearLayout>
+                <LinearLayout style="@style/LocalRow">
+                    <Button android:id="@+id/local_time" style="@style/LocalButton" android:text="@string/local_time" />
+                    <Button android:id="@+id/local_date" style="@style/LocalButton.Next" android:text="@string/local_date" />
+                    <Button android:id="@+id/local_storage" style="@style/LocalButton.Next" android:text="@string/local_storage" />
+                </LinearLayout>
+                <TextView style="@style/LocalHeading" android:text="@string/media_controls" />
+                <TextView style="@style/LocalLabel" android:text="@string/media_info" />
+                <LinearLayout style="@style/LocalRow">
+                    <Button android:id="@+id/media_play" style="@style/LocalButton" android:text="@string/media_play" />
+                    <Button android:id="@+id/media_pause" style="@style/LocalButton.Next" android:text="@string/media_pause" />
+                </LinearLayout>
+                <LinearLayout style="@style/LocalRow">
+                    <Button android:id="@+id/media_previous" style="@style/LocalButton" android:text="@string/media_previous" />
+                    <Button android:id="@+id/media_next" style="@style/LocalButton.Next" android:text="@string/media_next" />
+                </LinearLayout>
+                <LinearLayout style="@style/LocalRow">
+                    <Button android:id="@+id/media_jazz" style="@style/LocalButton" android:text="@string/media_jazz" />
+                    <Button android:id="@+id/media_radio" style="@style/LocalButton.Next" android:text="@string/media_radio" />
+                </LinearLayout>
+                <Button android:id="@+id/media_movie" style="@style/HomeAction" android:layout_marginTop="8dp"
+                    android:text="@string/media_movie" />
+                <TextView style="@style/LocalHeading" android:text="@string/local_history" />
+                <TextView android:id="@+id/local_events" style="@style/LocalLabel" android:lineSpacingExtra="6dp"
+                    android:text="@string/local_empty" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+    <include layout="@layout/neron_voice_pause" />
+</LinearLayout>

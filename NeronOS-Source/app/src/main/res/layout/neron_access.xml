@@ -1,0 +1,26 @@
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.appcompat.widget.SwitchCompat android:id="@+id/remote_control" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:minHeight="64dp" android:text="@string/remote_control_title"
+        android:textSize="21sp" android:textStyle="bold" android:textColor="@android:color/white"
+        android:saveEnabled="false" android:filterTouchesWhenObscured="true" />
+    <TextView style="@style/LocalHeading" android:text="@string/remote_access_type" android:textSize="17sp" />
+    <RadioGroup android:id="@+id/remote_modes" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:saveEnabled="false">
+        <RadioButton android:id="@+id/remote_confirm" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="48dp" android:text="@string/remote_confirm" android:textColor="@android:color/white"
+            android:filterTouchesWhenObscured="true" android:saveEnabled="false" />
+        <RadioButton android:id="@+id/remote_basic" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="48dp" android:text="@string/remote_basic" android:textColor="@android:color/white"
+            android:filterTouchesWhenObscured="true" android:saveEnabled="false" />
+        <RadioButton android:id="@+id/remote_standard" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="48dp" android:text="@string/remote_standard" android:textColor="@android:color/white"
+            android:filterTouchesWhenObscured="true" android:saveEnabled="false" />
+        <RadioButton android:id="@+id/remote_extended" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="48dp" android:text="@string/remote_extended" android:textColor="@android:color/white"
+            android:filterTouchesWhenObscured="true" android:saveEnabled="false" />
+        <RadioButton android:id="@+id/remote_full" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="48dp" android:text="@string/remote_full" android:textColor="@android:color/white"
+            android:filterTouchesWhenObscured="true" android:saveEnabled="false" />
+    </RadioGroup>
+    <TextView style="@style/LocalLabel" android:text="@string/remote_full_description" />
+</merge>

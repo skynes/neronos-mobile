@@ -1,0 +1,10 @@
+{
+  "name": "neronos-install",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@yume-chan/adb": "2.6.4",
+    "@yume-chan/adb-daemon-webusb": "2.3.2"
+  }
+}

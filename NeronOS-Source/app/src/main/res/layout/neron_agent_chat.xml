@@ -1,0 +1,26 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/agent_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="?attr/homeBackdrop">
+    <LinearLayout style="@style/LocalRow">
+        <Button android:id="@+id/agent_back" style="@style/LocalButton" android:text="@string/local_back" />
+        <Button android:id="@+id/agent_models" style="@style/LocalButton.Next" android:text="@string/agent_models" />
+        <Button android:id="@+id/agent_new" style="@style/LocalButton.Next" android:text="@string/agent_new" />
+    </LinearLayout>
+    <Spinner android:id="@+id/agent_target" android:layout_width="match_parent" android:layout_height="52dp"
+        android:saveEnabled="false" android:contentDescription="@string/agent_title" />
+    <TextView android:id="@+id/agent_notice" style="@style/ChatLabel" />
+    <ScrollView android:id="@+id/agent_scroll" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:layout_marginVertical="8dp">
+        <LinearLayout android:id="@+id/agent_messages" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical" />
+    </ScrollView>
+    <TextView android:id="@+id/agent_status" style="@style/ChatLabel" android:textColor="?attr/colorAccent" android:accessibilityLiveRegion="polite" />
+    <LinearLayout style="@style/LocalRow">
+        <EditText android:id="@+id/agent_input" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:minHeight="50dp" android:hint="@string/agent_hint"
+            android:inputType="textNoSuggestions|textMultiLine" android:maxLines="4" android:maxLength="33000"
+            android:saveEnabled="false" android:imeOptions="flagNoPersonalizedLearning" />
+        <Button android:id="@+id/agent_send" style="@style/ChatSend" android:layout_width="wrap_content"
+            android:minHeight="50dp" android:filterTouchesWhenObscured="true" android:text="@string/agent_send" />
+    </LinearLayout>
+</LinearLayout>

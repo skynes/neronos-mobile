@@ -1,0 +1,13 @@
+service neron_rootdiag /system/bin/neron_rootdiag
+    class late_start
+    user root
+    group root
+    capabilities
+    socket neron_rootdiag stream 0666 root root
+    disabled
+
+on property:sys.boot_completed=1 && property:ro.debuggable=1
+    trigger neron-rootdiag-${ro.gsid.image_running:-normal}
+
+on neron-rootdiag-normal
+    start neron_rootdiag

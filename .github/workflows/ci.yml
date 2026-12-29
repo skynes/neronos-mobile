@@ -1,0 +1,145 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+# Use only standard hosted runners in public repos. No persisted caches or build artifacts.
+jobs:
+  tools:
+    name: Installer, MCP and build tools
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Check installer consent and MCP access without a device
+        run: node --test neronos-install/offline-check.mjs
+      - name: Install locked WebUSB dependencies
+        run: npm ci --prefix neronos-install --ignore-scripts --no-audit --no-fund
+      - name: Load the installer and phone tool registry
+        run: |
+          node --input-type=module -e "import './neronos-install/web-shiba.mjs'; import './neronos-install/desktop.mjs'; import { listPhoneTools } from './neronos-mcp/mcp.mjs'; console.log(listPhoneTools().length)"
+      - name: Check Python syntax and the community build CLI
+        run: |
+          python -m compileall -q NeronOS-Source/tools NeronOS-Source/app/prepare_*_ocr.py
+          python -B NeronOS-Source/tools/community_build.py --help
+      - name: Reproduce the boot animation
+        run: |
+          python -m pip install --no-cache-dir --only-binary=:all: Pillow==12.2.0
+          python NeronOS-Source/tools/generate_shiba_bootanimation.py --check
+
+  android:
+    name: Bridge and system APK
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: NeronOS-Source
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache-jdk: false
+      - name: Build the isolated bridge and unsigned system service
+        run: ./gradlew --no-daemon --console=plain -PsystemOnly :bridge:assembleRelease :system:assembleRelease
+
+  client:
+    name: Unsigned client with pinned public Android sources
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: NeronOS-Source
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache-jdk: false
+      - name: Verify the shared sources without private credentials
+        run: |
+          revision=$(jq -er 'select(.schema == 1 and (has("localPreviewSha256") | not)) | .baseRevision' gradle/neron-android.lock.json)
+          [[ "$revision" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          client="$RUNNER_TEMP/neron-android"
+          git init --quiet "$client"
+          git -C "$client" fetch --no-tags --depth=1 https://github.com/skynes/neron-android.git "$revision"
+          git -C "$client" checkout --detach "$revision"
+          python3 -B tools/shared_client.py verify "$client"
+      - name: Build without signing or publishing
+        run: |
+          rustup target add aarch64-linux-android x86_64-linux-android
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-36' 'build-tools;35.0.0' 'ndk;29.0.14206865'
+          ./gradlew --no-daemon --console=plain "-PneronAndroidDir=$RUNNER_TEMP/neron-android" :app:assembleNeronosRelease
+          apk=app/build/outputs/apk/neronos/release/app-neronos-release-unsigned.apk
+          for notice in Silero-VAD.txt Xray.txt voice.txt; do
+            unzip -p "$apk" "assets/licenses/$notice" | cmp - "app/src/main/assets/licenses/$notice"
+          done
+
+  repository:
+    name: Workflows and secrets
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Check workflow syntax and shell commands
+        run: |
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz \
+            -o "$RUNNER_TEMP/actionlint.tar.gz"
+          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $RUNNER_TEMP/actionlint.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/actionlint.tar.gz" -C "$RUNNER_TEMP" actionlint
+          "$RUNNER_TEMP/actionlint" -color
+      - name: Scan reachable history with the open-source Gitleaks CLI
+        run: |
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz \
+            -o "$RUNNER_TEMP/gitleaks.tar.gz"
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git --redact=100 --no-banner --log-opts=HEAD .
+
+  dependencies:
+    name: Dependency review
+    if: github.event.repository.visibility == 'public' && github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high
+          comment-summary-in-pr: never

@@ -1,0 +1,80 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/talk_screen" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="?attr/homeBackdrop" android:saveEnabled="false"
+    android:importantForAutofill="noExcludeDescendants" android:importantForContentCapture="noExcludeDescendants">
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:fillViewport="true" android:saveEnabled="false">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingHorizontal="22dp" android:paddingVertical="12dp" android:orientation="vertical">
+        <LinearLayout style="@style/LocalRow">
+            <Button android:id="@+id/talk_back" style="@style/LocalButton" android:text="@string/local_back" />
+            <Button android:id="@+id/talk_reset" style="@style/LocalButton.Next" android:text="@string/talk_reset" />
+        </LinearLayout>
+        <TextView style="@style/ChatHeading" android:text="@string/talk_title" android:textSize="24sp"/>
+        <net.skynes.neronos.avatar.CompanionScene android:id="@+id/talk_dragon"
+            android:layout_width="match_parent" android:layout_height="152dp" android:contentDescription="@string/home_greet"/>
+        <TextView android:id="@+id/talk_intro" style="@style/ChatLabel" android:text="@string/talk_intro" />
+        <Button android:id="@+id/assist_context" style="@style/HomeAction" android:visibility="gone"
+            android:filterTouchesWhenObscured="true" android:layout_marginTop="8dp" />
+        <TextView android:id="@+id/talk_answer" style="@style/ChatLabel" android:textSize="18sp"
+            android:background="?attr/homeTile" android:padding="14dp" android:textColor="?attr/homeInk"
+            android:visibility="gone" android:accessibilityLiveRegion="polite" />
+        <TextView android:id="@+id/talk_sources" style="@style/ChatLabel" android:layout_marginTop="8dp"
+            android:textColor="?attr/colorAccent" android:visibility="gone"/>
+        <TextView android:id="@+id/talk_usage" style="@style/ChatLabel" android:layout_marginTop="8dp" android:visibility="gone"/>
+        <LinearLayout style="@style/LocalRow">
+            <CheckBox android:id="@+id/talk_voice" style="@style/LocalOption" android:textColor="?attr/homeInk" android:text="@string/talk_voice"
+                android:layout_width="0dp" android:layout_weight="1"/>
+            <Button android:id="@+id/talk_joke" style="@style/LocalButton.Next" android:text="@string/talk_joke"/>
+        </LinearLayout>
+        <TextView android:id="@+id/talk_status" style="@style/ChatLabel" android:accessibilityLiveRegion="polite"
+            android:textColor="?attr/colorAccent" android:layout_marginBottom="8dp"/>
+        <FrameLayout android:id="@+id/talk_viewfinder" android:layout_width="match_parent" android:layout_height="250dp"
+            android:background="#080912" android:visibility="gone"/>
+        <Button android:id="@+id/talk_snap" style="@style/HomeAction" android:text="@string/talk_snap"
+            android:filterTouchesWhenObscured="true" android:visibility="gone" android:layout_marginTop="8dp"/>
+        <ImageView android:id="@+id/talk_image" android:layout_width="match_parent" android:layout_height="230dp"
+            android:scaleType="fitCenter" android:contentDescription="@string/talk_photo" android:visibility="gone" />
+        <Button android:id="@+id/talk_color" style="@style/HomeAction" android:text="@string/talk_color"
+            android:visibility="gone" android:layout_marginTop="8dp" />
+        <LinearLayout android:id="@+id/talk_editor" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <EditText android:id="@+id/talk_input" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:minHeight="60dp" android:maxLines="5" android:maxLength="2000" android:hint="@string/talk_input"
+                android:imeOptions="flagNoPersonalizedLearning" android:inputType="textMultiLine|textCapSentences|textNoSuggestions"
+                android:saveEnabled="false" android:freezesText="false" android:textColorHint="?attr/homeMuted" />
+            <LinearLayout style="@style/LocalRow">
+                <Button android:id="@+id/talk_mic" style="@style/LocalButton" android:text="@string/talk_mic"/>
+                <Button android:id="@+id/talk_camera" style="@style/LocalButton.Next" android:text="@string/talk_camera"/>
+            </LinearLayout>
+            <Button android:id="@+id/talk_review" style="@style/HomeAction" android:text="@string/talk_review"
+                android:backgroundTint="?attr/colorAccent" android:textColor="?attr/chatOnAccent" android:layout_marginTop="10dp" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/talk_card" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:background="?attr/homeTile" android:padding="14dp"
+            android:visibility="gone" android:layout_marginTop="10dp">
+            <TextView android:id="@+id/talk_preview" style="@style/ChatLabel" android:textColor="?attr/homeInk"
+                android:textSize="16sp" android:accessibilityLiveRegion="polite"/>
+            <Button android:id="@+id/talk_send" style="@style/HomeAction" android:text="@string/talk_send"
+                android:filterTouchesWhenObscured="true" android:layout_marginTop="10dp"
+                android:backgroundTint="?attr/colorAccent" android:textColor="?attr/chatOnAccent"/>
+        </LinearLayout>
+        <Button android:id="@+id/talk_cancel" style="@style/HomeAction" android:text="@string/talk_cancel"
+            android:layout_marginTop="10dp" android:visibility="gone" android:textColor="?attr/colorAccent"/>
+        <TextView android:id="@+id/talk_connected" style="@style/ChatLabel" android:layout_marginTop="16dp" android:visibility="gone"/>
+        <LinearLayout android:id="@+id/talk_grant" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <TextView style="@style/ChatHeading" android:text="@string/talk_cloud" />
+            <TextView style="@style/ChatLabel" android:text="@string/talk_grant" />
+            <EditText android:id="@+id/talk_code" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" android:minHeight="52dp" android:singleLine="true" android:maxLength="12"
+                android:hint="@string/talk_code" android:textColorHint="?attr/homeMuted" android:importantForAutofill="no"
+                android:inputType="textPassword|textNoSuggestions" android:imeOptions="actionDone|flagNoPersonalizedLearning"
+                android:saveEnabled="false" android:freezesText="false"/>
+            <Button android:id="@+id/talk_connect" style="@style/HomeAction" android:layout_marginTop="8dp"
+                android:filterTouchesWhenObscured="true" android:text="@string/talk_connect" />
+        </LinearLayout>
+    </LinearLayout>
+    </ScrollView>
+    <include layout="@layout/neron_voice_pause" />
+</LinearLayout>

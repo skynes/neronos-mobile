@@ -1,0 +1,6 @@
+cc_binary {
+    name: "neron_rootdiag",
+    srcs: ["rootdiag.c"],
+    init_rc: ["neron_rootdiag.rc"],
+    cflags: ["-Wall", "-Werror"],
+}

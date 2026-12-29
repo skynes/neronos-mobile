@@ -1,0 +1,42 @@
+<resources>
+    <style name="LocalLabel">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">#C6CBE3</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:lineSpacingExtra">2dp</item>
+        <item name="android:saveEnabled">false</item>
+    </style>
+    <style name="LocalHeading" parent="LocalLabel">
+        <item name="android:textColor">#F6F6FF</item>
+        <item name="android:textSize">19sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:layout_marginTop">22dp</item>
+        <item name="android:layout_marginBottom">6dp</item>
+    </style>
+    <style name="LocalRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:baselineAligned">false</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:layout_marginTop">8dp</item>
+    </style>
+    <style name="LocalButton" parent="HomeAction">
+        <item name="android:minHeight">50dp</item>
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:paddingVertical">9dp</item>
+    </style>
+    <style name="LocalButton.Next">
+        <item name="android:layout_marginStart">8dp</item>
+    </style>
+    <style name="LocalOption" parent="Widget.AppCompat.CompoundButton.CheckBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textColor">#DEE4FF</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:saveEnabled">false</item>
+    </style>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "devices": {
+    "husky": { "name": "Google Pixel 8 Pro", "status": "testing" }
+  }
+}

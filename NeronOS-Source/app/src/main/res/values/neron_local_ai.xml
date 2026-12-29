@@ -1,0 +1,84 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="hands_cloud_free">Hands: ask Cloud Free (g4f.space) when local AI is unsure or unavailable. Sends field roles and selected generic keywords only, not values or screenshots. Suggestions only.</string>
+    <string name="local_models_open">Local AI models</string>
+    <string name="local_models_back">Back</string>
+    <string name="local_models_title">Local AI models</string>
+    <string name="local_models_intro">Choose a private on-device model. Weights are downloaded only after you press Download and verified before activation.</string>
+    <string name="local_models_choose">Selected model</string>
+    <string name="local_models_download">Download and verify</string>
+    <string name="local_models_verified">Verified and installed</string>
+    <string name="local_models_delete">Delete</string>
+    <string name="local_models_details">Minimum RAM: %1$d GB Ã‚Â· context: %2$d Ã‚Â· file: %3$s Ã‚Â· %4$s</string>
+    <string name="local_models_installed">installed</string>
+    <string name="local_models_not_installed">not installed</string>
+    <string name="local_models_runtime_disabled">This APK has no native local inference runtime. Rebuild with localAiRuntime.</string>
+    <string name="local_models_ready_to_download">Model is ready to download.</string>
+    <string name="local_models_ready">Model is ready for offline chat fallback.</string>
+    <string name="local_models_downloading">Downloading and verifyingÃ¢â‚¬Â¦</string>
+    <string name="local_models_progress">Downloaded %1$s of %2$s</string>
+    <string name="local_models_downloaded">Model downloaded and verified.</string>
+    <string name="local_models_failed">Model download failed: %1$s</string>
+    <string name="local_models_deleted">Model deleted.</string>
+    <string name="local_models_delete_failed">Could not delete the model.</string>
+    <string name="local_models_note">Search and camera requests still require Cloud/Edge. Hands cloud advice does not change local chat or scheduled tasks.</string>
+    <string name="talk_confirm_local">Offline local model
+
+%1$s
+
+The response stays on this phone. No cloud request will be sent.</string>
+    <string name="talk_local_unavailable">No verified local chat model is installed. Open Local AI models first.</string>
+    <string name="talk_local_processing">Generating on this phoneÃ¢â‚¬Â¦</string>
+    <string name="talk_local_failed">The local model could not answer. Check the selected model or try a smaller one.</string>
+    <string name="talk_local_answer">Local model Ã‚Â· %1$s</string>
+    <string name="local_models_verify">Verify SHA-256</string>
+    <string name="local_models_cancel">Cancel download</string>
+    <string name="local_models_verifying">Verifying model?</string>
+    <string name="local_models_verified_result">Model verified and selected.</string>
+    <string name="local_models_cancelling">Cancelling?</string>
+    <string name="local_models_cancelled">Download cancelled.</string>
+    <string name="local_models_diagnostics">Neron Bench · Test model</string>
+    <string name="local_ai_diagnostics_title">Neron Bench · CPU</string>
+    <string name="local_ai_diagnostics_intro">Warm-up, 5 speed samples and 24 tasks. Keep this screen open. Compare identical weights and power sources. Reports stay on this phone unless you share them.</string>
+    <string name="local_ai_diagnostics_run">Start test</string>
+    <string name="local_ai_diagnostics_ready">Ready for an on-device benchmark.</string>
+    <string name="local_ai_diagnostics_not_installed">Install and verify this model first.</string>
+    <string name="local_ai_diagnostics_blocked">Benchmark blocked by device state: %1$s</string>
+    <string name="local_ai_diagnostics_loading">Loading the local model...</string>
+    <string name="bench_warmup">Warm-up · not scored</string>
+    <string name="bench_speed">Speed · sample %1$d of %2$d</string>
+    <string name="bench_quality">Quality · task %1$d of %2$d</string>
+    <string name="bench_stopping">Stopping after this step…</string>
+    <string name="bench_score">%1$d points</string>
+    <string name="bench_best">Personal best in this division: %1$d</string>
+    <string name="bench_unranked">Unranked · %1$s. Let the phone cool, close other apps and retry.</string>
+    <string name="bench_variation">unstable speed</string>
+    <string name="bench_power">power source changed or battery saver active</string>
+    <string name="bench_heat">heat or missing sensor data</string>
+    <string name="bench_ac">plugged in</string>
+    <string name="bench_bat">on battery</string>
+    <string name="bench_summary">%1$s · %2$s\n\nPrompt %3$.1f tok/s · Decode %4$.1f tok/s\nTime spread (IQR) %5$.1f%%\n\nLogic · %6$d/16 correct\nRU + EN commands · %7$d/8 correct\n\nPoints estimate PP128 + TG32 pairs per hour on CPU. Accuracy is scored separately.</string>
+    <string name="bench_metrics">Verify and load %1$d ms · Total %2$d ms\nPeak PSS %3$s · Min free %4$s\nBattery %5$d%% → %6$d%% · Peak Android thermal level %7$d\nPP µs / TG µs / threads</string>
+    <string name="bench_share">Share</string>
+    <string name="bench_compare">Compare</string>
+    <string name="bench_more">Sample details</string>
+    <string name="bench_paste">Paste the other report. Ranked results must match the profile, model and power source. Reports are not authenticated.</string>
+    <string name="bench_mismatch">Paste a complete ranked report from the same division.</string>
+    <string name="bench_duel">This phone: %1$d · Opponent: %2$d\nDifference: %3$+d points</string>
+    <string name="local_ai_diagnostics_done">Benchmark completed. Model unloaded.</string>
+    <string name="local_ai_diagnostics_cancelled">Benchmark cancelled.</string>
+    <string name="local_ai_diagnostics_failed">Local benchmark failed: %1$s</string>
+    <string name="local_ai_diagnostics_details">%1$s
+Status: %2$s
+Available RAM: %3$s
+Estimated required RAM: %4$s</string>
+    <string name="local_memory_open">Manage local memory</string>
+    <string name="local_memory_title">Local memory</string>
+    <string name="local_memory_intro">Add only facts you explicitly want the on-device model to use. These facts stay on this phone and are never sent to Cloud.</string>
+    <string name="local_memory_hint">Example: I prefer concise answers</string>
+    <string name="local_memory_add">Add fact</string>
+    <string name="local_memory_clear">Clear all</string>
+    <string name="local_memory_empty">No user-declared facts.</string>
+    <string name="local_memory_added">Fact added to local prompts.</string>
+    <string name="local_memory_cleared">Local facts cleared.</string>
+    <string name="local_memory_invalid">Enter one fact up to 240 characters.</string>
+</resources>

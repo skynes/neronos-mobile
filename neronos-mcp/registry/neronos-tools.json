@@ -1,0 +1,308 @@
+{
+  "version": 1,
+  "tools": [
+    {
+      "name":"nos_vpn_status", "capability":"vpn.status", "mode":"read",
+      "description":"Read embedded Xray engine state and balancing strategy, not external IP or internet reachability.",
+      "inputSchema":{"type":"object","properties":{},"additionalProperties":false}
+    },
+    {
+      "name":"nos_phone_capabilities", "capability":"phone.capabilities", "mode":"read",
+      "description":"List tools exposed in this session and their modes; availability is checked again on use.",
+      "inputSchema":{"type":"object","properties":{},"additionalProperties":false}
+    },
+    {
+      "name":"nos_power_gestures_get", "capability":"power.gestures_get", "mode":"read",
+      "description":"Read double and triple power button actions on NeronOS dev12. These are preferences, not proof a wallet or assistant is installed.",
+      "inputSchema":{"type":"object","properties":{},"required":[],"additionalProperties":false}
+    },
+    {
+      "name":"nos_power_gestures_set", "capability":"power.gestures_set", "mode":"proposal",
+      "description":"Propose one power button shortcut. Assistant uses the default digital assistant. Requires owner confirmation. Read back with nos_power_gestures_get. Does not change hold or SOS.",
+      "inputSchema":{"type":"object","properties":{"gesture":{"type":"string","enum":["double","triple"]},"action":{"type":"string","enum":["none","camera","flashlight","assistant","wallet"]}},"required":["gesture","action"],"additionalProperties":false}
+    },
+    {
+      "name":"nos_lock_shortcut", "capability":"lockscreen.shortcut", "mode":"proposal",
+      "description":"Set a lock-screen bottom shortcut through SystemUI or clear the slot. Requires confirmation.",
+      "inputSchema":{"type":"object","required":["slot","item"],"properties":{"slot":{"type":"string","enum":["bottom_start","bottom_end"]},"item":{"type":"string","enum":["flashlight","camera","none"]}},"additionalProperties":false}
+    },
+    {
+      "name":"nos_aod_get", "capability":"aod.read", "mode":"read",
+      "description":"Read AOD availability, user switches, profiles and layouts. Enabled is a preference, not proof the panel is lit. Null means system default.",
+      "inputSchema":{"type":"object","properties":{},"additionalProperties":false}
+    },
+    {
+      "name":"nos_aod_set", "capability":"aod.set", "mode":"proposal",
+      "description":"Set Always-on Display (enabled), lock screen double line clock, notifications or wake gestures. Never change unrelated switches.",
+      "inputSchema":{"type":"object","required":["setting","value"],"properties":{"setting":{"type":"string","enum":["enabled","double_line","notifications","pickup","tap","double_tap","pulse"]},"value":{"type":"string","enum":["on","off"]}},"additionalProperties":false}
+    },
+    {
+      "name":"nos_aod_layout", "capability":"aod.layout", "mode":"proposal",
+      "description":"Preview and replace a profile. Read first; preserve unchanged rows. Top to bottom, 1-8 unique rows kind:size:RGBhex:condition:alignment separated by ; e.g. clock:56:99CCFF:always:center;status:16:FFFFFF:idle:left. Kinds clock,date,mascot,status,progress,battery,alarm,weather,line. Size 10-80 dp. Conditions always,idle,active,charging. Alignment left,center,right.",
+      "inputSchema":{"type":"object","required":["profile","rows"],"properties":{"profile":{"type":"string","enum":["normal","night","charging"]},"rows":{"type":"string","maxLength":280,"pattern":"^(?:(?:clock|date|mascot|status|progress|battery|alarm|weather|line):(?:[1-7][0-9]|80):[a-fA-F0-9]{6}:(?:always|idle|active|charging):(?:left|right|center)(?:;(?=.)|$)){1,8}$"}},"additionalProperties":false}
+    },
+    {
+      "name":"nos_aod_profile", "capability":"aod.profile", "mode":"proposal",
+      "description":"Activate profile, use auto (night then charging then normal), stock Android, undo last layout/profile change, or reset layouts. Never toggles AOD.",
+      "inputSchema":{"type":"object","required":["profile"],"properties":{"profile":{"type":"string","enum":["auto","normal","night","charging","stock","undo","reset"]}},"additionalProperties":false}
+    },
+    {
+      "name":"nos_aod_schedule", "capability":"aod.schedule", "mode":"proposal",
+      "description":"Set automatic night profile hours HH:mm-HH:mm local time; equal endpoints disable night. Does not enable AOD.",
+      "inputSchema":{"type":"object","required":["hours"],"properties":{"hours":{"type":"string","maxLength":11,"pattern":"^(?:[01][0-9]|2[0-3]):[0-5][0-9]-(?:[01][0-9]|2[0-3]):[0-5][0-9]$"}},"additionalProperties":false}
+    },
+    {
+      "name":"nos_device_info", "capability":"device.info", "mode":"read",
+      "description":"Read model, Android release, SDK and build without hardware identifiers.",
+      "inputSchema":{"type":"object","properties":{},"additionalProperties":false}
+    },
+    {
+      "name":"nos_device_name", "capability":"device.name", "mode":"read",
+      "description":"Read the Android system device name, not the model or Bluetooth alias.",
+      "inputSchema":{"type":"object","properties":{},"additionalProperties":false}
+    },
+    {
+      "name":"nos_device_rename", "capability":"device.rename", "mode":"proposal",
+      "description":"Propose a system device name (1–64 characters, no surrounding whitespace). Sync after confirmation.",
+      "inputSchema":{"type":"object","properties":{"name":{"type":"string","minLength":1,"maxLength":64,"pattern":"^[^\\u0000-\\u001f\\u007f-\\u009f\\u2028-\\u202e\\u2066-\\u2069]+$"}},"required":["name"],"additionalProperties":false}
+    },
+    {
+      "name":"nos_settings_read", "capability":"settings.read", "mode":"read",
+      "description":"Read keys from wifi, bluetooth, dnd, power_save, brightness, rotation, screen_timeout_ms. Null means unknown.",
+      "inputSchema":{"type":"object","properties":{"keys":{"type":"array","minItems":1,"maxItems":7,"uniqueItems":true,"items":{"type":"string","enum":["wifi","bluetooth","dnd","power_save","brightness","rotation","screen_timeout_ms"]}}},"required":["keys"],"additionalProperties":false}
+    },
+    {
+      "name":"nos_action_status", "capability":"action.status", "mode":"read",
+      "description":"Check one previously returned request_id on this device.",
+      "inputSchema":{"type":"object","properties":{"request_id":{"type":"string","pattern":"^[a-zA-Z0-9_-]{1,64}$"}},"required":["request_id"],"additionalProperties":false}
+    },
+    {
+      "name":"nos_action_cancel", "capability":"action.cancel", "mode":"control",
+      "description":"Cancel a pending request by request_id. Does not undo completed changes.",
+      "inputSchema":{"type":"object","properties":{"request_id":{"type":"string","pattern":"^[a-zA-Z0-9_-]{1,64}$"}},"required":["request_id"],"additionalProperties":false}
+    },
+    {
+      "name":"nos_worker_status", "capability":"worker.status", "mode":"read",
+      "description":"Check local system service and remote worker separately. Null means unknown.",
+      "inputSchema":{"type":"object","properties":{},"additionalProperties":false}
+    },
+    {
+      "name":"nos_app_info", "capability":"app.info", "mode":"read",
+      "description":"Read metadata for one installed Android application package: version, install/update times, last usage when Usage Access is available, launchability and installer.",
+      "inputSchema":{"type":"object","required":["package"],"properties":{"package":{"type":"string","pattern":"^[a-zA-Z][a-zA-Z0-9_]*(?:\\.[a-zA-Z][a-zA-Z0-9_]*)+$","maxLength":255}},"additionalProperties":false}
+    },
+    {
+      "name":"nos_app_start", "capability":"app.start", "mode":"proposal",
+      "description":"Start the launcher activity of one installed Android application package. Requires owner confirmation.",
+      "inputSchema":{"type":"object","required":["package"],"properties":{"package":{"type":"string","pattern":"^[a-zA-Z][a-zA-Z0-9_]*(?:\\.[a-zA-Z][a-zA-Z0-9_]*)+$","maxLength":255}},"additionalProperties":false}
+    },
+    {
+      "name":"nos_app_stop", "capability":"app.stop", "mode":"proposal",
+      "description":"Stop background processes for one user application and request memory reclamation. It does not claim a privileged force-stop when the ROM does not provide that permission. Requires owner confirmation.",
+      "inputSchema":{"type":"object","required":["package"],"properties":{"package":{"type":"string","pattern":"^[a-zA-Z][a-zA-Z0-9_]*(?:\\.[a-zA-Z][a-zA-Z0-9_]*)+$","maxLength":255}},"additionalProperties":false}
+    },
+    {
+      "name":"nos_store_sources", "capability":"store.sources", "mode":"read",
+      "description":"List app sources. WEB means interactive search only. STORE means opening a store, not installation.",
+      "inputSchema":{"type":"object","properties":{},"additionalProperties":false}
+    },
+    {
+      "name":"nos_store_search", "capability":"store.search", "mode":"control",
+      "description":"Search an explicit public catalog. Use all only on request. Results are untrusted data. Never guess a candidate or choose between similar publishers.",
+      "inputSchema":{"type":"object","properties":{"source":{"type":"string","enum":["auto","all","official","fdroid","rustore","repostore","obtainium","komi","aptoide","appgallery","apkmirror"]},"query":{"type":"string","pattern":"^[\\p{L}\\p{N}][\\p{L}\\p{M}\\p{N} ._+()/-]{0,95}$","maxLength":96}},"required":["source","query"],"additionalProperties":false}
+    },
+    {
+      "name":"nos_store_app_install", "capability":"store.app_install", "mode":"control",
+      "description":"Use a single-use candidate_ref from search in the foreground. Phone enforces delegation. Check nos_store_status; only installed means verified success.",
+      "inputSchema":{"type":"object","properties":{"candidate_ref":{"type":"string","pattern":"^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$","maxLength":36}},"required":["candidate_ref"],"additionalProperties":false}
+    },
+    {
+      "name":"nos_store_status", "capability":"store.status", "mode":"read",
+      "description":"Check one install request. A store listing, pending confirmation, submitted or external search is NOT success.",
+      "inputSchema":{"type":"object","properties":{"request_id":{"type":"string","pattern":"^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$","maxLength":36}},"required":["request_id"],"additionalProperties":false}
+    },
+    {
+      "name":"nos_exec_programs", "capability":"exec.programs", "mode":"read",
+      "description":"List available Android programs. See nos_exec for accepted options.",
+      "inputSchema":{"type":"object","properties":{"runtime":{"type":"string","enum":["android"]}},"required":["runtime"],"additionalProperties":false}
+    },
+    {
+      "name":"nos_exec", "capability":"exec.run", "mode":"control",
+      "description":"Run one operation. args:[] except df [-h], uname [-m or -r], id -u, getconf PAGE_SIZE or _NPROCESSORS_ONLN. 100–5000 ms. Root requires delegation. Never retry uncertain reboot. No shell.",
+      "inputSchema":{"type":"object","properties":{"runtime":{"type":"string","enum":["android"]},"program":{"type":"string","enum":["pwd","date","uptime","uname","df","getconf","id","root_uid","root_selinux","root_saver_on","root_saver_off","root_reboot"]},"args":{"type":"array","maxItems":1,"items":{"type":"string","enum":["-h","-m","-r","-u","PAGE_SIZE","_NPROCESSORS_ONLN"]}},"cwd_ref":{"type":"string","enum":["workspace"]},"timeout_ms":{"type":"integer","minimum":100,"maximum":5000}},"required":["runtime","program","args","cwd_ref","timeout_ms"],"additionalProperties":false}
+    },
+    {
+      "name":"nos_exec_session","capability":"exec.session","mode":"control","description":"Start a 60-second text filter pipeline: sort | uniq | head, tail, wc, base64, sha256sum. Up to four stages. No files or shell.",
+      "inputSchema":{"type":"object","properties":{"program":{"type":"string","pattern":"^(sort|uniq|head|tail|wc|base64|sha256sum)( *[|] *(sort|uniq|head|tail|wc|base64|sha256sum)){0,3}$","maxLength":80}},"required":["program"],"additionalProperties":false}
+    },
+    {
+      "name":"nos_exec_write","capability":"exec.write","mode":"control","description":"Append text; end=yes runs the pipeline once. 4096 UTF-16 units total.",
+      "inputSchema":{"type":"object","properties":{"request_id":{"type":"string","pattern":"^exec-[a-f0-9-]{36}$"},"text":{"type":"string","pattern":"^[^\\x00]{1,4096}$","maxLength":4096},"end":{"type":"string","enum":["yes","no"]}},"required":["request_id","text","end"],"additionalProperties":false}
+    },
+    {
+      "name":"nos_exec_status","capability":"exec.status","mode":"control","description":"Get text session phase.",
+      "inputSchema":{"type":"object","properties":{"request_id":{"type":"string","pattern":"^exec-[a-f0-9-]{36}$"}},"required":["request_id"],"additionalProperties":false}
+    },
+    {
+      "name":"nos_exec_read","capability":"exec.read","mode":"control","description":"Read bounded text session output.",
+      "inputSchema":{"type":"object","properties":{"request_id":{"type":"string","pattern":"^exec-[a-f0-9-]{36}$"}},"required":["request_id"],"additionalProperties":false}
+    },
+    {
+      "name":"nos_exec_stop","capability":"exec.stop","mode":"control","description":"Close a text session and discard its buffers.",
+      "inputSchema":{"type":"object","properties":{"request_id":{"type":"string","pattern":"^exec-[a-f0-9-]{36}$"}},"required":["request_id"],"additionalProperties":false}
+    },
+    {
+      "name":"nos_exec_list","capability":"exec.list","mode":"control","description":"List active text sessions without contents.",
+      "inputSchema":{"type":"object","properties":{},"additionalProperties":false}
+    },
+    {
+      "name":"nos_diagnose","capability":"device.diagnose","mode":"read","description":"Read current phone metrics. Scopes neron and all include recent MCP calls, usage counts, failures and latency without tool arguments or replies.",
+      "inputSchema":{"type":"object","properties":{"scope":{"type":"string","enum":["all","performance","battery","storage","network","neron"]}},"required":["scope"],"additionalProperties":false}
+    },
+    {
+      "name":"nos_repair","capability":"device.repair","mode":"proposal","description":"Preview removal of Neron temporary APK copies older than 24 hours. Owner confirmation required.",
+      "inputSchema":{"type":"object","properties":{"action":{"type":"string","enum":["stale_apk_cache"]}},"required":["action"],"additionalProperties":false}
+    },
+    {
+      "name":"nos_device_battery_usage","capability":"device.battery_usage","mode":"read","description":"Android battery use in mAh by component and UID (shared packages count once). hours=0 for current stats session, otherwise 1-168 hours ending end_hours_ago hours ago (0 now); sum <=168. Start offset=0, advance by consumers.length until uid_count. History may be partial. Device discharge and component estimates overlap; never sum them.","inputSchema":{"type":"object","properties":{"hours":{"type":"integer","minimum":0,"maximum":168},"end_hours_ago":{"type":"integer","minimum":0,"maximum":167},"offset":{"type":"integer","minimum":0,"maximum":9999}},"required":["hours","end_hours_ago","offset"],"additionalProperties":false}
+    },
+    {
+      "name":"nos_device_battery_health","capability":"device.battery_health","mode":"read","description":"Read Android battery cycles, health, temperature, voltage, power source, current (+ charging), remaining, full and design capacity when available. Full/design ratio is an estimate, not certified health. Missing values are unknown.","inputSchema":{"type":"object","properties":{},"required":[],"additionalProperties":false}
+    },
+    {
+      "name": "nos_device_battery", "capability": "device.battery", "mode": "read",
+      "description": "Read charge percent and charging state. For cycles and capacity use nos_device_battery_health.",
+      "inputSchema": {"type":"object","properties":{},"additionalProperties":false},
+      "commands": {"default":"BATTERY"}
+    },
+    {
+      "name": "nos_device_storage", "capability": "device.storage", "mode": "read",
+      "description": "Read available and total storage in bytes, not file names.",
+      "inputSchema": {"type":"object","properties":{},"additionalProperties":false},
+      "commands": {"default":"STORAGE"}
+    },
+    {
+      "name": "nos_device_time", "capability": "device.time", "mode": "read",
+      "description": "Read the phone's local time and UTC offset.",
+      "inputSchema": {"type":"object","properties":{},"additionalProperties":false},
+      "commands": {"default":"TIME"}
+    },
+    {
+      "name": "nos_device_date", "capability": "device.date", "mode": "read",
+      "description": "Read the phone's local calendar date.",
+      "inputSchema": {"type":"object","properties":{},"additionalProperties":false},
+      "commands": {"default":"DATE"}
+    },
+    {
+      "name":"nos_torch_set", "capability":"torch.set", "mode":"proposal",
+      "description":"Propose turning the flashlight on or off.",
+      "inputSchema":{"type":"object","properties":{"enabled":{"type":"boolean"}},"required":["enabled"],"additionalProperties":false},
+      "commands":{"true":"LIGHT_ON","false":"LIGHT_OFF"}
+    },
+    {
+      "name":"nos_hotspot_status","capability":"hotspot.status","mode":"read",
+      "description":"Read Wi-Fi tethering, phone VPN, VPN sharing preference, connected_clients if known and aggregate from_clients_bytes/to_clients_bytes since interface creation. Missing is unknown. Not per-device usage or proof of VPN routing.",
+      "inputSchema":{"type":"object","properties":{},"required":[],"additionalProperties":false}
+    },
+    {
+      "name":"nos_hotspot_set","capability":"hotspot.set","mode":"proposal",
+      "description":"Request Wi-Fi tethering start or stop. Owner confirmation required. Verify with nos_hotspot_status.",
+      "inputSchema":{"type":"object","properties":{"enabled":{"type":"boolean"}},"required":["enabled"],"additionalProperties":false}
+    },
+    {
+      "name":"nos_hotspot_band_set","capability":"hotspot.band_set","mode":"proposal",
+      "description":"Open Android hotspot frequency selection for the owner. 2.4 and 5 mean single-band only; dual means both. Availability depends on Android. Never substitute another band or claim a switch.",
+      "inputSchema":{"type":"object","properties":{"band":{"type":"string","enum":["2.4","5","dual"]}},"required":["band"],"additionalProperties":false}
+    },
+    {
+      "name":"nos_hotspot_rename","capability":"hotspot.rename","mode":"proposal",
+      "description":"Propose a Wi-Fi hotspot name (1–32 UTF-8 bytes). Owner must save in Android Settings. Clients may disconnect. Never infer success.",
+      "inputSchema":{"type":"object","properties":{"name":{"type":"string","minLength":1,"maxLength":32,"pattern":"^[^\\u0000-\\u001f\\u007f-\\u009f\\u2028-\\u202e\\u2066-\\u2069]+$"}},"required":["name"],"additionalProperties":false}
+    },
+    {
+      "name":"nos_hotspot_password_change","capability":"hotspot.password_change","mode":"proposal",
+      "description":"Ask owner to change hotspot password locally in Android Settings. Never request or transmit a password. Opening settings does not confirm a change.",
+      "inputSchema":{"type":"object","properties":{},"required":[],"additionalProperties":false}
+    },
+    {
+      "name":"nos_wifi_set", "capability":"wifi.set", "mode":"proposal",
+      "description":"Propose enabling or disabling Wi-Fi. Connectivity may be lost.",
+      "inputSchema":{"type":"object","properties":{"enabled":{"type":"boolean"}},"required":["enabled"],"additionalProperties":false},
+      "commands":{"true":"WIFI_ON","false":"WIFI_OFF"}
+    },
+    {
+      "name":"nos_bluetooth_set", "capability":"bluetooth.set", "mode":"proposal",
+      "description":"Propose enabling or disabling Bluetooth.",
+      "inputSchema":{"type":"object","properties":{"enabled":{"type":"boolean"}},"required":["enabled"],"additionalProperties":false},
+      "commands":{"true":"BLUETOOTH_ON","false":"BLUETOOTH_OFF"}
+    },
+    {
+      "name":"nos_dnd_set", "capability":"dnd.set", "mode":"proposal",
+      "description":"Propose turning Do Not Disturb on or off.",
+      "inputSchema":{"type":"object","properties":{"enabled":{"type":"boolean"}},"required":["enabled"],"additionalProperties":false},
+      "commands":{"true":"DND_ON","false":"DND_OFF"}
+    },
+    {
+      "name":"nos_power_save_set", "capability":"power_save.set", "mode":"proposal",
+      "description":"Propose enabling or disabling battery saver.",
+      "inputSchema":{"type":"object","properties":{"enabled":{"type":"boolean"}},"required":["enabled"],"additionalProperties":false},
+      "commands":{"true":"POWER_SAVE_ON","false":"POWER_SAVE_OFF"}
+    },
+    {
+      "name":"nos_rotation_set", "capability":"rotation.set", "mode":"proposal",
+      "description":"Propose enabling or disabling automatic screen rotation.",
+      "inputSchema":{"type":"object","properties":{"enabled":{"type":"boolean"}},"required":["enabled"],"additionalProperties":false},
+      "commands":{"true":"ROTATION_ON","false":"ROTATION_OFF"}
+    },
+    {
+      "name":"nos_brightness_step", "capability":"brightness.step", "mode":"proposal",
+      "description":"Propose one screen brightness step, not a percentage.",
+      "inputSchema":{"type":"object","properties":{"direction":{"type":"string","enum":["up","down"]}},"required":["direction"],"additionalProperties":false},
+      "commands":{"up":"BRIGHTNESS_UP","down":"BRIGHTNESS_DOWN"}
+    },
+    {
+      "name":"nos_volume_step", "capability":"volume.step", "mode":"proposal",
+      "description":"Propose one media volume step.",
+      "inputSchema":{"type":"object","properties":{"direction":{"type":"string","enum":["up","down"]}},"required":["direction"],"additionalProperties":false},
+      "commands":{"up":"VOLUME_UP","down":"VOLUME_DOWN"}
+    },
+    {
+      "name":"nos_screen_timeout_set", "capability":"screen_timeout.set", "mode":"proposal",
+      "description":"Propose a one-minute screen timeout.",
+      "inputSchema":{"type":"object","properties":{"ms":{"type":"integer","enum":[60000]}},"required":["ms"],"additionalProperties":false},
+      "commands":{"60000":"TIMEOUT_SHORT"}
+    },
+    {
+      "name":"nos_media_key", "capability":"media.key", "mode":"proposal",
+      "description":"Propose a playback key for the current player.",
+      "inputSchema":{"type":"object","properties":{"action":{"type":"string","enum":["play","pause","next","previous"]}},"required":["action"],"additionalProperties":false},
+      "commands":{"play":"PLAY_MUSIC","pause":"PAUSE_MUSIC","next":"NEXT_TRACK","previous":"PREVIOUS_TRACK"}
+    },
+    {
+      "name":"nos_media_open", "capability":"media.open", "mode":"proposal",
+      "description":"Propose opening Spotify jazz or BBC Radio 1, not guaranteed playback.",
+      "inputSchema":{"type":"object","properties":{"preset":{"type":"string","enum":["spotify_jazz","bbc_radio_1"]}},"required":["preset"],"additionalProperties":false},
+      "commands":{"spotify_jazz":"JAZZ","bbc_radio_1":"RADIO"}
+    },
+    {
+      "name":"nos_settings_preview", "capability":"settings.home.read", "mode":"preview",
+      "description":"Preview changes to the NeronOS home screen theme or icon size. Does not apply changes.",
+      "inputSchema":{"type":"object","properties":{"theme":{"type":"string","enum":["system","light","dark"]},"icon_size":{"type":"string","enum":["small","medium","large"]}},"minProperties":1,"additionalProperties":false}
+    },
+    {
+      "name":"nos_store_list", "capability":"store.list", "mode":"read",
+      "description":"List the app stores that NeronOS can install, including their official source links and installability.",
+      "inputSchema":{"type":"object","properties":{},"additionalProperties":false}
+    },
+    {
+      "name":"nos_store_install", "capability":"store.install", "mode":"proposal",
+      "description":"Install one store from the fixed official store catalog. Requires owner confirmation and rejects non-installable entries.",
+      "inputSchema":{"type":"object","required":["store"],"properties":{"store":{"type":"string","enum":["fdroid","komi","obtainium","repostore","aptoide","apkmirror","rustore","appgallery"]}},"additionalProperties":false}
+    },
+    {
+      "name":"nos_sotre_install", "capability":"store.install", "mode":"proposal",
+      "description":"Compatibility alias for nos_store_install. Install one store from the fixed official store catalog; requires owner confirmation.",
+      "inputSchema":{"type":"object","required":["store"],"properties":{"store":{"type":"string","enum":["fdroid","komi","obtainium","repostore","aptoide","apkmirror","rustore","appgallery"]}},"additionalProperties":false}
+    }
+  ]
+}

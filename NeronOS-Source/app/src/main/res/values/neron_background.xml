@@ -1,0 +1,52 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="background_rules_title">Background rules</string>
+    <string name="background_rules_info">Create bounded read-only rules that run outside Home. Rules never change phone settings or send messages.</string>
+    <string name="background_rule_id_hint">Rule ID, for example morning_status</string>
+    <string name="background_trigger_once">Once after delay</string>
+    <string name="background_trigger_daily">Every day</string>
+    <string name="background_trigger_wifi">When Wi-Fi connects</string>
+    <string name="background_delay_hint">Delay in minutes ? 1?10080</string>
+    <string name="background_commands">Read-only steps</string>
+    <string name="background_command_battery">Read battery</string>
+    <string name="background_command_time">Read time</string>
+    <string name="background_command_date">Read date</string>
+    <string name="background_command_storage">Read free storage</string>
+    <string name="background_min_battery_hint">Minimum battery percent ? optional</string>
+    <string name="background_quiet_start_hint">Quiet hours start ? HH:MM ? optional</string>
+    <string name="background_quiet_end_hint">Quiet hours end ? HH:MM ? optional</string>
+    <string name="background_create">Create rule</string>
+    <string name="background_ready">Rules are stored on this phone.</string>
+    <string name="background_select_command">Select at least one read-only step.</string>
+    <string name="background_invalid_form">Check the ID, delay, time and constraints.</string>
+    <string name="background_created">Rule created and scheduled.</string>
+    <string name="background_create_failed">Could not create the rule. Check the ID, permissions and limit.</string>
+    <string name="background_existing">Saved rules</string>
+    <string name="background_revoke_all">Revoke consent and remove all rules</string>
+    <string name="background_revoke_title">Disable background rules?</string>
+    <string name="background_revoke_message">This removes all saved rules and cancels their scheduled alarms and network job. A read-only step already running may finish.</string>
+    <string name="background_revoke_confirm">Revoke and remove</string>
+    <string name="background_revoke_done">Consent revoked; all saved background rules were removed.</string>
+    <string name="background_step_limit_hint">Maximum background steps per local day (0–500)</string>
+    <string name="background_step_limit_save">Save daily step limit</string>
+    <string name="background_step_limit_usage">Reserved today: %1$d of %2$d steps</string>
+    <string name="background_step_limit_saved">Daily background step limit saved.</string>
+    <string name="background_charging_only">Run background rules only while connected to power</string>
+    <string name="background_policy_saved">Background power policy saved.</string>
+    <string name="background_charging_info">Timed rules wait until power is connected; network rules require charging.</string>
+    <string name="background_budget_exceeded">Daily background step limit reached; this plan did not run.</string>
+    <string name="background_empty">No saved background rules.</string>
+    <string name="background_stop">Stop</string>
+    <string name="background_resume">Resume</string>
+    <string name="background_delete">Delete</string>
+    <string name="background_daily_at">Daily at %1$02d:%2$02d</string>
+    <string name="background_wifi_event">On Wi-Fi connection</string>
+    <string name="background_rule_item">%1$s
+%2$s
+Steps: %3$s
+Minimum battery: %4$d%%</string>
+    <string name="background_rule_item_stopped">%1$s ? stopped
+%2$s
+Steps: %3$s
+Minimum battery: %4$d%%</string>
+    <string name="home_background">Background rules</string>
+</resources>

@@ -1,0 +1,8 @@
+android_app {
+    name: "NeronRuntime",
+    system_ext_specific: true,
+    certificate: "platform",
+    platform_apis: true,
+    srcs: ["src/RuntimeActivity.java", "src/RuntimeInputs.java", "src/AvfBoot.java", "src/MediaChannel.java", "src/BrokerIdentity.java", "src/MediaAdmission.java", "src/MediaBroker.java", "src/MediaService.java", "src/MediaLease.java", "src/AvfProfile.java", "src/AvfWeb.java"],
+    optimize: { enabled: false },
+}

@@ -1,0 +1,245 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" tools:node="remove" />
+    <uses-permission android:name="android.permission.BLUETOOTH" tools:node="remove" />
+    <permission android:name="net.skynes.neronos.permission.REPEAT_RECIPE" android:protectionLevel="signature" />
+    <uses-permission android:name="net.skynes.neronos.permission.REPEAT_RECIPE" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.BIND_APPWIDGET" />
+    <uses-permission android:name="android.permission.HIDE_OVERLAY_WINDOWS" />
+    <uses-permission android:name="net.skynes.neronos.system.permission.BIND_NERON" />
+    <uses-permission android:name="net.skynes.studio.PROJECT" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" />
+    <uses-permission android:name="com.termux.permission.RUN_COMMAND" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <queries>
+        <intent><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent>
+        <package android:name="org.lineageos.updater" />
+        <package android:name="net.skynes.neronos.system" />
+        <package android:name="net.skynes.neronos.runtime" />
+        <package android:name="net.skynes.studio" />
+        <package android:name="net.skynes.neronos.cast" />
+        <package android:name="ms.f2p.vbox" />
+        <intent><action android:name="android.net.VpnService" /></intent>
+        <package android:name="com.android.settings" />
+        <package android:name="com.google.android.gms" />
+        <package android:name="com.android.vending" />
+        <package android:name="com.termux" />
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
+        </intent>
+        <package android:name="net.skynes.neronos.system" />
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+    <application android:name="net.skynes.neronos.NeronApplication" android:allowBackup="false"
+        android:dataExtractionRules="@xml/neron_no_transfer"
+        android:label="@string/home_brand" android:icon="@mipmap/neronos_launcher" android:roundIcon="@mipmap/neronos_launcher"
+        android:supportsRtl="true" android:theme="@style/AppTheme" android:usesCleartextTraffic="false"
+        android:networkSecurityConfig="@xml/os_network_security">
+        <service android:name="io.livekit.android.room.track.screencapture.ScreenCaptureService" tools:node="remove" />
+        <provider android:name=".classes.device.OtaProofProvider" android:authorities="${applicationId}.ota"
+            android:exported="true" android:permission="android.permission.RECOVERY" />
+        <provider android:name=".classes.device.RemoteAccess" android:authorities="${applicationId}.remote"
+            android:exported="true" android:permission="android.permission.DUMP" />
+        <activity android:name=".classes.device.TvActivity" android:exported="false"
+            android:theme="@style/NeronPlatformDark" />
+        <activity android:name="com.f2p.neron.classes.device.SecurityActivity" android:exported="false"
+            android:excludeFromRecents="true" android:theme="@style/NeronHome" />
+        <activity android:name="net.skynes.neronos.lanmcp.LanActivity" android:exported="false"
+            android:theme="@style/NeronHome" />
+        <activity android:name="net.skynes.neronos.lanmcp.PcConsent" android:exported="true"
+            android:permission="android.permission.DUMP" android:theme="@style/NeronHome.Assistant"
+            android:excludeFromRecents="true" android:taskAffinity="" android:launchMode="singleTask" />
+        <activity android:name=".classes.device.DesktopVideoActivity" android:exported="false"
+            android:excludeFromRecents="true" android:theme="@style/NeronPlatformDark" />
+        <activity android:name=".classes.device.MediaApprovalActivity" android:exported="false"
+            android:theme="@style/NeronAlert" android:excludeFromRecents="true" />
+        <activity android:name="net.skynes.neronos.WorkerApprovalActivity" android:exported="false"
+            android:theme="@style/NeronAlert"
+            android:excludeFromRecents="true" android:noHistory="true" />
+        <activity android:name=".classes.device.VpnBoxTools$Open" android:exported="false" android:excludeFromRecents="true" android:noHistory="true" />
+        <activity android:name=".classes.device.NeronVpnService$Consent" android:exported="false"
+            android:excludeFromRecents="true" android:theme="@style/NeronAlert" />
+        <service android:name=".classes.device.NeronVpnService" android:exported="false"
+            android:permission="android.permission.BIND_VPN_SERVICE" android:foregroundServiceType="specialUse">
+            <intent-filter><action android:name="android.net.VpnService" /></intent-filter>
+            <meta-data android:name="android.net.VpnService.SUPPORTS_ALWAYS_ON" android:value="false" />
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Owner-requested VLESS VPN tunnel" />
+        </service>
+        <service android:name="com.f2p.neron.classes.device.OsWorkerService"
+            android:exported="false" android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Owner-enabled Neron device chat status queries and local review of settings requests" />
+        </service>
+        <service android:name="net.skynes.neronos.lanmcp.LanService" android:exported="false"
+            android:foregroundServiceType="connectedDevice" android:stopWithTask="false" />
+        <receiver android:name="net.skynes.neronos.PwaWidget" android:exported="false" android:label="@string/pwa_channel">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/pwa_widget" />
+        </receiver>
+        <receiver android:name="net.skynes.neronos.PwaApps$PinResult" android:exported="false" />
+        <activity android:name="net.skynes.neronos.PwaActivity" android:exported="false"
+            android:taskAffinity="${applicationId}.pwa" android:documentLaunchMode="intoExisting"
+            android:theme="@style/NeronPlatformLight" />
+        <activity android:name="net.skynes.neronos.HomeActivity" android:exported="true"
+            android:launchMode="singleTask" android:taskAffinity="${applicationId}.home"
+            android:theme="@style/NeronHome" android:stateNotNeeded="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity-alias android:name="net.skynes.neronos.HomeEntry" android:exported="true"
+            android:targetActivity="net.skynes.neronos.HomeActivity">
+            <intent-filter android:priority="1">
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity-alias>
+        <activity android:name="net.skynes.neronos.RuntimeActivity" android:exported="false"
+            android:theme="@style/NeronHome" />
+        <activity android:name="com.f2p.neron.classes.device.RecipeHandoff" android:exported="false"
+            android:excludeFromRecents="true" android:taskAffinity="" android:theme="@style/NeronAlert" />
+        <activity android:name="com.f2p.neron.classes.device.HandsConsent" android:exported="false"
+            android:excludeFromRecents="true" android:theme="@style/NeronAlert" />
+        <service android:name="com.f2p.neron.classes.device.HandsService" android:exported="true"
+            android:label="Neron Hands" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter><action android:name="android.accessibilityservice.AccessibilityService" /></intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/neron_hands" />
+        </service>
+        <service android:name="net.skynes.neronos.StoreAssistant" android:exported="true"
+            android:label="@string/store_assistant" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter><action android:name="android.accessibilityservice.AccessibilityService" /></intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/store_assistant" />
+        </service>
+        <activity android:name="net.skynes.neronos.StoreActivity" android:exported="false"
+            android:theme="@style/NeronAlert" />
+        <activity android:name="net.skynes.neronos.AppManagerActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" android:theme="@style/NeronHome" />
+        <activity android:name="net.skynes.neronos.BackgroundRuleActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" android:theme="@style/NeronHome" />
+        <receiver android:name="net.skynes.neronos.AppInstallResultReceiver" android:exported="false" />
+        <receiver android:name="net.skynes.neronos.BackgroundRecoveryReceiver" android:exported="false" />
+        <activity android:name="net.skynes.neronos.BackgroundRecoveryActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" android:theme="@style/NeronHome" />
+        <receiver android:name="net.skynes.neronos.BackgroundRuleReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
+            </intent-filter>
+        </receiver>
+        <receiver android:name="net.skynes.neronos.DailySummaryReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+        <service android:name="net.skynes.neronos.AmbientWeatherJob" android:exported="true"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+        <service android:name="com.f2p.neron.classes.device.AgentJobs" android:exported="true"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+        <service android:name="net.skynes.neronos.OwnUpdateJob" android:exported="true"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+        <service android:name="net.skynes.neronos.ApkInstallJob" android:exported="true"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+        <service android:name="net.skynes.neronos.BackgroundNetworkJobService" android:exported="true"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+        <activity android:name="net.skynes.neronos.LocalActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" android:theme="@style/NeronHome" />
+        <activity android:name="com.f2p.neron.classes.device.DiagnosticsActivity" android:exported="false"
+            android:excludeFromRecents="true" android:theme="@style/NeronAlert" />
+        <activity android:name="com.f2p.neron.classes.device.WifiPromptActivity" android:exported="false"
+            android:excludeFromRecents="true" android:noHistory="true" android:theme="@android:style/Theme.NoDisplay" />
+        <activity android:name="com.f2p.neron.classes.device.SimApprovalActivity" android:exported="false"
+            android:excludeFromRecents="true" android:theme="@style/NeronAlert" />
+        <activity android:name="net.skynes.neronos.HotspotSettingsActivity" android:exported="false"
+            android:excludeFromRecents="true" android:noHistory="true" android:theme="@style/NeronAlert" />
+        <activity android:name="net.skynes.neronos.RepairActivity" android:exported="false"
+            android:excludeFromRecents="true" android:noHistory="true" android:theme="@style/NeronAlert" />
+        <activity android:name="net.skynes.neronos.AgentChatActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" android:theme="@style/NeronHome" />
+        <activity android:name="net.skynes.neronos.LocalModelsActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" android:theme="@style/NeronHome" />
+        <activity android:name="net.skynes.neronos.LocalAiDiagnosticsActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" android:theme="@style/NeronHome" />
+        <activity android:name="net.skynes.neronos.LocalMemoryActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" android:theme="@style/NeronHome" />
+        <activity android:name="net.skynes.neronos.DeviceActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" android:theme="@style/NeronHome" />
+        <activity android:name=".classes.device.OsAccountActivity" android:exported="false"
+            android:theme="@style/NeronHome" />
+        <service android:name=".classes.device.OsRegistrationJob" android:exported="true"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+        <receiver android:name=".classes.device.OsRegistrationJob$Boot" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+        <service android:name="net.skynes.neronos.NeronAssistant" android:exported="true"
+            android:permission="android.permission.BIND_VOICE_INTERACTION">
+            <intent-filter>
+                <action android:name="android.service.voice.VoiceInteractionService" />
+            </intent-filter>
+            <meta-data android:name="android.voice_interaction" android:resource="@xml/neron_assistant" />
+        </service>
+        <service android:name="net.skynes.neronos.NeronAssistant$Sessions" android:exported="true"
+            android:permission="android.permission.BIND_VOICE_INTERACTION" />
+        <activity android:name="net.skynes.neronos.AssistantActivity" android:exported="false"
+            android:taskAffinity="${applicationId}.assistant" android:excludeFromRecents="true"
+            android:windowSoftInputMode="stateAlwaysHidden|adjustResize"
+            android:theme="@style/NeronHome.Assistant" />
+        <activity android:name="net.skynes.neronos.HomeQuestionActivity" android:exported="false"
+            android:windowSoftInputMode="stateAlwaysHidden|adjustResize"
+            android:theme="@style/NeronHome.Assistant" />
+        <activity android:name="net.skynes.neronos.DragonChatActivity" android:exported="false"
+            android:windowSoftInputMode="stateAlwaysHidden|adjustResize" android:theme="@style/NeronHome" />
+        <activity android:name="net.skynes.neronos.ConversationActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" android:theme="@style/NeronHome" />
+        <activity android:name="net.skynes.neronos.AlarmActivity" android:exported="false"
+            android:theme="@style/NeronHome" />
+        <activity android:name="net.skynes.neronos.HistoryActivity" android:exported="false"
+            android:theme="@style/NeronHome" />
+        <receiver android:name="net.skynes.neronos.AlarmReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
+        <activity android:name=".classes.controllers.ActivityMainController" android:exported="false"
+            android:theme="@style/Theme.App.Starting" android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|uiMode" />
+        <activity android:name=".classes.controllers.ActivityWebViewFull" android:exported="false"
+            android:theme="@style/TransparentTheme" android:configChanges="orientation|screenSize|uiMode" />
+    </application>
+</manifest>

@@ -1,0 +1,45 @@
+<resources>
+    <style name="NeronPlatformDark" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:alertDialogTheme">@style/NeronAlert</item>
+    </style>
+    <style name="NeronPlatformLight" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:alertDialogTheme">@style/NeronAlert</item>
+    </style>
+    <style name="NeronAlert" parent="NeronAlertBase">
+        <item name="android:alertDialogTheme">@style/NeronAlert</item>
+        <item name="android:windowBackground">@drawable/neron_alert_surface</item>
+        <item name="android:windowTitleStyle">@style/NeronAlertTitle</item>
+        <item name="android:colorAccent">@color/neron_alert_primary</item>
+        <item name="android:buttonStyle">@style/NeronAlertButton</item>
+        <item name="android:buttonBarStyle">@style/NeronAlertActions</item>
+        <item name="android:buttonBarPositiveButtonStyle">@style/NeronAlertPrimary</item>
+        <item name="android:buttonBarNegativeButtonStyle">@style/NeronAlertButton</item>
+        <item name="android:buttonBarNeutralButtonStyle">@style/NeronAlertButton</item>
+    </style>
+    <style name="NeronAlertActions">
+        <item name="android:paddingLeft">8dp</item>
+        <item name="android:paddingRight">8dp</item>
+        <item name="android:paddingTop">16dp</item>
+        <item name="android:paddingBottom">16dp</item>
+    </style>
+    <style name="NeronAlertTitle" parent="@android:style/TextAppearance.Material.Headline">
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+    <style name="NeronAlertButton" parent="@android:style/Widget.Material.Button.Borderless">
+        <item name="android:background">@drawable/neron_alert_secondary</item>
+        <item name="android:backgroundTint">@null</item>
+        <item name="android:textColor">@color/neron_secondary_text</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingHorizontal">18dp</item>
+        <item name="android:paddingVertical">8dp</item>
+    </style>
+    <style name="NeronAlertPrimary" parent="NeronAlertButton">
+        <item name="android:background">@drawable/neron_alert_primary</item>
+        <item name="android:textColor">@color/neron_primary_text</item>
+    </style>
+</resources>

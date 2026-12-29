@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#edfc3f">
+  <title>NeronOS — Android с ИИ управлением</title>
+  <meta name="description" content="NeronOS — экспериментальная ОС на базе Android. Поручите ИИ установить приложение или включить фильм на телевизоре. Попробуйте Нерона без перепрошивки.">
+  <meta name="application-name" content="NeronOS">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://os.neron.one/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NeronOS">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://os.neron.one/">
+  <meta property="og:title" content="NeronOS — Android с ИИ управлением">
+  <meta property="og:description" content="Скажите Нерону, что нужно сделать: установить приложение, включить фильм на телевизоре или раздать VPN по Wi-Fi. Попробуйте Нерона без перепрошивки.">
+  <meta property="og:image" content="https://os.neron.one/cover.png?v=4c85fc3d">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NeronOS — Android с ИИ управлением. Чёрный механический дракон на жёлтом фоне.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NeronOS — Android с ИИ управлением">
+  <meta name="twitter:description" content="Скажите Нерону, что нужно сделать: установить приложение, включить фильм на телевизоре или раздать VPN по Wi-Fi. Попробуйте Нерона без перепрошивки.">
+  <meta name="twitter:image" content="https://os.neron.one/cover.png?v=4c85fc3d">
+  <meta name="twitter:image:alt" content="NeronOS — Android с ИИ управлением. Чёрный механический дракон на жёлтом фоне.">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" href="dragon.webp?v=2b7d3537" type="image/webp" sizes="128x128">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="site.css?v=a087aad0">
+  <script defer src="site.js?v=9d170bbe"></script>
+</head>
+<body id="top">
+  <header>
+    <div class="wrap masthead">
+      <a class="brand" href="https://neron.one/">Neron.one</a>
+      <nav>
+        <a href="#demo" data-en="Commands">Команды</a>
+        <a href="#devices" data-en="Install">Установка</a>
+        <a href="#try" data-en="Try Neron">Мне бы попробовать</a>
+        <a href="#developers"><img src="github.svg" width="23" height="23" alt="">GitHub</a>
+      </nav>
+      <div class="languages" hidden>
+        <button lang="ru" aria-label="Русский">RU</button>
+        <button lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="cover" aria-labelledby="title">
+      <div class="wrap poster">
+        <div class="intro">
+          <h1 id="title">NeronOS</h1>
+          <p class="tagline" data-en="Android under AI controls">Android с ИИ управлением</p>
+          <p class="summary" data-en="An experimental OS where you can ask AI to do almost anything for you. Ask your assistant a question out loud or type a command. Neron can install an app, play a movie or text a friend to say you’d like to meet up.">Экспериментальная ОС, в которой вы можете поручить ИИ сделать практически всё за вас. Задайте вопрос ИИ-помощнику голосом или напишите команду: он установит приложение, включит фильм или напишет вашей подруге, что вы хотите встретиться.</p>
+          <div class="actions">
+            <a class="primary" href="#demo"><img src="play.svg" width="15" height="17" alt=""><span data-en="What can it do?">Что умеет?</span></a>
+            <a class="text-link" href="https://os.neron.one/devices/" data-en="Device catalog">Каталог устройств</a>
+          </div>
+        </div>
+        <img class="print" src="hero.webp" width="1140" height="1280" alt="" fetchpriority="high">
+      </div>
+    </section>
+
+    <section id="demo" aria-labelledby="demo-title">
+      <div class="wrap demo-layout">
+        <h2 id="demo-title" data-en="What can I ask Neron?">Что сказать Нерону?</h2>
+        <p class="note" data-en="Pick a message to see how Neron responds.">Выберите реплику и посмотрите, что ответит Нерон.</p>
+        <div class="commands" role="group" aria-labelledby="demo-title">
+          <p class="speaker user" data-en="You">Вы</p>
+          <button data-command="battery" aria-pressed="true" data-en="I need my phone to last two days on one charge. Optimize battery use and keep an eye on it.">Мне нужно, чтобы телефон прожил 2 дня на одном заряде. Оптимизируй расход и следи за потреблением.</button>
+          <button hidden data-command="telegram" data-en="Install Telegram and create an account for me">Установи Telegram и создай мне аккаунт</button>
+          <button hidden data-command="schedule" data-en="Suggest a breakfast idea every morning at 9">Каждый день в 9:00 предлагай завтрак</button>
+          <button hidden data-command="movie" data-en="Find the latest Spider-Man movie in high quality and play it on my TV">Найди нового «Человека-паука» в хорошем качестве и включи на моём телевизоре</button>
+          <button hidden data-command="vpn" data-en="Turn on the VPN and share it over Wi-Fi">Включи VPN и раздай его по Wi-Fi</button>
+          <button hidden data-command="hands" data-en="Remember how I order pizza. When I say “the usual”, fill my cart but don’t pay.">Запомни, как я заказываю пиццу. Когда скажу «как обычно», собери корзину, но не оплачивай.</button>
+          <button hidden data-command="studio" data-en="Build me a table tennis scoreboard app right on my phone. Tap my half of the screen to give me a point.">Сделай мне прямо на телефоне приложение для пинг-понга. Тап по моей половине экрана — очко мне.</button>
+          <div class="answer" id="reply">
+            <p class="speaker"><img src="dragon.webp?v=2b7d3537" width="36" height="36" alt=""><span data-en="Neron">Нерон</span></p>
+            <div role="status" aria-atomic="true">
+              <div id="battery">
+                <p class="charge" data-en="48 h">48 ч</p>
+                <p data-en="That’s our target. I’ll check which apps use the most power and ask before turning on Battery Saver. I’ll warn you early if the charge won’t last.">Проверю, какие приложения тратят больше всего заряда. С вашего разрешения включу энергосбережение. Если на два дня не хватит, предупрежу заранее.</p>
+              </div>
+              <div id="telegram" hidden>
+                <p class="result" data-en="What name should I use?">Какое имя указать?</p>
+                <p data-en="With your permission, I’ll install Telegram, open it and start signing you up. Once you verify your phone number in the app, I’ll fill in your chosen profile name.">С вашего разрешения установлю Telegram, открою его и начну регистрацию. Вы сами подтвердите номер в приложении, а я укажу в профиле имя, которое вы выберете.</p>
+              </div>
+              <div id="schedule" hidden>
+                <p class="result" data-en="Tomorrow at 9 AM">Завтра в 9:00</p>
+                <img class="scene" src="breakfast.webp" width="1280" height="640" loading="lazy" alt="">
+                <p data-en="How about warm banana pancakes with blueberries and maple syrup? I’ll suggest something new every morning. With a local AI model, I can do it offline too.">Как насчёт горячих банановых оладий с черникой и кленовым сиропом? Каждое утро буду предлагать новый завтрак. С локальной моделью справлюсь и без интернета.</p>
+              </div>
+              <div id="movie" hidden>
+                <p class="result" data-en="I’ll take care of movie night">Пульт не нужен</p>
+                <p data-en="I’ll look for the latest Spider-Man on streaming services, pick the best available quality and play it on your paired TV.">Поищу последнего «Человека-паука» в онлайн-кинотеатрах, выберу лучшее доступное качество и запущу фильм на подключённом телевизоре.</p>
+              </div>
+              <div id="vpn" hidden>
+                <p class="result" data-en="VPN over Wi-Fi">VPN по Wi-Fi</p>
+                <img class="scene" src="vpn.webp" width="1280" height="640" loading="lazy" alt="">
+                <p data-en="I’ll connect to your VPN and turn on the hotspot. Your laptop and other devices will use the same VPN location without needing their own VPN apps.">Подключусь к VPN и включу точку доступа. Ноутбук и другие устройства будут выходить в интернет из выбранной вами локации. Ставить VPN на каждое устройство не придётся.</p>
+              </div>
+              <div id="hands" hidden>
+                <p class="result" data-en="“The usual”">«Как обычно»</p>
+                <img class="scene" src="pizza.webp" width="1280" height="640" loading="lazy" alt="">
+                <p data-en="Large thin-crust pepperoni with black olives? Let’s fill the cart together. I’ll ask before saving the steps. Next time I’ll stop at checkout, or sooner if the screen changes.">Большая пепперони с маслинами на тонком тесте? Соберём корзину вместе. С вашего разрешения запомню шаги и в следующий раз повторю их до оплаты. Если экран изменится, остановлюсь.</p>
+              </div>
+              <div id="studio" hidden>
+                <p class="result" data-en="Try your scoreboard">Сыграем партию?</p>
+                <p data-en="Tap a side to add a point. Like it? I’ll test the app in Neron Studio and build a signed APK right on your phone. No computer needed.">Нажмите на табло, чтобы добавить очко. Если понравится, проверю приложение в Neron Studio и соберу подписанный APK прямо на телефоне. Без компьютера.</p>
+              </div>
+            </div>
+            <div id="scoreboard" hidden>
+              <div class="scores">
+                <button><span data-en="You">Вы</span><strong>0</strong></button>
+                <button><span data-en="Opponent">Соперник</span><strong>0</strong></button>
+              </div>
+              <button class="text-link" data-en="Reset score">Сбросить счёт</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap guide">
+      <section id="devices" aria-labelledby="device-title">
+        <h2 id="device-title" data-en="Install NeronOS">Установка NeronOS</h2>
+        <div>
+          <p data-en="Send this message to Neron, Codex, Claude, GrokBot or another AI assistant.">Отправьте это сообщение Нерону, Codex, Claude, GrokBot или другому ИИ-помощнику.</p>
+          <p id="install-prompt" data-en="Can I install NeronOS on my phone? Follow https://os.neron.one/install.md. Offer a USB check or ask for my model in chat. Check for a build and explain my options, costs and risks. Don’t change anything or spend money.">Можно ли установить NeronOS на мой телефон? По инструкции https://os.neron.one/install.md предложи проверку по USB или уточни модель в чате. Найди сборку, объясни варианты, расходы и риски. Ничего не меняй и не оплачивай.</p>
+          <div class="actions">
+            <button class="primary" id="copy-install" hidden data-en="Copy message">Скопировать сообщение</button>
+            <a class="text-link" href="https://neron.one/" data-en="Open Neron →">Открыть Нерона →</a>
+          </div>
+          <small id="copy-feedback" aria-live="polite"></small>
+          <p data-en="No cable needed: tell the assistant the manufacturer, model number and Android version from About phone. If your assistant supports USB, you can connect the phone to a computer and grant access to read those settings instead.">Можно без кабеля: укажите производителя, номер модели и версию Android из раздела «О телефоне». Если помощник поддерживает USB, подключите телефон к компьютеру и разрешите ему прочитать эти данные.</p>
+          <p id="install-status" aria-live="polite" data-en="We’re testing NeronOS on Google Pixel 8 Pro. No public image is available yet.">Тестируем NeronOS на Google Pixel 8 Pro. Публичного образа пока нет.</p>
+          <div class="actions">
+            <a class="text-link" href="https://os.neron.one/devices/" data-en="Find my phone in the catalog">Найти телефон в каталоге</a>
+            <a class="text-link" href="install.md" data-en="Agent guide">Инструкция для агента</a>
+          </div>
+          <details>
+            <summary data-en="What if there’s no image for my phone?">Что делать, если прошивки для меня нет?</summary>
+            <p data-en="If your exact model has an official first-install image, you don’t need a build server. If a build target exists but nobody has tested it yet, ask Neron to open a build request or help you build it yourself. LineageOS support alone doesn’t mean NeronOS is ready.">Если для вашей модификации есть официальный образ первой установки, арендовать сервер не нужно. Если модель поддерживается, но тестовую сборку ещё не запускали, попросите Нерона открыть заявку на сборку или помочь собрать её самостоятельно. Поддержка LineageOS сама по себе не означает, что NeronOS готова.</p>
+            <a class="text-link" href="https://neron.one/" data-en="Request a build via Neron →">Запросить сборку через Нерона →</a>
+          </details>
+          <details>
+            <summary data-en="How long does a build take and what does it cost?">Сколько времени и денег нужно на сборку?</summary>
+            <p data-en="Ask Neron to prepare the build environment and run the build, or use your own Linux machine or a rented VPS. For a prepared target, budget roughly $6 and 5 hours. Check current rates before renting. Porting to a new model is a separate task.">Нерон может подготовить окружение и запустить сборку. Можно собрать и самому на Linux или арендовать VPS. Для подготовленной конфигурации ориентир — около $6 и 5 часов. Перед арендой проверьте тариф. Перенос системы на новую модель — отдельная задача.</p>
+            <p data-en="Our Pixel 8 Pro build took 9 hours 15 minutes from source sync to a finished image, including retries. The full rental, including file transfers, cost about 7 USDT.">На Pixel 8 Pro от начала загрузки исходников до готового образа у нас ушло 9 ч 15 мин с учётом повторных запусков. Вся аренда с переносом файлов обошлась примерно в 7 USDT.</p>
+            <a class="text-link" href="https://skynes.cloud/mcp" data-en="Explore VPS options at Skynes Cloud →">Подобрать VPS в Skynes Cloud →</a>
+          </details>
+          <details>
+            <summary data-en="Share a build or suggest a feature">Как поделиться сборкой или предложить функцию?</summary>
+            <p data-en="We’re building NeronOS together. Send us your ideas for new features or improvements via Neron. Code and AI-assisted contributions are welcome too.">Мы делаем NeronOS вместе с вами. Через Нерона можно предложить новую функцию или улучшение существующей. Приветствуем идеи и код, в том числе созданные с помощью ИИ.</p>
+            <p data-en="Built an image? Share links to the files and source code, build steps, SHA-256 checksums and test results. Keep private keys and personal data out of your submission.">Собрали прошивку? Пришлите ссылки на файлы и исходники, шаги сборки, SHA-256 и результаты проверки. Не отправляйте закрытые ключи и личные данные.</p>
+            <a class="text-link" href="https://neron.one/" data-en="Share with the team via Neron →">Передать команде через Нерона →</a>
+          </details>
+        </div>
+      </section>
+      <section id="developers" aria-labelledby="developer-title">
+        <h2 id="developer-title" data-en="Source code">Исходный код</h2>
+        <div>
+          <p data-en="We’re preparing Neron Home, the NeronSystem service, MCP tools and build instructions for publication on GitHub.">Готовим к публикации на GitHub оболочку Neron Home, системную службу NeronSystem, инструменты MCP и руководство по сборке.</p>
+          <details>
+            <summary data-en="Build requirements">Что понадобится для сборки</summary>
+            <p data-en="You can explore MCP commands with Node.js 24 and no phone. The system service requires JDK 21 and Android SDK Platform 36. The full client also needs matching Neron-Android sources.">Для просмотра команд MCP достаточно Node.js 24, телефон не нужен. Для сборки системной службы нужны JDK 21 и Android SDK Platform 36, а для полного клиента ещё и совместимые исходники Neron-Android.</p>
+          </details>
+          <a class="text-link repository" href="https://github.com/skynes/neronos-mobile"><img src="github.svg" width="23" height="23" alt="">skynes/neronos-mobile</a>
+        </div>
+      </section>
+      <section id="try" aria-labelledby="try-title">
+        <h2 id="try-title" data-en="Can I try it now?">Мне бы попробовать</h2>
+        <div>
+          <p data-en="Try Neron-Android on your current phone. You can chat with Neron and give it tasks without replacing Android.">Установите Neron-Android на свой телефон. Можно общаться с Нероном и давать ему поручения без перепрошивки.</p>
+          <div class="actions downloads">
+            <a class="primary" href="https://play.google.com/store/apps/details?id=com.f2p.neron"><img src="google-play.svg" alt="" width="20" height="22">Google Play</a>
+            <a class="text-link" href="neron-android-2.15.2.apk" download><img src="android.svg" alt="" width="26" height="22"><span data-en="Download APK">Скачать APK</span></a>
+          </div>
+          <p class="version" data-en="APK 2.15.2 · 16 MB · Android 11 or later">APK 2.15.2 · 16 МБ · Android 11 и новее</p>
+          <p><strong data-en="The app has fewer controls than NeronOS.">В приложении возможностей меньше, чем в NeronOS.</strong> <span data-en="For example, the app can check your battery level. On NeronOS, an agent can also turn on Battery Saver with your permission.">Например, приложение может проверить заряд батареи. В NeronOS агент с вашего разрешения может ещё и включить энергосбережение.</span></p>
+          <p data-en="We designed NeronOS so AI agents can control the phone through a system service. On stock Android, some controls are reserved for system apps, and others depend on the manufacturer’s or carrier’s commercial policies.">Мы спроектировали NeronOS для ИИ-агентов: они управляют телефоном через системную службу. В обычном Android часть функций доступна только системным приложениям, а часть зависит от коммерческих условий производителя или оператора.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#top">NeronOS</a>
+      <a href="https://neron.one/">neron.one</a>
+    </div>
+  </footer>
+</body>
+</html>

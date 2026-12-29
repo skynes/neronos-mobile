@@ -1,0 +1,10 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "SHA-256 of the NetBirdWorkerSecrets.java source pinned by shared_client.py"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''^NeronOS-Source/gradle/neron-android\.lock\.json$''']
+regexTarget = "line"
+regexes = ['''^\s*"app/src/main/java/com/f2p/neron/classes/netbird/NetBirdWorkerSecrets\.java":\s*"[a-f0-9]{64}",?\s*$''']

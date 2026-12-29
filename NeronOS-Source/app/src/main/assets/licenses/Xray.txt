@@ -1,0 +1,11 @@
+Xray Rust Mobile 0.12.0 (io.github.aimalygin:xray-rust-mobile)
+Mozilla Public License 2.0: https://www.mozilla.org/MPL/2.0/
+
+Source for the Android bindings (libxray_mobile_jni.so):
+https://github.com/aimalygin/xray-rust-mobile/tree/be69443df7df172488b3d7b5398600cf7d97e2fa
+
+Source for the native core (libxray_ffi.so), as pinned in release/core.env:
+https://github.com/aimalygin/xray-rust/tree/166e1537fc4fe1bd0e7a54f09a10cb5963c751bc
+
+Use Code > Download ZIP on each page, or clone the repository and check out
+the commit in the URL. These components retain their own license terms.

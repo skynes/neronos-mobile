@@ -1,0 +1,22 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="voice_start">Start “Нерон” mode · USB</string>
+    <string name="voice_hint">Say “Нерон, который час?” in Russian. Ask up to three questions about time, date, charge or free space. Stop or leave to end this session. Say “Нерон, не слушай” during input to pause voice until you tap Resume.</string>
+    <string name="voice_pause">Pause voice input and replies</string>
+    <string name="voice_resume">Ⅱ  Not listening · Resume voice</string>
+    <string name="voice_paused">Voice paused. The microphone and spoken replies are off. You can still type.</string>
+    <string name="voice_resumed">Voice is available. Tap a microphone button to start.</string>
+    <string name="voice_muted">Android muted the microphone. Check microphone access and try again.</string>
+    <string name="voice_wait">Speak. Pause when finished.</string>
+    <string name="voice_wake">Listening for “Нерон” on USB…</string>
+    <string name="voice_question">Listening on USB · question %1$d of %2$d</string>
+    <string name="voice_hearing">Listening on USB… Pause to finish.</string>
+    <string name="voice_reply">Replying · microphone off</string>
+    <string name="voice_ask">What would you like to know?</string>
+    <string name="voice_next">You can ask the next question without saying “Нерон”.</string>
+    <string name="voice_clarify">Ask about the time, date, charge or free space. For other actions use the single command button.</string>
+    <string name="voice_no_wake">I missed the name. Start again and say “Нерон” first.</string>
+    <string name="voice_empty">I couldn’t understand that. The microphone is off.</string>
+    <string name="voice_call">Voice input stopped during a call or a change in audio mode.</string>
+    <string name="voice_timeout">Listening timed out. The microphone is off.</string>
+    <string name="voice_clipped">The phrase reached the recording limit. Try a shorter question.</string>
+</resources>

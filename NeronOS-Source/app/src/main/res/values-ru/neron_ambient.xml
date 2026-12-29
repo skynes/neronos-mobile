@@ -1,0 +1,8 @@
+<resources>
+    <string name="ambient_title">Экран ожидания · AOD</string>
+    <string name="ambient_system">Настройки экрана</string>
+    <string name="ambient_city">Город, страна (необязательно)</string>
+    <string name="ambient_info">Включить или выключить AOD можно в настройках экрана. Для погоды сохраните город. Раз в час Open-Meteo получит название и примерные координаты города (GeoNames). Берётся первое совпадение, без GPS. Чтобы отключить обновления, очистите поле и сохраните.</string>
+    <string name="ambient_save">Сохранить погоду</string>
+    <string name="ambient_error">Проверьте город или повторите позже</string>
+</resources>

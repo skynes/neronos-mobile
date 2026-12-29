@@ -1,0 +1,27 @@
+<resources>
+    <string name="hands_recipe_isolated">Allow these taps in an isolated window even while locked. Orders and charges may occur without further confirmation.</string>
+    <string name="hands_prepare_title">Prepare for me</string>
+    <string name="hands_prepare_prompt">“%1$s” · %2$s\n\nThe agent in this chat can repeat ALL listed taps in the background, even while locked. Check that they only prepare the action, without placing an order or making a payment. The agent stops on the resulting screen. Open the notification within one minute to continue in person. Delete the recipe to revoke access.\n\n%3$s\nScreen before the last tap:\n%4$s</string>
+    <string name="hands_take_title">Recipe ready. Continue in person?</string>
+    <string name="hands_take_prompt">Open the prepared window? Check the terms in the app and finish the action yourself.</string>
+    <string name="hands_take_button">Open window</string>
+    <string name="hands_recipe_running">Running a background recipe</string>
+    <string name="hands_recipe_stop">Stop</string>
+    <string name="hands_recipe_background">Also allow background repeats while locked</string>
+    <string name="hands_recipe_terms">Background repeat via the app, without opening it. The app may charge you. Approve only if all terms match the original action. Terms reported by the app:\n%1$s</string>
+    <string name="hands_recipe_title">Allow repeats without asking?</string>
+    <string name="hands_recipe_prompt">“%1$s”\n%2$s\n\nThe agent in this chat can repeat these taps, including placing a paid order. The phone checks visible content, not who spoke or hidden order details. Only allow if all terms are visible and correct. Revoke by deleting the recipe or leaving Full Access.\n\n%3$s\nScreen before the last tap (app text):\n%4$s</string>
+    <string name="hands_recipe_allow">Allow repeats</string>
+    <string name="hands_recipe_saved">Recipe saved</string>
+    <string name="hands_recipe_failed">Recipe not saved. Check permissions and the command name.</string>
+    <string name="hands_description">Neron Hands works with the selected Android app. Extended asks to read its window. Full Access allows reading, screenshots, taps, swipes and typing without prompting, including sending messages. Locking stops access.</string>
+    <string name="hands_request">Allow Hands for %1$s?</string>
+    <string name="hands_active">Hands: %1$s · tap to stop</string>
+    <string name="hands_retained">Hands: %1$s · tap to revoke access</string>
+    <string name="hands_prompt">Open %1$s and share window text and screenshots with the agent in this chat? Messages may be marked read. Locking revokes access.</string>
+    <string-array name="hands_durations">
+        <item>One session up to 2 minutes</item>
+        <item>Allow reopening for 30 minutes</item>
+        <item>Allow reopening for 1 hour</item>
+    </string-array>
+</resources>

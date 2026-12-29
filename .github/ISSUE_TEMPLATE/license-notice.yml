@@ -1,0 +1,24 @@
+name: License notice
+description: Notify maintainers about a product or published changes under applicable terms.
+title: "[License notice] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a public notice, not a request for approval. The form does not change any license.
+        If you already opened a notice for this product here, update it with a comment instead.
+        Never include customer information, credentials or vulnerability details. See SECURITY.md for private reports.
+  - type: textarea
+    id: product
+    attributes:
+      label: Product and components
+      description: Describe what the product does and which components from this repository it uses.
+    validations:
+      required: true
+  - type: textarea
+    id: changes
+    attributes:
+      label: Version, changes and source link
+      description: Give the version, summary and public commit or tag URL. For a pre-launch notice, add them later in a comment if applicable.
+    validations:
+      required: false

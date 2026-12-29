@@ -1,0 +1,13 @@
+<resources>
+    <string name="pwa_channel">Web apps</string>
+    <string name="pwa_always_ask">Always ask before installing</string>
+    <string name="pwa_modes">By default the agent adds apps silently to Neron Home. On other launchers, place the Web apps widget once. Ask the agent for a separate shortcut with confirmation when needed.</string>
+    <string name="pwa_add_widget">Add widget</string>
+    <string name="pwa_widget_manual">Choose Web apps in the home screen widget picker.</string>
+    <string name="pwa_widget_description">Web apps installed by the Neron agent</string>
+    <string name="pwa_add">Add</string>
+    <string name="pwa_confirm">Add %1$s?</string>
+    <string name="pwa_open">Open %1$s</string>
+    <string name="pwa_removed">This web app has been removed.</string>
+    <string name="pwa_unavailable">Cannot open an isolated WebView profile.</string>
+</resources>

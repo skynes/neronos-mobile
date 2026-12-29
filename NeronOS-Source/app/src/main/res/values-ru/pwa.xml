@@ -1,0 +1,13 @@
+<resources>
+    <string name="pwa_channel">Веб-приложения</string>
+    <string name="pwa_always_ask">Всегда спрашивать перед установкой</string>
+    <string name="pwa_modes">По умолчанию агент добавляет приложения без окна в Neron Home. На другом рабочем столе один раз разместите виджет «Веб-приложения». Чтобы добавить отдельный ярлык с подтверждением, попросите об этом агента.</string>
+    <string name="pwa_add_widget">Добавить виджет</string>
+    <string name="pwa_widget_manual">Выберите «Веб-приложения» в меню виджетов рабочего стола.</string>
+    <string name="pwa_widget_description">Значки веб-приложений, установленных агентом Neron</string>
+    <string name="pwa_add">Добавить</string>
+    <string name="pwa_confirm">Добавить «%1$s»?</string>
+    <string name="pwa_open">Открыть %1$s</string>
+    <string name="pwa_removed">Веб-приложение удалено.</string>
+    <string name="pwa_unavailable">Не удалось открыть отдельный профиль WebView.</string>
+</resources>

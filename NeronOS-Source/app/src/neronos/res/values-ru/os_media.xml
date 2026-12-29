@@ -1,0 +1,8 @@
+﻿<resources>
+    <string name="os_desktop_video">Видео с компьютера</string>
+    <string name="os_desktop_play">Нажмите, чтобы посмотреть тестовый ролик</string>
+    <string name="os_desktop_error">Видео недоступно</string>
+    <string name="os_media_title">Пробный запуск Lampa без сети</string>
+    <string name="os_media_trial">Персональный агент просит один раз запустить Lampa и TorrServer на этом телефоне. Изолированная виртуальная машина не имеет доступа в интернет. Ей выделяется 3 ГиБ памяти на срок до 3 минут. Блокировка телефона или остановка Worker завершит сеанс.</string>
+    <string name="os_media_confirm">Один запуск · Без интернета · 3 ГиБ · До 3 минут</string>
+</resources>

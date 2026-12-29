@@ -1,0 +1,514 @@
+package net.skynes.neronos;
+
+import android.content.ActivityNotFoundException;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.database.ContentObserver;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
+import android.os.BatteryManager;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.UserManager;
+import android.provider.Settings;
+import android.view.View;
+import android.view.WindowManager;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.widget.Button;
+import android.widget.FrameLayout;
+import android.widget.PopupMenu;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AlertDialog;
+import androidx.activity.OnBackPressedCallback;
+
+import com.f2p.neron.BuildConfig;
+import com.f2p.neron.R;
+import com.f2p.neron.classes.controllers.ActivityMainController;
+import com.f2p.neron.classes.device.OsAccountActivity;
+import com.f2p.neron.classes.device.OsRegistrationJob;
+import net.skynes.neronos.avatar.AvatarState;
+import net.skynes.neronos.avatar.CompanionScene;
+import net.skynes.neronos.avatar.MirrorScene;
+import net.skynes.neronos.bridge.BridgePolicy;
+import net.skynes.neronos.voice.ListeningState;
+
+/** An offline Home, even before Android grants the Home role or the service connects. */
+public final class HomeActivity extends AppCompatActivity {
+    private final SystemLink link = SystemLink.INSTANCE;
+    private final AppPicker picker = new AppPicker(this);
+    private TextView service, input;
+    private Button wifi;
+    private int wifiRequest;
+    private CompanionScene dragon;
+    private MirrorScene scene;
+    private HomeStage stage;
+    private HomeTaskBubble tasks;
+    private PopupMenu shortcuts;
+    private boolean homeDeveloper;
+    private final OnBackPressedCallback closeTools = new OnBackPressedCallback(false) {
+        @Override public void handleOnBackPressed() { showTools(false); }
+    };
+    private final ContentObserver developerMode = new ContentObserver(new Handler(android.os.Looper.getMainLooper())) {
+        @Override public void onChange(boolean selfChange) {
+            homeDeveloper = false;
+            refreshTools();
+        }
+    };
+    private ListeningState listening;
+    private ConnectivityManager connectivity;
+    private boolean monitoring;
+    private int battery = -1;
+    private boolean recovering;
+    private Boolean charging;
+    private final BroadcastReceiver power = new BroadcastReceiver() {
+        @Override public void onReceive(Context context, Intent intent) {
+            int level = intent.getIntExtra(BatteryManager.EXTRA_LEVEL, -1);
+            int scale = intent.getIntExtra(BatteryManager.EXTRA_SCALE, -1);
+            int status = intent.getIntExtra(BatteryManager.EXTRA_STATUS, BatteryManager.BATTERY_STATUS_UNKNOWN);
+            charging = status == BatteryManager.BATTERY_STATUS_UNKNOWN ? null : status == BatteryManager.BATTERY_STATUS_CHARGING;
+            battery = scale > 0 && level >= 0 && level <= scale ? Math.round(100f * level / scale) : -1;
+            renderStatus();
+        }
+    };
+    private final ConnectivityManager.NetworkCallback network = new ConnectivityManager.NetworkCallback() {
+        @Override public void onCapabilitiesChanged(Network current, NetworkCapabilities capabilities) {
+            renderStatus();
+        }
+
+        @Override public void onLost(Network current) { renderStatus(); }
+    };
+
+    @Override protected void onCreate(Bundle state) {
+        recovering = HomeRecovery.shouldYield(this);
+        boolean light = getPreferences(MODE_PRIVATE).getBoolean("light_home", false);
+        if (light) setTheme(R.style.NeronHome_Light);
+        super.onCreate(state);
+        if (recovering) {
+            HomeRecovery.yieldToLauncher(this);
+            finish();
+            return;
+        }
+        getWindow().setDecorFitsSystemWindows(false);
+        getWindow().getAttributes().layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
+        getWindow().setNavigationBarContrastEnforced(false);
+        com.f2p.neron.classes.StartupRegion.prepare(success -> {});
+        setContentView(R.layout.neron_mirror);
+        scene = findViewById(R.id.mirror_scene);
+        stage = findViewById(R.id.home_stage);
+        stage.bind(this, this::developer);
+        findViewById(R.id.scene_editor).setOnClickListener(view -> {
+            if (!developer()) return;
+            showTools(false);
+            stage.editor.open();
+        });
+        if (Build.VERSION.SDK_INT >= 37 && "userdebug".equals(Build.TYPE)) {
+            findViewById(R.id.mirror_clock).setOnLongClickListener(view -> toggleHomeDeveloper());
+            findViewById(R.id.mirror_menu).setOnLongClickListener(view -> toggleHomeDeveloper());
+        }
+        findViewById(R.id.mirror_menu).setOnClickListener(this::shortcuts);
+        findViewById(R.id.mirror_tools).setOnClickListener(view -> showTools(true));
+        findViewById(R.id.mirror_back).setOnClickListener(view -> showTools(false));
+        getOnBackPressedDispatcher().addCallback(this, closeTools);
+        FrameLayout question = findViewById(R.id.mirror_question);
+        question.addView(DragonPanel.homeBar(this));
+        tasks = new HomeTaskBubble(this);
+        findViewById(R.id.mirror_controls).setOnApplyWindowInsetsListener((view, insets) -> {
+            var safe = insets.getInsetsIgnoringVisibility(WindowInsets.Type.displayCutout() | WindowInsets.Type.navigationBars());
+            view.setPadding(safe.left, safe.top, safe.right, safe.bottom);
+            stage.safeArea(safe);
+            return insets;
+        });
+        connectivity = getSystemService(ConnectivityManager.class);
+        Button theme = findViewById(R.id.home_theme);
+        theme.setText(light ? R.string.home_dark : R.string.home_light);
+        theme.setOnClickListener(view -> {
+            getPreferences(MODE_PRIVATE).edit().putBoolean("light_home", !light).apply();
+            recreate();
+        });
+        TextView about = findViewById(R.id.home_about);
+        about.setText(getString(R.string.home_about, Build.VERSION.RELEASE));
+        findViewById(R.id.neron_home).setOnApplyWindowInsetsListener((view, insets) -> {
+            android.graphics.Insets bars = insets.getInsets(WindowInsets.Type.systemBars()
+                    | WindowInsets.Type.displayCutout());
+            view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+            return insets;
+        });
+        service = findViewById(R.id.neron_service);
+        TextView buildInfo = findViewById(R.id.neron_build_info);
+        buildInfo.setText(getString(R.string.home_build_info, getString(R.string.home_brand),
+                BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE, BuildConfig.APPLICATION_ID, BridgePolicy.SYSTEM));
+        dragon = findViewById(R.id.home_dragon);
+        dragon.enableHomeDrag(getPreferences(MODE_PRIVATE));
+        listening = new ListeningState(this, paused -> render());
+        if (state == null) dragon.gesture(AvatarState.Gesture.WAVE);
+        input = findViewById(R.id.neron_audio);
+        wifi = findViewById(R.id.neron_wifi);
+        wifi.setOnClickListener(v -> requestWifi());
+        findViewById(R.id.neron_pwa).setOnClickListener(view -> PwaWidget.settings(this));
+        findViewById(R.id.neron_apps).setOnClickListener(v -> launch(new Intent(this, AppManagerActivity.class)));
+        findViewById(R.id.neron_tv).setOnClickListener(view -> launch(new Intent(this, com.f2p.neron.classes.device.TvActivity.class)));
+        findViewById(R.id.neron_background).setOnClickListener(v -> launch(new Intent(this, BackgroundRuleActivity.class)));
+        findViewById(R.id.neron_local).setOnClickListener(v -> launch(new Intent(this, LocalActivity.class)));
+        findViewById(R.id.neron_paused).setOnClickListener(v -> {
+            int reason = ListeningState.resumeFromTap(this);
+            if (reason == 0 || reason == R.string.local_mic_denied) launch(new Intent(this, LocalActivity.class));
+            else Toast.makeText(this, reason, Toast.LENGTH_LONG).show();
+            render();
+        });
+        Button account = findViewById(R.id.neron_device);
+        if (OsRegistrationJob.inRom(this) && !OsRegistrationJob.owner(this)) {
+            account.setVisibility(View.GONE);
+        } else if (OsRegistrationJob.inRom(this)) {
+            View runtime = findViewById(R.id.neron_runtime);
+            runtime.setVisibility(View.VISIBLE);
+            runtime.setOnClickListener(view -> launch(new Intent(this, RuntimeActivity.class)));
+            account.setText(R.string.os_title);
+            account.setOnClickListener(v -> launch(new Intent(this, OsAccountActivity.class)));
+            View welcome = findViewById(R.id.os_welcome);
+            View components = findViewById(R.id.os_components);
+            if (!getPreferences(MODE_PRIVATE).getBoolean("os_notice", false)) welcome.setVisibility(View.VISIBLE);
+            else if (!getPreferences(MODE_PRIVATE).getBoolean("components_seen", false)) components.setVisibility(View.VISIBLE);
+            findViewById(R.id.os_later).setOnClickListener(view -> {
+                getPreferences(MODE_PRIVATE).edit().putBoolean("components_seen", true).apply();
+                components.setVisibility(View.GONE);
+            });
+            findViewById(R.id.os_configure).setOnClickListener(view -> {
+                findViewById(R.id.os_later).performClick();
+                runtime.performClick();
+            });
+            findViewById(R.id.os_dismiss).setOnClickListener(v -> {
+                getPreferences(MODE_PRIVATE).edit().putBoolean("os_notice", true).apply();
+                welcome.setVisibility(View.GONE);
+                components.setVisibility(View.VISIBLE);
+            });
+            findViewById(R.id.os_account).setOnClickListener(v -> {
+                findViewById(R.id.os_dismiss).performClick();
+                account.performClick();
+            });
+            OwnUpdateJob.ensureChecks(this);
+            OsRegistrationJob.schedule(this);
+        } else {
+            account.setOnClickListener(v -> launch(new Intent(this, DeviceActivity.class)));
+        }
+        findViewById(R.id.neron_agent_chat).setOnClickListener(v -> launch(DragonChatActivity.open(this)));
+        findViewById(R.id.neron_dialog).setOnClickListener(v -> launch(new Intent(this, ConversationActivity.class)));
+        findViewById(R.id.neron_open).setOnClickListener(v -> launch(new Intent(this, ActivityMainController.class)));
+        findViewById(R.id.neron_ambient).setOnClickListener(view -> AmbientWeatherJob.settings(this));
+        findViewById(R.id.neron_settings).setOnClickListener(view -> {
+            var menu = new android.widget.PopupMenu(this, view);
+            menu.getMenu().add(R.string.neron_security).setOnMenuItemClickListener(item -> {
+                launch(new Intent(this, com.f2p.neron.classes.device.SecurityActivity.class));
+                return true;
+            });
+            addMcpSettings(menu, R.string.remote_control_title);
+            menu.getMenu().add(R.string.lan_android_settings).setOnMenuItemClickListener(item -> {
+                launch(new Intent(Settings.ACTION_SETTINGS));
+                return true;
+            });
+            menu.show();
+        });
+        findViewById(R.id.neron_pick_home).setOnClickListener(v -> {
+            HomeRecovery.restore(this);
+            launch(new Intent(Settings.ACTION_HOME_SETTINGS));
+        });
+    }
+
+    private boolean toggleHomeDeveloper() {
+        if (homeDeveloper) {
+            homeDeveloper = false;
+            refreshTools();
+        } else if (canUseTools() && !developer()) {
+            new AlertDialog.Builder(this).setTitle(R.string.mirror_dev_title).setMessage(R.string.mirror_dev_message)
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .setPositiveButton(R.string.mirror_dev_enable, (dialog, which) -> {
+                        homeDeveloper = true;
+                        refreshTools();
+                    }).show();
+        }
+        return true;
+    }
+
+    private boolean canUseTools() {
+        var users = getSystemService(UserManager.class);
+        return !users.hasUserRestriction(UserManager.DISALLOW_DEBUGGING_FEATURES) && !users.isManagedProfile();
+    }
+
+    private boolean developer() {
+        return canUseTools() && (homeDeveloper || Settings.Global.getInt(getContentResolver(),
+                Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) == 1);
+    }
+
+    private void refreshTools() {
+        boolean enabled = developer();
+        findViewById(R.id.mirror_tools).setVisibility(enabled ? View.VISIBLE : View.GONE);
+        if (!enabled) showTools(false);
+    }
+
+    private void showTools(boolean requested) {
+        boolean open = requested && developer();
+        closeTools.setEnabled(open);
+        findViewById(R.id.mirror).setVisibility(open ? View.GONE : View.VISIBLE);
+        findViewById(R.id.neron_home).setVisibility(open ? View.VISIBLE : View.GONE);
+        stage.setShown(!open);
+        if (open) findViewById(R.id.neron_home).scrollTo(0, 0);
+    }
+
+    private void openApps() {
+        picker.open(shown -> {
+            if (!shown && hasWindowFocus()) launch(new Intent(this, AppManagerActivity.class));
+        });
+    }
+
+    private void addMcpSettings(PopupMenu menu, int label) {
+        menu.getMenu().add(label).setOnMenuItemClickListener(item -> {
+            launch(new Intent(this, net.skynes.neronos.lanmcp.LanActivity.class));
+            return true;
+        });
+    }
+
+    private void shortcuts(View anchor) {
+        shortcuts = new PopupMenu(this, anchor);
+        var menu = shortcuts.getMenu();
+        menu.add(R.string.home_apps).setOnMenuItemClickListener(item -> {
+            anchor.post(this::openApps);
+            return true;
+        });
+        var book = HomeScenes.read(this);
+        boolean temporary = HomeScenes.temporary(book);
+        menu.add(temporary ? R.string.scene_end : R.string.scene_desks).setOnMenuItemClickListener(item -> {
+            if (temporary) stage.editor.scenario(HomeScenes.active(book), "stop");
+            else stage.editor.desks();
+            return true;
+        });
+        if (!temporary) menu.add(R.string.scene_widgets).setOnMenuItemClickListener(item -> {
+            stage.editor.widgets();
+            return true;
+        });
+        addMcpSettings(shortcuts, R.string.home_mcp_settings);
+        if (OwnUpdateJob.available(this)) menu.add(R.string.neron_updates).setOnMenuItemClickListener(item -> {
+            UpdateSettings.show(this);
+            return true;
+        });
+        menu.add(R.string.scene_privacy).setOnMenuItemClickListener(item -> {
+            stage.editor.privacy();
+            return true;
+        });
+        menu.add(R.string.scene_layers).setOnMenuItemClickListener(item -> {
+            stage.editor.layersMenu();
+            return true;
+        });
+        menu.add(R.string.scene_presets).setOnMenuItemClickListener(item -> {
+            stage.editor.presets();
+            return true;
+        });
+        if (!temporary) menu.add(R.string.scene_play_now).setOnMenuItemClickListener(item -> {
+            stage.editor.scenario(HomeScenes.active(book), "basketball");
+            return true;
+        });
+        for (var app : PwaApps.entries(this)) {
+            menu.add(app.name()).setOnMenuItemClickListener(item -> { launch(app.launch(this)); return true; });
+        }
+        for (int id : new int[]{R.id.neron_agent_chat, R.id.neron_local, R.id.neron_paused, R.id.neron_device,
+                R.id.neron_pwa, R.id.neron_runtime, R.id.neron_pick_home}) {
+            Button button = findViewById(id);
+            if (button.getVisibility() == View.VISIBLE) {
+                menu.add(button.getText()).setOnMenuItemClickListener(item -> button.performClick());
+            }
+        }
+        menu.add(R.string.home_settings).setOnMenuItemClickListener(item -> {
+            launch(new Intent(Settings.ACTION_SETTINGS));
+            return true;
+        });
+        shortcuts.setOnDismissListener(menuView -> shortcuts = null);
+        shortcuts.show();
+    }
+
+    @Override public void onWindowFocusChanged(boolean focused) {
+        super.onWindowFocusChanged(focused);
+        if (!focused || recovering) return;
+        WindowInsetsController bars = getWindow().getInsetsController();
+        if (bars == null) return;
+        bars.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+        bars.hide(WindowInsets.Type.systemBars());
+    }
+
+    private final android.content.SharedPreferences.OnSharedPreferenceChangeListener pwaChanges =
+            (prefs, key) -> renderWebApps();
+
+    private void renderWebApps() {
+        android.widget.LinearLayout row = findViewById(R.id.pwa_apps);
+        row.removeAllViews();
+        float density = getResources().getDisplayMetrics().density;
+        var ink = new android.util.TypedValue();
+        getTheme().resolveAttribute(R.attr.homeInk, ink, true);
+        for (var app : PwaApps.entries(this)) {
+            var label = new TextView(this);
+            label.setText(app.name());
+            label.setTextColor(ink.data);
+            label.setGravity(android.view.Gravity.CENTER);
+            label.setMaxLines(1);
+            label.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            label.setContentDescription(app.name() + ", " + app.url().getHost());
+            var icon = new android.graphics.drawable.BitmapDrawable(getResources(), app.icon());
+            icon.setBounds(0, 0, Math.round(46 * density), Math.round(46 * density));
+            label.setCompoundDrawables(null, icon, null, null);
+            label.setOnClickListener(view -> launch(app.launch(this)));
+            row.addView(label, Math.round(88 * density), Math.round(84 * density));
+        }
+        findViewById(R.id.pwa_strip).setVisibility(row.getChildCount() == 0 ? View.GONE : View.VISIBLE);
+    }
+
+    @Override protected void onStart() {
+        super.onStart();
+        if (recovering) return;
+        stage.resume();
+        getContentResolver().registerContentObserver(Settings.Global.getUriFor(Settings.Global.DEVELOPMENT_SETTINGS_ENABLED), false, developerMode);
+        refreshTools();
+        com.f2p.neron.classes.device.OsMediaDelivery.checkInbox(this);
+        PwaApps.store(this).registerOnSharedPreferenceChangeListener(pwaChanges);
+        renderWebApps();
+        registerReceiver(power, new IntentFilter(Intent.ACTION_BATTERY_CHANGED), RECEIVER_NOT_EXPORTED);
+        try {
+            connectivity.registerDefaultNetworkCallback(network, new Handler(getMainLooper()));
+            monitoring = true;
+        } catch (RuntimeException unavailable) {
+            monitoring = false;
+        }
+        renderStatus();
+    }
+
+    @Override protected void onStop() {
+        if (recovering) { super.onStop(); return; }
+        stage.pause();
+        scene.behindQuestion(false);
+        homeDeveloper = false;
+        showTools(false);
+        getContentResolver().unregisterContentObserver(developerMode);
+        unregisterReceiver(power);
+        PwaApps.store(this).unregisterOnSharedPreferenceChangeListener(pwaChanges);
+        if (monitoring) connectivity.unregisterNetworkCallback(network);
+        monitoring = false;
+        super.onStop();
+    }
+
+    private void renderStatus() {
+        int label;
+        try {
+            Network active = connectivity.getActiveNetwork();
+            NetworkCapabilities capabilities = active == null ? null : connectivity.getNetworkCapabilities(active);
+            label = capabilities != null && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+                    ? R.string.home_online : R.string.home_offline;
+        } catch (SecurityException unavailable) {
+            label = R.string.home_unknown;
+        }
+        TextView status = findViewById(R.id.home_status);
+        stage.status(battery, charging, label == R.string.home_unknown ? null : label == R.string.home_online);
+        status.setText(battery < 0 ? getString(label) : getString(R.string.home_status, getString(label), battery));
+    }
+
+    void questionVisible(boolean visible) {
+        scene.behindQuestion(visible);
+        findViewById(R.id.mirror_question).setVisibility(visible ? View.INVISIBLE : View.VISIBLE);
+    }
+
+    void taskListVisible(boolean visible) {
+        scene.behindQuestion(visible || findViewById(R.id.mirror_question).getVisibility() == View.INVISIBLE);
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        if (recovering) return;
+        refreshTools();
+        questionVisible(false);
+        tasks.resume();
+        link.listen(this::render);
+        render();
+        link.refresh();
+    }
+
+    @Override protected void onPause() {
+        if (recovering) { super.onPause(); return; }
+        tasks.pause();
+        wifiRequest++;
+        wifi.setEnabled(true);
+        link.listen(null);
+        super.onPause();
+    }
+
+    @Override protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        picker.dismiss();
+        if (shortcuts != null) shortcuts.dismiss();
+        if (!recovering) showTools(false);
+    }
+
+    @Override protected void onActivityResult(int request, int result, Intent data) {
+        super.onActivityResult(request, result, data);
+        if (request == HomeQuestionActivity.WORKSHOP) {
+            if (stage != null && result == RESULT_OK && data != null) stage.editor.discover(data.getBooleanExtra("games", false));
+            return;
+        }
+        if (stage != null) stage.providers.complete(request, result == RESULT_OK);
+    }
+
+    @Override protected void onDestroy() {
+        if (recovering) { super.onDestroy(); return; }
+        listening.close();
+        picker.close();
+        super.onDestroy();
+    }
+
+    private void render() {
+        boolean paused = ListeningState.paused(this);
+        scene.setPaused(paused);
+        dragon.mode(paused ? AvatarState.Mode.PAUSED : AvatarState.Mode.IDLE);
+        findViewById(R.id.neron_paused).setVisibility(paused ? View.VISIBLE : View.GONE);
+        Integer snapshot = link.snapshot();
+        int flags = snapshot == null ? 0 : snapshot;
+        service.setText(snapshot == null ? R.string.home_disconnected
+                : (flags & BridgePolicy.ROM) != 0 ? R.string.home_preinstalled : R.string.home_connected);
+        input.setVisibility(snapshot == null ? View.GONE : View.VISIBLE);
+        input.setText((flags & BridgePolicy.USB_INPUT) != 0 ? R.string.home_usb
+                : (flags & BridgePolicy.WIRED_INPUT) != 0 ? R.string.home_wired : R.string.home_no_input);
+        boolean enabled = (flags & BridgePolicy.WIFI_ON) != 0;
+        wifi.setText((flags & BridgePolicy.HAS_WIFI) == 0 ? R.string.home_wifi
+                : enabled ? R.string.home_wifi_on : R.string.home_wifi_off);
+        wifi.setContentDescription(getString(!BridgePolicy.canRequestWifi(flags) ? R.string.home_wifi_settings
+                : enabled ? R.string.home_disable_wifi : R.string.home_enable_wifi));
+    }
+
+    private void requestWifi() {
+        Integer flags = link.snapshot();
+        if (flags == null || !BridgePolicy.canRequestWifi(flags)) {
+            launch(new Intent(Settings.Panel.ACTION_WIFI));
+            return;
+        }
+        wifi.setEnabled(false);
+        int ticket = ++wifiRequest;
+        LocalCommand command = (flags & BridgePolicy.WIFI_ON) == 0 ? LocalCommand.WIFI_ON : LocalCommand.WIFI_OFF;
+        SettingsOperations.open(this, command, () -> ticket == wifiRequest, result -> {
+            wifi.setEnabled(true);
+            if (result.outcome() != TaskJournal.Outcome.CHOOSER) {
+                Toast.makeText(this, result.message(), Toast.LENGTH_SHORT).show();
+                link.refresh();
+            }
+        });
+    }
+
+    private void launch(Intent intent) {
+        try {
+            startActivity(intent);
+        } catch (ActivityNotFoundException | SecurityException unavailable) {
+            Toast.makeText(this, R.string.home_unavailable, Toast.LENGTH_SHORT).show();
+        }
+    }
+}
+

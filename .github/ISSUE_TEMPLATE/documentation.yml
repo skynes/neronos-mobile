@@ -1,0 +1,26 @@
+name: Исправление документации
+description: Укажите неработающую ссылку, пропущенный шаг или неточность в тексте.
+labels: [documentation]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ссылайтесь только на общедоступные материалы. Не публикуйте личные данные и секреты. Для уязвимостей см. `SECURITY.md`.
+  - type: input
+    id: location
+    attributes:
+      label: Где нужна правка?
+      placeholder: README.md, раздел «Состав»
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Что неверно или непонятно?
+      description: Для инструкции укажите шаг, на котором не удалось продолжить.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Как бы вы это исправили?

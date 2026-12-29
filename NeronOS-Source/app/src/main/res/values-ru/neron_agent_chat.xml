@@ -1,0 +1,33 @@
+<resources>
+    <string name="agent_title">Чат с ИИ · Телефон или облако</string>
+    <string name="agent_models">Модели</string>
+    <string name="agent_new">Новый чат</string>
+    <string name="agent_local">На телефоне · %1$s</string>
+    <string name="agent_calculator">Калькулятор</string>
+    <string name="agent_calculation_error">Проверьте выражение. Поддерживаются только точные конечные десятичные результаты.</string>
+    <string name="agent_local_auto">На телефоне · neron-agent</string>
+    <string name="agent_auto_notice">Neron сам выбирает из установленных моделей для каждого сообщения. Без облака.</string>
+    <string name="agent_cloud_free">Cloud Free &#183; g4f Auto</string>
+    <string name="agent_cloud">Облако · neron-agent</string>
+    <string name="agent_private">Без интернета. Сообщения остаются на телефоне.</string>
+    <string name="agent_remote">Чат сохраняется в вашем аккаунте Нерона. Возможны списания NAI. Результаты команд остаются на телефоне.</string>
+    <string name="agent_free_remote">Сообщения уйдут в g4f Auto и могут попасть случайному публичному AI-провайдеру. Не отправляйте личные данные.</string>
+    <string name="agent_intro">Задайте вопрос или напишите «Какой заряд?», «Включи фонарик» или «Открой приложения».</string>
+    <string name="agent_hint">Сообщение</string>
+    <string name="agent_send">Отправить</string>
+    <string name="agent_stop">Стоп</string>
+    <string name="agent_wait">Жду ответа…</string>
+    <string name="agent_local_error">Не удалось получить ответ. Проверьте модель в разделе «Модели» и попробуйте сократить сообщение.</string>
+    <string name="agent_free_error">Нет ответа от g4f Auto. Попробуйте позже: бесплатный публичный маршрут может ограничивать частоту запросов.</string>
+    <string name="agent_cloud_error">Нет ответа из облака. Проверьте интернет и баланс NAI. Запрос ещё может выполняться.</string>
+    <string name="agent_auth">Для облачного чата войдите в Нерон в этом приложении.</string>
+    <string name="agent_confirm">Разрешить действие на телефоне?</string>
+    <string name="agent_allow">Разрешить один раз</string>
+    <string name="agent_cancelled">Отменено на телефоне.</string>
+    <string name="agent_opened">Нужный экран открыт.</string>
+    <string name="agent_phone">Телефон · %1$s</string>
+    <string-array name="agent_actions">
+        <item>Проверить заряд</item><item>Проверить свободное место</item><item>Узнать время</item><item>Узнать дату</item>
+        <item>Включить фонарик</item><item>Выключить фонарик</item><item>Открыть приложения</item><item>Открыть будильники</item>
+    </string-array>
+</resources>

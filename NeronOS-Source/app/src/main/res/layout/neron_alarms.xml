@@ -1,0 +1,33 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/alarm_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true" android:background="@drawable/neron_backdrop">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingHorizontal="22dp" android:paddingVertical="16dp">
+        <LinearLayout style="@style/LocalRow">
+            <Button android:id="@+id/alarm_back" style="@style/LocalButton" android:text="@string/local_back"
+                android:layout_weight="0" android:layout_width="wrap_content" />
+            <TextView style="@style/LocalHeading" android:text="@string/alarm_channel" android:gravity="end"
+                android:layout_width="0dp" android:layout_weight="1" android:layout_marginTop="0dp"/>
+        </LinearLayout>
+        <TextView style="@style/LocalHeading" android:text="@string/alarm_new" />
+        <TextView style="@style/LocalLabel" android:text="@string/alarm_how" />
+        <LinearLayout style="@style/LocalRow" android:paddingVertical="6dp">
+            <Button android:id="@+id/alarm_time" style="@style/LocalButton" android:textSize="30sp"
+                android:textColor="#A5E7FF" android:minHeight="74dp" android:saveEnabled="false" />
+            <Button android:id="@+id/alarm_day" style="@style/LocalButton.Next" android:textSize="18sp"
+                android:minHeight="74dp" android:saveEnabled="false" />
+        </LinearLayout>
+        <TextView android:id="@+id/alarm_preview" style="@style/LocalLabel" android:textSize="16sp"
+            android:textColor="#F6F6FF" android:gravity="center" android:paddingVertical="12dp" />
+        <Button android:id="@+id/alarm_access" style="@style/HomeAction" android:textColor="#A5E7FF" />
+        <Button android:id="@+id/alarm_add" style="@style/HomeAction" android:layout_marginTop="8dp"
+            android:background="@drawable/neron_primary" android:textColor="#10132D" android:text="@string/alarm_add"/>
+        <TextView android:id="@+id/alarm_status" style="@style/LocalLabel" android:layout_marginTop="8dp"
+            android:accessibilityLiveRegion="polite" android:textColor="#B4E9FF" />
+        <TextView style="@style/LocalHeading" android:text="@string/alarm_upcoming" />
+        <LinearLayout android:id="@+id/alarm_rows" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical"/>
+        <TextView android:id="@+id/alarm_empty" style="@style/LocalLabel" android:text="@string/alarm_empty" />
+        <TextView style="@style/LocalLabel" android:layout_marginTop="20dp" android:text="@string/alarm_limitations" />
+    </LinearLayout>
+</ScrollView>

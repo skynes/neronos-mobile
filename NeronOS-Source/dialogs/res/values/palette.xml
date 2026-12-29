@@ -1,0 +1,8 @@
+<resources>
+    <color name="neron_alert_primary">@android:color/system_primary_light</color>
+    <color name="neron_alert_on_primary">@android:color/system_on_primary_light</color>
+    <color name="neron_alert_secondary_container">@android:color/system_secondary_container_light</color>
+    <color name="neron_alert_on_secondary_container">@android:color/system_on_secondary_container_light</color>
+    <color name="neron_alert_surface_container_high">@android:color/system_surface_container_high_light</color>
+    <style name="NeronAlertBase" parent="@android:style/Theme.Material.Light.Dialog.Alert" />
+</resources>

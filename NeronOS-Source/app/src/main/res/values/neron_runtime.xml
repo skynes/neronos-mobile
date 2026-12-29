@@ -1,0 +1,19 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="runtime_title">microG and Linux</string>
+    <string name="runtime_setup_title">Permissions, microG and Linux</string>
+    <string name="runtime_later">Not now</string>
+    <string name="runtime_why">Allow microphone access for voice and notifications for background tasks only if you need them. You can change these settings later.</string>
+    <string name="runtime_packages">Install the two microG packages for app compatibility. Termux provides a separate terminal. Android will ask you to allow installs from Neron and confirm each package. You can revoke this permission afterwards.</string>
+    <string name="runtime_install">Install %1$s</string>
+    <string name="runtime_installed">%1$s · installed</string>
+    <string name="runtime_conflict">%1$s · different signature</string>
+    <string name="runtime_debian">Debian 12 · ARM64\nCopy the setup command, paste it into Termux and press Enter. The Debian archive is on the phone; downloading PRoot requires internet. Run setup once, then use Open Debian. No Android root required.</string>
+    <string name="runtime_setup">Set up Debian</string>
+    <string name="runtime_login">Open Debian</string>
+    <string name="runtime_copy">Copy and open Termux</string>
+    <string name="runtime_run">Run in Termux</string>
+    <string name="runtime_access">Optional direct launch: in Termux set allow-external-apps=true in ~/.termux/termux.properties and reload settings. Grant Neron the additional permission to run commands in Termux. This allows access to your terminal environment. Otherwise use copy and paste.</string>
+    <string name="runtime_permissions">Neron permissions</string>
+    <string name="runtime_verifying">Verifying package…</string>
+    <string name="runtime_failed">Could not complete the request. Check permissions and the component signature.</string>
+</resources>

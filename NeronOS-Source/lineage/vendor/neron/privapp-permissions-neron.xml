@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<permissions>
+    <privapp-permissions package="net.skynes.neronos.system">
+        <permission name="android.permission.READ_PRIVILEGED_PHONE_STATE" />
+        <permission name="android.permission.BATTERY_STATS" />
+        <permission name="android.permission.POWER_SAVER" />
+        <permission name="android.permission.CUSTOMIZE_SYSTEM_UI" />
+        <permission name="android.permission.WRITE_SECURE_SETTINGS" />
+    </privapp-permissions>
+</permissions>

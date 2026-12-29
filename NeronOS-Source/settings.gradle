@@ -1,0 +1,31 @@
+pluginManagement {
+    repositories { google(); mavenCentral(); gradlePluginPortal() }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories { google(); mavenCentral(); maven { url = 'https://jitpack.io' } }
+}
+
+rootProject.name = 'NeronOS-Source'
+include ':bridge', ':system'
+// The Binder contract and service have no dependencies on the Play client.
+// Require an explicit opt-in so a missing client can never look like a full build.
+if (providers.gradleProperty('systemOnly').isPresent()) {
+    return
+}
+
+include ':app'
+def exported = file('.local/shared-client')
+def sibling = file('../../Android/app/src/neronos/java').isDirectory() ? '../../Android' : '../../Neron-Android'
+def clientRoot = file(providers.gradleProperty('neronAndroidDir').getOrElse(
+        exported.isDirectory() ? exported.absolutePath : sibling))
+if (!new File(clientRoot, 'app/src/neronos/java').isDirectory()) {
+    throw new GradleException('Neron-Android not found. Set -PneronAndroidDir=/path/to/Neron-Android')
+}
+def python = System.getProperty('os.name').startsWith('Windows') ? 'python' : 'python3'
+providers.exec {
+    workingDir settingsDir
+    commandLine providers.gradleProperty('python').getOrElse(python), '-B', 'tools/shared_client.py',
+            'verify', clientRoot.absolutePath
+}.result.get().assertNormalExitValue()
+gradle.ext.neronClientRoot = clientRoot

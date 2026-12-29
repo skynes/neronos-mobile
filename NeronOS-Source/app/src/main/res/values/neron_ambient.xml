@@ -1,0 +1,8 @@
+<resources>
+    <string name="ambient_title">Always-on display</string>
+    <string name="ambient_system">Display settings</string>
+    <string name="ambient_city">City, country (optional)</string>
+    <string name="ambient_info">Turn AOD on or off in Display settings. To show weather, save a city. Open-Meteo will receive the city and its approximate coordinates hourly (GeoNames). First matching city is used. No GPS. Clear the field and save to stop weather updates.</string>
+    <string name="ambient_save">Save weather</string>
+    <string name="ambient_error">Check the city or try again later</string>
+</resources>

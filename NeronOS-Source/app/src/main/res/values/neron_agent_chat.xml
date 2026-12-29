@@ -1,0 +1,33 @@
+<resources>
+    <string name="agent_title">AI chat · Phone or cloud</string>
+    <string name="agent_models">Models</string>
+    <string name="agent_new">New chat</string>
+    <string name="agent_local">On device · %1$s</string>
+    <string name="agent_calculator">Calculator</string>
+    <string name="agent_calculation_error">Check the expression. Only exact finite decimal results are supported.</string>
+    <string name="agent_local_auto">On device · neron-agent</string>
+    <string name="agent_auto_notice">Neron picks an installed model for each message. No cloud inference.</string>
+    <string name="agent_cloud_free">Cloud Free &#183; g4f Auto</string>
+    <string name="agent_cloud">Cloud · neron-agent</string>
+    <string name="agent_private">Offline. Messages stay on this phone.</string>
+    <string name="agent_remote">Saved in your Neron account. NAI charges may apply. Phone command results stay on this device.</string>
+    <string name="agent_free_remote">Messages go to g4f Auto and may be sent to a random public AI provider. Do not send private data.</string>
+    <string name="agent_intro">Ask a question or try “Battery level”, “Turn on the flashlight” or “Open apps”.</string>
+    <string name="agent_hint">Message</string>
+    <string name="agent_send">Send</string>
+    <string name="agent_stop">Stop</string>
+    <string name="agent_wait">Waiting for a reply…</string>
+    <string name="agent_local_error">Could not generate a reply. Check the model in Models and try a shorter message.</string>
+    <string name="agent_free_error">No reply from g4f Auto. Try again later; this free public route can be rate-limited.</string>
+    <string name="agent_cloud_error">No cloud reply. Check your connection and NAI balance. The request may still be running.</string>
+    <string name="agent_auth">Sign in to Neron in this app to use cloud chat.</string>
+    <string name="agent_confirm">Allow this phone action?</string>
+    <string name="agent_allow">Allow once</string>
+    <string name="agent_cancelled">Cancelled on this phone.</string>
+    <string name="agent_opened">Opened the requested screen.</string>
+    <string name="agent_phone">Phone · %1$s</string>
+    <string-array name="agent_actions">
+        <item>Check battery level</item><item>Read free storage</item><item>Read time</item><item>Read date</item>
+        <item>Turn on the flashlight</item><item>Turn off the flashlight</item><item>Open apps</item><item>Open alarms</item>
+    </string-array>
+</resources>

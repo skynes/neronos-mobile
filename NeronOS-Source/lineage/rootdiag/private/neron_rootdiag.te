@@ -1,0 +1,12 @@
+type neron_rootdiag, domain, coredomain, mlstrustedsubject;
+type neron_rootdiag_exec, exec_type, system_file_type, file_type;
+type neron_rootdiag_socket, file_type, coredomain_socket, mlstrustedobject;
+type neron_system_app, domain, coredomain;
+app_domain(neron_system_app)
+priv_app_domain(neron_system_app)
+init_daemon_domain(neron_rootdiag)
+allow neron_rootdiag self:unix_stream_socket { accept getopt listen read setopt write };
+allow neron_rootdiag selinuxfs:file r_file_perms;
+allow neron_rootdiag selinuxfs:dir search;
+allow neron_system_app neron_rootdiag_socket:sock_file { getattr write };
+allow neron_system_app neron_rootdiag:unix_stream_socket connectto;

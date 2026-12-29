@@ -1,0 +1,19 @@
+<resources>
+    <string name="runtime_title">microG и Linux</string>
+    <string name="runtime_setup_title">Разрешения, microG и Linux</string>
+    <string name="runtime_later">Не сейчас</string>
+    <string name="runtime_why">Микрофон нужен для голоса, уведомления — для отчётов о фоновых задачах. Выдайте только нужные разрешения. Их можно изменить позже.</string>
+    <string name="runtime_packages">Для совместимости приложений установите оба пакета microG. Termux нужен для отдельного терминала. Разрешите установку из Нерона и подтвердите каждый пакет в Android. После установки разрешение можно отозвать.</string>
+    <string name="runtime_install">Установить %1$s</string>
+    <string name="runtime_installed">%1$s · установлено</string>
+    <string name="runtime_conflict">%1$s · другая подпись</string>
+    <string name="runtime_debian">Debian 12 · ARM64\nСкопируйте команду установки, вставьте в Termux и нажмите Enter. Архив Debian уже на телефоне, для загрузки PRoot нужен интернет. Установка выполняется один раз. Затем нажимайте «Открыть Debian». Root в Android не нужен.</string>
+    <string name="runtime_setup">Установить Debian</string>
+    <string name="runtime_login">Открыть Debian</string>
+    <string name="runtime_copy">Копировать и открыть Termux</string>
+    <string name="runtime_run">Запустить в Termux</string>
+    <string name="runtime_access">Прямой запуск по желанию: в Termux задайте allow-external-apps=true в ~/.termux/termux.properties и перезагрузите настройки. Выдайте Нерону дополнительное разрешение на выполнение команд в Termux. Это откроет доступ к среде терминала. Без разрешения используйте копирование.</string>
+    <string name="runtime_permissions">Разрешения Нерона</string>
+    <string name="runtime_verifying">Проверяем пакет…</string>
+    <string name="runtime_failed">Не удалось выполнить запрос. Проверьте разрешения и подпись компонента.</string>
+</resources>

@@ -1,0 +1,16 @@
+<resources>
+    <string name="neron_power_title">Power button shortcuts</string>
+    <string name="neron_power_summary">Double and triple press</string>
+    <string name="neron_power_double">Double press</string>
+    <string name="neron_power_triple">Triple press</string>
+    <string name="neron_power_confirm_double">Double press the power button: %1$s</string>
+    <string name="neron_power_confirm_triple">Triple press the power button: %1$s</string>
+    <string name="neron_power_hint">The assistant requires an unlocked phone. Wallet requires a compatible wallet app. Emergency SOS is unchanged.</string>
+    <string-array name="neron_power_actions">
+        <item>Nothing</item>
+        <item>Camera</item>
+        <item>Flashlight</item>
+        <item>Default digital assistant</item>
+        <item>Wallet</item>
+    </string-array>
+</resources>

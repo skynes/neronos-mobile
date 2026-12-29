@@ -1,0 +1,49 @@
+﻿<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/local_ai_diagnostics_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/neron_backdrop" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="22dp">
+        <Button android:id="@+id/local_ai_diagnostics_back" style="@style/HomeAction"
+            android:layout_width="wrap_content" android:minHeight="48dp"
+            android:text="@string/local_models_back" android:textColor="#BDD8FF"
+            android:background="?attr/selectableItemBackground" />
+        <TextView style="@style/LocalHeading" android:layout_width="match_parent" android:layout_marginTop="12dp"
+            android:text="@string/local_ai_diagnostics_title" />
+        <TextView style="@style/LocalLabel" android:layout_width="match_parent" android:layout_marginTop="6dp"
+            android:text="@string/local_ai_diagnostics_intro" />
+        <TextView style="@style/LocalLabel" android:layout_width="match_parent" android:layout_marginTop="18dp"
+            android:text="@string/local_models_choose" />
+        <Spinner android:id="@+id/local_ai_diagnostics_spinner" android:layout_width="match_parent"
+            android:layout_height="52dp" android:layout_marginTop="6dp" />
+        <TextView android:id="@+id/local_ai_diagnostics_details" style="@style/LocalLabel"
+            android:layout_width="match_parent" android:layout_marginTop="8dp" />
+        <TextView android:id="@+id/local_ai_diagnostics_status" style="@style/LocalHeading"
+            android:layout_width="match_parent" android:layout_marginTop="12dp"
+            android:accessibilityLiveRegion="polite" />
+        <ProgressBar android:id="@+id/local_ai_diagnostics_progress" style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent" android:layout_height="14dp" android:layout_marginTop="12dp"
+            android:visibility="gone" />
+        <LinearLayout style="@style/LocalRow" android:layout_marginTop="12dp">
+            <Button android:id="@+id/local_ai_diagnostics_run" style="@style/LocalButton"
+                android:text="@string/local_ai_diagnostics_run" />
+            <Button android:id="@+id/local_ai_diagnostics_cancel" style="@style/LocalButton.Next"
+                android:text="@string/local_models_cancel" android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/local_ai_card" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone"
+            android:layout_marginTop="18dp" android:background="@drawable/neron_benchmark_card" android:padding="16dp">
+            <TextView android:id="@+id/local_ai_score" style="@style/LocalHeading" android:layout_marginTop="0dp"
+                android:textColor="#88E9D0" android:textSize="26sp" />
+            <TextView android:id="@+id/local_ai_diagnostics_output" style="@style/LocalLabel"
+                android:textIsSelectable="true" android:lineSpacingExtra="4dp" />
+            <LinearLayout style="@style/LocalRow" android:layout_marginTop="14dp">
+                <Button android:id="@+id/local_ai_share" style="@style/LocalButton" android:text="@string/bench_share" />
+                <Button android:id="@+id/local_ai_compare" style="@style/LocalButton.Next" android:text="@string/bench_compare" />
+            </LinearLayout>
+            <Button android:id="@+id/local_ai_more" style="@style/HomeAction" android:layout_width="match_parent"
+                android:background="?attr/selectableItemBackground" android:text="@string/bench_more" android:textColor="#BDD8FF" />
+            <TextView android:id="@+id/local_ai_raw" style="@style/LocalLabel" android:textSize="12sp"
+                android:visibility="gone" android:textIsSelectable="true" android:fontFamily="monospace" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,16 @@
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/neron_power_title">
+    <androidx.preference.ListPreference
+        android:key="neron_power_double"
+        android:title="@string/neron_power_double"
+        android:entries="@array/neron_power_actions"
+        android:persistent="false" />
+    <androidx.preference.ListPreference
+        android:key="neron_power_triple"
+        android:title="@string/neron_power_triple"
+        android:entries="@array/neron_power_actions"
+        android:persistent="false" />
+    <Preference android:key="neron_power_hint"
+        android:summary="@string/neron_power_hint"
+        android:selectable="false" />
+</PreferenceScreen>
